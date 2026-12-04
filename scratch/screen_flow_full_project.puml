@@ -1,0 +1,211 @@
+@startuml aCRS_Full_Project_Screen_Flow
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam ArrowColor #1A365D
+skinparam ArrowThickness 1.2
+
+skinparam state {
+    BackgroundColor #F8F9FA
+    BorderColor #BDC3C7
+    FontColor #2C3E50
+    BackgroundColor<<Public>> #EBF5FB
+    BorderColor<<Public>> #5DADE2
+    BackgroundColor<<Auth>> #FEF9E7
+    BorderColor<<Auth>> #F5B041
+    BackgroundColor<<Customer>> #E8F8F5
+    BorderColor<<Customer>> #48C9B0
+    BackgroundColor<<Staff>> #EAECEE
+    BorderColor<<Staff>> #5D6D7E
+    BackgroundColor<<Manager>> #F5EEF8
+    BorderColor<<Manager>> #AF7AC5
+    BackgroundColor<<Admin>> #FDEDEC
+    BorderColor<<Admin>> #EC7063
+}
+
+[*] --> P_Home : Khách truy cập Website
+
+' ======================================================================
+' 1. KHU VỰC CÔNG KHAI (PUBLIC / GUEST)
+' ======================================================================
+state "1. Phân hệ Công khai & Khách vãng lai (Public / Guest)" as PublicZone {
+    state "Trang chủ\n(/home)" as P_Home <<Public>>
+    state "Giới thiệu & Giấy phép\n(/about)" as P_About <<Public>>
+    state "Chính sách thuê xe & FAQ\n(/policy-faq)" as P_Policy <<Public>>
+    state "Danh mục tìm kiếm & Lọc xe\n(/vehicles)" as P_Vehicles <<Public>>
+    state "Chi tiết xe & Hạn đăng kiểm\n(/vehicles/detail?id={id})" as P_Detail <<Public>>
+}
+
+' ======================================================================
+' 2. XÁC THỰC & ĐĂNG NHẬP (AUTHENTICATION)
+' ======================================================================
+state "Xác thực & Tài khoản (Authentication)" as AuthZone {
+    state "Màn hình Đăng nhập\n(/login)" as A_Login <<Auth>>
+    state "Màn hình Đăng ký tài khoản\n(/register)" as A_Register <<Auth>>
+    state "Màn hình Quên mật khẩu\n(/forgot-password)" as A_Forgot <<Auth>>
+    state "Xác thực Google OAuth2\n(/auth/google)" as A_GoogleAuth <<Auth>>
+    state "Kiểm tra quyền Role" as c_role <<choice>>
+}
+
+' ======================================================================
+' 3. PHÂN HỆ KHÁCH HÀNG (CUSTOMER PORTAL)
+' ======================================================================
+state "2. Phân hệ Khách hàng (Customer Portal)" as CustomerZone {
+    state "Xác nhận đặt xe (Giữ xe 15p)\n(/booking-confirmation)" as C_BookingConfirm <<Customer>>
+    state "Cổng thanh toán VNPay / VietQR\n(/payment)" as C_Payment <<Customer>>
+    state "Hóa đơn điện tử VAT\n(/invoice?id={id})" as C_Invoice <<Customer>>
+    state "Lịch sử chuyến thuê\n(/customer/bookings)" as C_Bookings <<Customer>>
+    state "Chi tiết đơn & Hủy đặt xe\n(/customer/booking-detail?id={id})" as C_BookingDetail <<Customer>>
+    state "Hồ sơ cá nhân & CCCD/GPLX\n(/customer/profile)" as C_Profile <<Customer>>
+    state "Lịch sử thanh toán\n(/customer/payment-history)" as C_PaymentHistory <<Customer>>
+    state "Chi tiết Hợp đồng đang chạy\n(/customer/contract-detail?id={id})" as C_ContractDetail <<Customer>>
+    state "Báo cáo sự cố trên đường\n(/customer/incidents/report)" as C_IncidentReport <<Customer>>
+    state "Nộp hóa đơn tự sửa chữa\n(/customer/incidents/resolve)" as C_IncidentResolve <<Customer>>
+    state "Gia hạn hợp đồng (≤ 24h)\n(/customer/rental-extension)" as C_RentalExtension <<Customer>>
+}
+
+' ======================================================================
+' 4. PHÂN HỆ NHÂN VIÊN TRẠM (STAFF PORTAL)
+' ======================================================================
+state "3. Phân hệ Nhân viên Trạm (Staff Portal)" as StaffZone {
+    state "Staff Dashboard Trạm\n(/staff/station-dashboard)" as S_Dashboard <<Staff>>
+    state "Tìm kiếm đơn chờ giao xe\n(/staff/handover/search)" as S_BookingSearch <<Staff>>
+    state "Đối chiếu CCCD & GPLX gốc\n(/staff/customer-verification)" as S_CustomerVerify <<Staff>>
+    state "Biên bản nghiệm thu trước giao\n(/staff/pre-handover-inspection)" as S_PreHandover <<Staff>>
+    state "Đổi xe sự cố kỹ thuật\n(/staff/vehicle-swap)" as S_VehicleSwap <<Staff>>
+    state "Chụp 7 ảnh, Thu cọc VietQR & Ký số\n(/staff/handover-evidence)" as S_Evidence <<Staff>>
+    state "In biên bản bàn giao\n(/staff/handover-print)" as S_HandoverPrint <<Staff>>
+    state "Biên bản Thu hồi & Trả xe\n(/staff/return)" as S_Return <<Staff>>
+    state "Kiểm tra tổn thất trả xe" as c_staff_return <<choice>>
+    state "Bảo dưỡng 10.000 km & Nghiệm thu\n(/staff/maintenance)" as S_Maintenance <<Staff>>
+    state "Báo cáo ca trực 3 Ca\n(/staff/shift-report)" as S_ShiftReport <<Staff>>
+    state "In biên bản bàn giao ca\n(/staff/shift-report-print)" as S_ShiftPrint <<Staff>>
+}
+
+' ======================================================================
+' 5. PHÂN HỆ QUẢN LÝ TRẠM (MANAGER PORTAL)
+' ======================================================================
+state "4. Phân hệ Quản lý Trạm (Manager Portal)" as ManagerZone {
+    state "Manager Dashboard\n(/manager/dashboard)" as M_Dashboard <<Manager>>
+    state "Quản lý Đội xe trạm\n(/manager/vehicles)" as M_Vehicles <<Manager>>
+    state "Lịch trình xe trực quan (Gantt)\n(/manager/vehicle-timeline)" as M_Timeline <<Manager>>
+    state "Danh sách sự cố chờ duyệt\n(/manager/incidents)" as M_Incidents <<Manager>>
+    state "Hồ sơ Sự cố (Chỉ Duyệt, không sửa phí)\n(/manager/incidents/review?id={id})" as M_IncidentReview <<Manager>>
+    state "Phê duyệt Gia hạn hợp đồng (> 24h)\n(/manager/contract-extensions)" as M_Extensions <<Manager>>
+    state "Quyết toán & Đóng hợp đồng\n(/complete-contract)" as M_CompleteContract <<Manager>>
+    state "Giám sát Bảo dưỡng 10.000 km\n(/manager/maintenance)" as M_Maintenance <<Manager>>
+    state "Giám sát & Gia hạn Đăng kiểm (30 ngày)\n(/manager/inspections)" as M_Inspections <<Manager>>
+    state "Kiểm duyệt Báo cáo ca Staff\n(/manager/shift-reports)" as M_ShiftAudit <<Manager>>
+    state "Báo cáo Doanh thu trạm\n(/manager/revenue)" as M_Revenue <<Manager>>
+    state "Quản lý Phân ca Staff\n(/manager/staff)" as M_Staff <<Manager>>
+}
+
+' ======================================================================
+' 6. PHÂN HỆ QUẢN TRỊ VIÊN (ADMIN PORTAL)
+' ======================================================================
+state "5. Phân hệ Quản trị viên (Admin Portal)" as AdminZone {
+    state "Admin Dashboard Hệ thống\n(/admin/dashboard)" as AD_Dashboard <<Admin>>
+    state "Quản lý Đội xe toàn hệ thống\n(/admin/vehicles)" as AD_Vehicles <<Admin>>
+    state "Hồ sơ & Vòng đời xe (3 Tab / 4 KPI)\n(/admin/vehicles/detail?id={id})" as AD_VehicleDetail <<Admin>>
+    state "Lịch trình xe toàn hệ thống\n(/admin/vehicle-timeline)" as AD_Timeline <<Admin>>
+    state "Quản lý Tài khoản Nội bộ (Staff/Manager)\n(/admin/users)" as AD_Users <<Admin>>
+    state "Quản lý Khách hàng (Inline Lock/Unlock)\n(/admin/customers)" as AD_Customers <<Admin>>
+    state "Quản lý Hợp đồng toàn hệ thống\n(/admin/contracts)" as AD_Contracts <<Admin>>
+    state "Chi tiết Hợp đồng lưu trữ\n(/admin/contracts/detail?id={id})" as AD_ContractDetail <<Admin>>
+    state "Báo cáo Doanh thu & Lợi nhuận\n(/admin/revenue)" as AD_Revenue <<Admin>>
+    state "Cấu hình Bảng giá & Phụ phí\n(/admin/pricing-policy)" as AD_Pricing <<Admin>>
+    state "Quản lý Dòng xe & Hãng xe\n(/admin/master-data)" as AD_MasterData <<Admin>>
+}
+
+' ======================================================================
+' CÁC ĐƯỜNG CHUYỂN HƯỚNG LIÊN KẾT GIỮA CÁC MÀN HÌNH
+' ======================================================================
+
+' --- Public & Guest Flow ---
+P_Home --> P_Vehicles : Nhấn "Tìm xe" / Chọn ngày thuê
+P_Home --> P_About : Xem giới thiệu
+P_Home --> P_Policy : Xem chính sách & FAQ
+P_Vehicles --> P_Detail : Chọn xe xem chi tiết (Kiểm tra ODO & Đăng kiểm)
+P_Detail --> C_BookingConfirm : Nhấn "Đặt xe ngay"
+
+' --- Authentication Flow ---
+P_Home --> A_Login : Nhấn "Đăng nhập"
+A_Login --> A_Register : Chưa có tài khoản
+A_Login --> A_Forgot : Quên mật khẩu
+A_Login --> A_GoogleAuth : Đăng nhập qua Google
+A_Login --> c_role : Xác thực thành công
+
+c_role --> C_Bookings : Role = Customer
+c_role --> S_Dashboard : Role = Staff
+c_role --> M_Dashboard : Role = Manager
+c_role --> AD_Dashboard : Role = Admin
+
+' --- Customer Booking & Lifecycle Flow ---
+C_BookingConfirm --> C_Payment : Xác nhận lái xe >= 21t & GPLX (Giữ xe 15p)
+C_Payment --> C_Bookings : Thanh toán thành công (Pending -> Confirmed)
+C_Payment --> C_Invoice : Xuất hóa đơn VAT điện tử
+C_Bookings --> C_BookingDetail : Xem chi tiết / Hủy đơn (Chính sách 100%/70%/0%)
+C_Bookings --> C_ContractDetail : Chuyến đi bắt đầu (InProgress)
+C_ContractDetail --> C_IncidentReport : Xe gặp sự cố trên đường
+C_IncidentReport --> C_IncidentResolve : Tự khắc phục & Tải hóa đơn VAT
+C_ContractDetail --> C_RentalExtension : Yêu cầu gia hạn xe (BR-55)
+C_RentalExtension --> C_Payment : Gia hạn <= 24h tự duyệt -> Trả tiền online trong 30p
+C_Bookings --> C_PaymentHistory : Xem lịch sử giao dịch
+C_Bookings --> C_Profile : Cập nhật CCCD / GPLX cá nhân
+
+' --- Staff Operations Flow ---
+S_Dashboard --> S_BookingSearch : Khách đến nhận xe
+S_BookingSearch --> S_CustomerVerify : Đối chiếu CCCD & GPLX gốc
+S_CustomerVerify --> S_PreHandover : Kiểm tra xe (ODO, Xăng >= 10%)
+S_PreHandover --> S_VehicleSwap : Nếu xe bị lỗi kỹ thuật (Đổi xe cùng dòng)
+S_VehicleSwap --> S_PreHandover : Nhận xe thay thế
+S_PreHandover --> S_Evidence : Chụp 7 ảnh + Quét VietQR cọc + Khách ký số
+S_Evidence --> S_HandoverPrint : Xe chuyển 'Rented', Đơn 'InProgress' -> In biên bản
+
+S_Dashboard --> S_Return : Khách mang xe về trả
+S_Return --> c_staff_return : Staff ghi nhận ODO, Xăng, Phụ phí & Lưu biên bản
+
+c_staff_return --> M_IncidentReview : [CÓ HƯ HỎNG MỚI HOẶC SỰ CỐ]\nXe tự động chuyển trạng thái 'BẢO DƯỠNG' (BR-84)\nStaff đề xuất chi phí ban đầu
+c_staff_return --> M_CompleteContract : [XE SẠCH SẼ & KHÔNG SỰ CỐ]\nXe chuyển ngay trạng thái 'SẴN SÀNG' (BR-84)\nChuyển hồ sơ quyết toán cọc
+
+S_Dashboard --> S_Maintenance : Xe đến mốc ODO >= 10.000 km (BR-89)\n(Đưa đi gara, Nghiệm thu kỹ thuật, Tải hóa đơn)
+S_Maintenance --> S_Dashboard : Nghiệm thu đạt chuẩn -> Mở lại xe 'Sẵn sàng'
+
+S_Dashboard --> S_ShiftReport : Hết ca làm việc (Chốt tiền VietQR & Napas 24/7)
+S_ShiftReport --> S_ShiftPrint : In biên bản ca trực
+
+' --- Manager Operations Flow ---
+M_Dashboard --> M_Timeline : Xem biểu đồ Gantt lịch trình đội xe (7/14/30 ngày)
+M_Dashboard --> M_Vehicles : Quản lý danh sách xe tại trạm
+M_Dashboard --> M_Incidents : Xem danh sách sự cố chờ duyệt
+M_Incidents --> M_IncidentReview : Xem hồ sơ sự cố tinh gọn (Ảnh, Mô tả, Phí Staff đề xuất)
+M_IncidentReview --> M_CompleteContract : Manager duyệt ghi nhận sự cố (BR-74) -> Khóa khấu trừ cọc
+
+M_Dashboard --> M_Extensions : Duyệt yêu cầu gia hạn > 24h
+M_Extensions --> C_RentalExtension : Phê duyệt gia hạn -> Khách trả tiền online
+
+M_Dashboard --> M_CompleteContract : Nhận hồ sơ trả xe hoàn tất
+M_CompleteContract --> M_CompleteContract : 1. Đối soát tiền cọc VietQR\n2. Khấu trừ: Trễ giờ + Xăng + Sự cố\n3. Hoàn cọc tự động qua Napas 24/7 trong 5p (BR-86)\n   hoặc tạo VietQR MBBank thu bù nếu cọc âm\n4. Đóng HĐ: Sinh lưu trữ bất biến RentalContractArchive (BR-83)
+
+M_Dashboard --> M_Maintenance : Giám sát chi phí bảo dưỡng gara & Mốc 10.000 km
+M_Dashboard --> M_Inspections : Giám sát xe sắp hết hạn đăng kiểm (30 ngày) -> Gia hạn +6M/+12M/+24M
+M_Dashboard --> M_ShiftAudit : Phê duyệt báo cáo ca của Staff
+M_Dashboard --> M_Revenue : Xem báo cáo tài chính & Đối soát ngân hàng
+M_Dashboard --> M_Staff : Phân ca trực cho nhân viên trạm
+
+' --- Admin Operations Flow ---
+AD_Dashboard --> AD_Vehicles : Quản lý đội xe toàn hệ thống
+AD_Vehicles --> AD_VehicleDetail : Xem hồ sơ xe (4 KPI, 3 Tab: Khách thuê, Sự cố tinh gọn, Bảo dưỡng)
+AD_Dashboard --> AD_Timeline : Xem lịch trình xe toàn hệ thống
+AD_Dashboard --> AD_Users : Quản lý tài khoản Manager & Staff (CRUD / Khóa)
+AD_Dashboard --> AD_Customers : Quản lý khách hàng (Xem CCCD, Khóa/Mở khóa inline trực tiếp)
+AD_Dashboard --> AD_Contracts : Quản lý toàn bộ hợp đồng lưu trữ
+AD_Contracts --> AD_ContractDetail : Xem chi tiết hợp đồng & Bản chụp pháp lý bất biến
+AD_Dashboard --> AD_Revenue : Báo cáo doanh thu & Lợi nhuận hệ thống
+AD_Dashboard --> AD_Pricing : Quản lý cấu hình giá, tiền cọc, phụ phí, chính sách hủy
+AD_Dashboard --> AD_MasterData : Quản lý Hãng xe, Dòng xe, Số chỗ
+
+@enduml

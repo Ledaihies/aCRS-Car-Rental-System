@@ -1,0 +1,46 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Chi tiết hoạt động trong ca của một staff (biến "activity" = StaffShiftReportDAO.Activity).
+     Dùng chung cho màn Báo cáo ca của Staff, chi tiết báo cáo ở màn Manager và trang in A4. --%>
+<c:set var="paymentTypeNames" value="${{'Deposit_Pay':'Thu cọc','DEPOSIT_PAYMENT':'Thu cọc','Extra_Charge_Pay':'Thu bù vượt cọc','EXTRA_COMPENSATION':'Thu bù vượt cọc','COMPENSATION_PAYMENT':'Thu bù vượt cọc'}}"/>
+<section class="document-section"><h3>1. Giao xe</h3>
+    <c:choose><c:when test="${empty activity.handovers()}"><p class="report-empty">Không có lượt giao xe.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Mã BK</th><th>Khách hàng</th><th>Xe</th><th class="num">ODO / Nhiên liệu</th></tr></thead><tbody>
+        <c:forEach items="${activity.handovers()}" var="r"><tr><td><fmt:formatDate value="${r.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${r.BookingCode}"/></td><td><c:out value="${r.CustomerName}"/></td><td><c:out value="${r.ModelName}"/> · <c:out value="${r.LicensePlate}"/></td><td class="num"><fmt:formatNumber value="${r.OdoReading}"/> km · <c:out value="${r.FuelPercent}"/>%</td></tr></c:forEach>
+    </tbody></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>2. Nhận trả xe</h3>
+    <c:choose><c:when test="${empty activity.returns()}"><p class="report-empty">Không có lượt nhận trả xe.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Mã BK</th><th>Khách hàng</th><th>Xe</th><th class="num">ODO / Nhiên liệu</th></tr></thead><tbody>
+        <c:forEach items="${activity.returns()}" var="r"><tr><td><fmt:formatDate value="${r.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${r.BookingCode}"/></td><td><c:out value="${r.CustomerName}"/></td><td><c:out value="${r.ModelName}"/> · <c:out value="${r.LicensePlate}"/></td><td class="num"><fmt:formatNumber value="${r.OdoReading}"/> km · <c:out value="${r.FuelPercent}"/>%</td></tr></c:forEach>
+    </tbody></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>3. Tiền đã thu</h3>
+    <c:choose><c:when test="${empty activity.payments()}"><p class="report-empty">Không có khoản thu.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Mã BK</th><th>Loại</th><th>Hình thức</th><th>Mã giao dịch</th><th class="num">Số tiền</th></tr></thead><tbody>
+        <c:forEach items="${activity.payments()}" var="d"><tr><td><fmt:formatDate value="${d.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${d.BookingCode}"/></td><td><c:out value="${paymentTypeNames[d.TransactionType]}" default="${d.TransactionType}"/></td><td><c:out value="${d.PaymentMethod == 'Cash' || d.PaymentMethod == 'VietQR MBBank' || d.PaymentMethod == 'VietQR' ? 'VietQR MBBank (Cashless)' : d.PaymentMethod}"/></td><td><c:out value="${d.TransactionRef}"/></td><td class="num"><fmt:formatNumber value="${d.Amount}" maxFractionDigits="0"/> ₫</td></tr></c:forEach>
+    </tbody><tfoot><tr><th colspan="5">Tổng đã thu</th><th class="num"><fmt:formatNumber value="${activity.collectedTotal()}" maxFractionDigits="0"/> ₫</th></tr></tfoot></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>4. Quyết toán cọc</h3>
+    <c:choose><c:when test="${empty activity.settlements()}"><p class="report-empty">Không có quyết toán cọc.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Mã BK</th><th class="num">Cọc ban đầu</th><th class="num">Khấu trừ</th><th class="num">Hoàn lại</th><th>Trạng thái</th></tr></thead><tbody>
+        <c:forEach items="${activity.settlements()}" var="s"><tr><td><fmt:formatDate value="${s.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${s.BookingCode}"/></td><td class="num"><fmt:formatNumber value="${s.InitialDeposit}" maxFractionDigits="0"/> ₫</td><td class="num"><fmt:formatNumber value="${s.Deducted}" maxFractionDigits="0"/> ₫</td><td class="num"><fmt:formatNumber value="${s.RefundAmount}" maxFractionDigits="0"/> ₫</td><td><c:out value="${s.SettlementStatus}"/></td></tr></c:forEach>
+    </tbody><tfoot><tr><th colspan="4">Tổng hoàn lại</th><th class="num"><fmt:formatNumber value="${activity.refundTotal()}" maxFractionDigits="0"/> ₫</th><th></th></tr></tfoot></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>5. Phụ phí đã ghi nhận</h3>
+    <c:choose><c:when test="${empty activity.charges()}"><p class="report-empty">Không ghi nhận phụ phí.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Mã BK</th><th>Loại</th><th>Mô tả</th><th class="num">Số tiền</th></tr></thead><tbody>
+        <c:forEach items="${activity.charges()}" var="x"><tr><td><fmt:formatDate value="${x.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${x.BookingCode}"/></td><td><c:out value="${x.ChargeType}"/></td><td><c:out value="${x.Description}"/></td><td class="num"><fmt:formatNumber value="${x.Amount}" maxFractionDigits="0"/> ₫</td></tr></c:forEach>
+    </tbody></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>6. Kiểm kê xe lưu bãi</h3>
+    <c:choose><c:when test="${empty activity.lotChecks()}"><p class="report-empty">Không có lượt kiểm kê.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Biển số</th><th>Mẫu xe</th><th class="num">ODO / Nhiên liệu</th><th>Ghi nhận</th></tr></thead><tbody>
+        <c:forEach items="${activity.lotChecks()}" var="l"><tr><td><fmt:formatDate value="${l.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${l.LicensePlate}"/></td><td><c:out value="${l.ModelName}"/></td><td class="num"><fmt:formatNumber value="${l.OdoReading}"/> km · <c:out value="${l.FuelPercent}"/>%</td><td><c:out value="${l.IssuesNoted}" default="—"/></td></tr></c:forEach>
+    </tbody></table></c:otherwise></c:choose>
+</section>
+<section class="document-section"><h3>7. Thao tác khác (nhật ký hệ thống)</h3>
+    <c:choose><c:when test="${empty activity.otherLogs()}"><p class="report-empty">Không có thao tác khác.</p></c:when><c:otherwise>
+    <table class="report-table"><thead><tr><th>Giờ</th><th>Nội dung</th><th>Đối tượng</th></tr></thead><tbody>
+        <c:forEach items="${activity.otherLogs()}" var="g"><tr><td><fmt:formatDate value="${g.EventTime}" pattern="HH:mm dd/MM"/></td><td><c:out value="${g.Action}"/></td><td><c:out value="${g.EntityName}"/><c:if test="${not empty g.RecordId}"> #<c:out value="${g.RecordId}"/></c:if></td></tr></c:forEach>
+    </tbody></table></c:otherwise></c:choose>
+</section>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-10-23T09:16:00.000Z" agent="Mozilla/5.0" version="24.7.17" type="device">
+  <diagram id="wf_return_5lane" name="WF 2.3 - Vehicle Return &amp; Settlement">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_cust" value="Customer" style="swimlane;html=1;startSize=30;horizontal=1;containerType=swimlane;collapsible=0;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="240" height="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_staff" value="Staff" style="swimlane;html=1;startSize=30;horizontal=1;containerType=swimlane;collapsible=0;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="270" y="40" width="360" height="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mgr" value="Manager" style="swimlane;html=1;startSize=30;horizontal=1;containerType=swimlane;collapsible=0;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="630" y="40" width="280" height="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_sys" value="System" style="swimlane;html=1;startSize=30;horizontal=1;containerType=swimlane;collapsible=0;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="910" y="40" width="380" height="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_pay" value="Payment Gateway (VietQR / Napas 24/7)" style="swimlane;html=1;startSize=30;horizontal=1;containerType=swimlane;collapsible=0;strokeWidth=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=12;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="40" width="280" height="1690" as="geometry" />
+        </mxCell>
+        <mxCell id="r_start" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="135" y="80" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cust_ret" value="Return vehicle to
+rental station" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="135" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_search" value="Receive vehicle &amp; select active
+booking (InProgress)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="345" y="135" width="210" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_load" value="Load PreHandover inspection,
+deposit, approved extensions &amp;
+check overdue duration" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="985" y="130" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_inspect" value="Compare with PreHandover report,
+enter return Odometer (km), Fuel (%)
+&amp; upload 8 inspection photos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="335" y="215" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_extra" value="Record ExtraCharges if any
+(LateReturn, FuelShortage, Toll,
+Cleaning, Smoking)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="335" y="295" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dec_dmg" value="Any new
+vehicle
+damage?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="390" y="375" width="120" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_rec_dmg" value="Select DamageType, enter
+EstimatedRepairCost &amp; upload
+damage scene photos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="335" y="465" width="230" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_calc_req" value="Calculate TotalRequired =
+ExtraCharges + EstimatedRepairCost" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="985" y="468" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dec_exceed" value="TotalRequired
+&gt; Deposit?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="540" width="120" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_click_pay" value="Click &apos;Pay Extra Compensation&apos;
+(Save return draft &amp; open
+VietQR payment page)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="340" y="625" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_gen_vqr" value="Generate VietQR code for
+extra compensation deficit" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="985" y="628" width="230" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cust_pay_ex" value="Scan VietQR to pay
+extra compensation" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_pay_vqr" value="Process VietQR transfer &amp;
+confirm payment to MBBank" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1325" y="700" width="210" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_rec_ex" value="Record PaymentTransaction
+(Extra_Charge_Pay = Success) &amp;
+redirect back to return form" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="985" y="765" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cust_sign" value="Sign return confirmation
+on digital Canvas" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="840" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_st_submit_ret" value="Click &apos;Confirm &amp; Complete
+Return Inspection&apos;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="345" y="840" width="210" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_save_ret" value="Save Return InspectionReport,
+InspectionImages, ExtraCharges,
+ActualReturnDateTime, Odo &amp; Fuel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="835" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dec_sys_dmg" value="Has vehicle
+damage?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="925" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_nodmg_st" value="Save DepositSettlement (StaffSettled)
+&amp; set Vehicle = &apos;Available&apos;
+(or &apos;Cleaning&apos; if CleaningFee &gt; 0)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="925" y="1015" width="215" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_create_inc" value="Create IncidentDamageCase (Pending),
+save DepositSettlement (StaffSettled)
+&amp; set Vehicle = &apos;Maintenance&apos;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="1105" width="215" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_mgr_rev_inc" value="Review damage case &amp; photos
+(/damage-case)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="665" y="1105" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dec_mgr_inc" value="Damage
+approved?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="710" y="1180" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r_mgr_app_inc" value="Approve case (ManagerApproved)
+&amp; set ApprovedRepairCost" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="645" y="1265" width="190" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_mgr_rej_inc" value="Reject case (Rejected,
+ApprovedRepairCost = 0)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="745" y="1330" width="155" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_mgr_close" value="Review settlement &amp; click
+&apos;Complete Contract &amp; Refund&apos;
+(/complete-contract)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1410" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_calc_ref" value="Calculate NetRefund = max(0,
+InitialDeposit - ApprovedDamage
+- ExtraCharges)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1410" width="240" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_dec_refund" value="NetRefund
+&gt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="1490" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r_pay_napas" value="Execute Napas 24/7 Auto-Payout
+(FintechPayoutService) to customer
+refund bank account" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="1492" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_rec_ref" value="Record PaymentTransaction
+(Settlement_Refund = Success)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="1570" width="220" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_sys_complete" value="Update DepositSettlement = &apos;Completed&apos;,
+BookingStatus = &apos;Completed&apos; &amp;
+VehicleStatus (&apos;Maintenance&apos; / &apos;Cleaning&apos;)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="975" y="1600" width="250" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r_cust_recv_ref" value="Receive deposit refund
+&amp; completed contract" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1607" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="r_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="137" y="1667" width="25" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="e300" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_start" target="r_cust_ret">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e301" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_cust_ret" target="r_st_search">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e302" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_search" target="r_sys_load">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e303" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_load" target="r_st_inspect">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="200" />
+              <mxPoint x="450" y="200" />
+              <mxPoint x="450" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e304" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_inspect" target="r_st_extra">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e305" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_extra" target="r_dec_dmg">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e306" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_dmg" target="r_st_rec_dmg">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e307" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_rec_dmg" target="r_sys_calc_req">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e308" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_dmg" target="r_sys_calc_req">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="407" />
+            </Array>
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e309" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_calc_req" target="r_dec_exceed">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e310" value="Yes (Deficit)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_exceed" target="r_st_click_pay">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="572" />
+              <mxPoint x="450" y="572" />
+              <mxPoint x="450" y="625" />
+            </Array>
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e311" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_click_pay" target="r_sys_gen_vqr">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e312" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_gen_vqr" target="r_cust_pay_ex">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="690" />
+              <mxPoint x="150" y="690" />
+              <mxPoint x="150" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e313" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_cust_pay_ex" target="r_pay_vqr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="752" />
+              <mxPoint x="1430" y="752" />
+              <mxPoint x="1430" y="745" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e314" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_pay_vqr" target="r_sys_rec_ex">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="791" />
+              <mxPoint x="1215" y="791" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e315" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_rec_ex" target="r_cust_sign">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="791" />
+              <mxPoint x="150" y="791" />
+              <mxPoint x="150" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e316" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_exceed" target="r_cust_sign">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="572" />
+              <mxPoint x="940" y="815" />
+              <mxPoint x="150" y="815" />
+              <mxPoint x="150" y="840" />
+            </Array>
+            <mxPoint x="-10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e317" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_cust_sign" target="r_st_submit_ret">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e318" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_st_submit_ret" target="r_sys_save_ret">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e319" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_save_ret" target="r_dec_sys_dmg">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e320" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_sys_dmg" target="r_sys_nodmg_st">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="955" />
+              <mxPoint x="1000" y="1015" />
+            </Array>
+            <mxPoint x="-12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e321" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_nodmg_st" target="r_mgr_close">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="1042" />
+              <mxPoint x="638" y="1042" />
+              <mxPoint x="638" y="1437" />
+              <mxPoint x="660" y="1437" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e322" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_sys_dmg" target="r_sys_create_inc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1172" y="955" />
+              <mxPoint x="1172" y="1105" />
+            </Array>
+            <mxPoint x="12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e323" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_create_inc" target="r_mgr_rev_inc">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e324" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_mgr_rev_inc" target="r_dec_mgr_inc">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e325" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_mgr_inc" target="r_mgr_app_inc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1210" />
+              <mxPoint x="690" y="1265" />
+            </Array>
+            <mxPoint x="-12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e326" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_mgr_inc" target="r_mgr_rej_inc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="1210" />
+              <mxPoint x="850" y="1330" />
+            </Array>
+            <mxPoint x="12" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e327" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_mgr_app_inc" target="r_mgr_close">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1390" />
+              <mxPoint x="770" y="1390" />
+              <mxPoint x="770" y="1410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e328" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_mgr_rej_inc" target="r_mgr_close">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="822" y="1390" />
+              <mxPoint x="770" y="1390" />
+              <mxPoint x="770" y="1410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e329" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_mgr_close" target="r_sys_calc_ref">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e330" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_calc_ref" target="r_dec_refund">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e331" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_refund" target="r_pay_napas">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e332" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_pay_napas" target="r_sys_rec_ref">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e333" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_rec_ref" target="r_sys_complete">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430" y="1630" />
+              <mxPoint x="1225" y="1630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e334" value="No (0 VND)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_dec_refund" target="r_sys_complete">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e335" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_sys_complete" target="r_cust_recv_ref">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e336" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=classic;endFill=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" edge="1" parent="1" source="r_cust_recv_ref" target="r_end">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

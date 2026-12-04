@@ -1,0 +1,293 @@
+3.2 Use Cases (UC)
+ID
+Use Case
+Feature
+Description
+1
+View Vehicle Catalog
+Vehicle Discovery
+Allows users to view the list of vehicles offered by the company, including vehicle images, brands, types, seating capacity, and rental prices.
+2
+Search Vehicles
+Vehicle Discovery
+Allows users to search for available vehicles based on rental timeframe (pickup/return date &amp; time) and vehicle keywords at the central station.
+3
+Filter Vehicle Results
+Vehicle Discovery
+Allows users to filter vehicle search results by brand, vehicle type, seating capacity, and rental price range.
+4
+View Vehicle Details
+Vehicle Discovery
+Allows users to view detailed information about a selected vehicle, including specifications, images, rental rates, deposit policy, and amenities.
+5
+Register Account
+Account Registration &amp; Authentication
+Allows guests to create a customer account by providing basic registration details (Full Name, Email, Phone Number, Password), immediately activating the account for booking.
+6
+Login
+Account Registration &amp; Authentication
+Allows users to authenticate and access the system according to their assigned role (Customer, Staff, Manager, Administrator).
+7
+Google Authentication
+Account Registration &amp; Authentication
+Allows users to quickly register or log in using their Google account via Google OAuth 2.0.
+8
+Logout
+Account Registration &amp; Authentication
+Allows authenticated users to safely terminate their active session.
+9
+Reset Password
+Account Registration &amp; Authentication
+Allows users who forgot their password to recover account access via a time-limited secure reset link/token delivered to their registered email through the Email Service.
+10
+Manage Customer Profile
+Customer Account Management
+Allows customers to view and update their personal profile information, including Full Name, Phone Number, Citizen ID (CCCD)/Passport, and Driver's License number.
+11
+Change Password
+Customer Account Management
+Allows authenticated customers to change their account password after validating their current password.
+12
+Check Vehicle Availability
+Booking Creation
+Allows the system to check whether a selected vehicle is available without scheduling conflicts during the requested rental timeframe.
+13
+Select Rental Vehicle
+Booking Creation
+Allows customers to select a specific available vehicle from the catalog or search results to proceed with booking.
+14
+Create Booking
+Booking Creation
+Allows customers to provide required rental schedules, review price breakdowns and mandatory deposit requirements, and create a rental reservation.
+15
+View Booking Details
+Booking Management
+Allows customers to view detailed information, payment progress, vehicle specifications, and current status of a rental booking.
+16
+View Booking History
+Booking Management
+Allows customers to view their past, ongoing, completed, and cancelled bookings.
+17
+Cancel Booking
+Booking Management
+Allows customers to cancel an eligible pending booking prior to vehicle handover according to the cancellation and refund policy.
+18
+View Cancellation Policy
+Booking Management
+Allows customers to view cancellation penalty tiers, refund rules, and conditions applicable before and during booking cancellation.
+19
+Process Booking Payment
+Booking Payment Processing
+Allows the system to generate payment requests for rental fees and required deposits, process online payments via VNPay gateway or VietQR bank transfers, receive transaction callbacks, and confirm the booking upon verified payment.
+20
+View Payment History
+Payment History
+Allows customers to view their past payment transaction logs, payment methods, transaction receipts, and payment statuses.
+21
+Process Refund
+Refund Processing
+Allows the system to record and process eligible refunds for cancelled bookings or deposit releases back to customer accounts.
+22
+Manage In-App Booking Notifications
+Booking Notifications
+Displays real-time in-app status updates to the customer regarding booking confirmations, payment completions, and vehicle handover readiness.
+23
+Search Customer Booking
+Booking Operations
+Allows staff to look up customer bookings using booking ID, customer full name, or phone number.
+24
+View Booking Information
+Booking Operations
+Allows staff to view booking details, customer identity information, vehicle information, rental schedule, and deposit payment status.
+25
+Verify Customer Information
+Customer &amp; Rental Eligibility Verification
+Allows staff to physically verify the customer's Citizen ID (CCCD)/Passport and Driver's License upon arrival at the rental station.
+26
+Check Rental Eligibility
+Customer &amp; Rental Eligibility Verification
+Allows staff to verify whether the customer has completed required rental payments, deposit obligations, and identity verifications before handing over the vehicle.
+27
+Create Pre-Handover Inspection
+Pre-Handover Inspection
+Allows staff to initiate a pre-rental vehicle inspection record before handing over the vehicle.
+28
+Record Pre-Handover Vehicle Condition
+Pre-Handover Inspection
+Allows staff to record odometer mileage, fuel level percentage, interior cleanliness, included accessories, and pre-existing exterior scratches/damages.
+29
+Complete Pre-Handover Inspection
+Pre-Handover Inspection
+Allows staff to finalize and submit the completed pre-handover vehicle inspection checklist.
+30
+Handover Vehicle
+Vehicle Handover &amp; Contract Activation
+Allows staff to hand over the vehicle keys and registration documents to the customer after completing inspection and signing the handover agreement.
+31
+Activate Rental Contract
+Vehicle Handover &amp; Contract Activation
+Shifts the rental contract and vehicle status to 'Rented'/'Active' upon successful vehicle handover.
+32
+Record Vehicle Handover Evidence
+Vehicle Handover &amp; Contract Activation
+Allows staff to upload photos of vehicle condition at handover and capture photographic evidence of the customer-signed physical rental contract agreement as legally binding contract signature.
+33
+Search Active Rental Contract
+Vehicle Return Operations
+Allows staff to search and retrieve active rental contracts when customers return vehicles to the station.
+34
+Receive Returned Vehicle
+Vehicle Return Operations
+Allows staff to receive the rented vehicle and keys back from the customer at the designated rental station.
+35
+Complete Return Vehicle Inspection
+Return Inspection &amp; Damage Assessment
+Allows staff to record return mileage, fuel level, inspect for new exterior/interior damages, compare against pre-handover condition, calculate trip distance, and submit the return inspection.
+36
+Process Late Return
+Late Return Management
+Allows the system to automatically calculate and record overtime penalty fees when a vehicle is returned after the scheduled contract return time.
+37
+Record Additional Charges
+Additional Charge Management
+Allows staff to record additional charges related to late returns, fuel shortages, excess mileage, or minor damage repairs.
+38
+Report Rental Incident
+Incident &amp; Damage Management
+Allows customers or staff to report incidents occurring during or after the rental period with descriptive notes and on-site photo evidence.
+39
+Verify Rental Incident
+Incident &amp; Damage Management
+Allows managers to review reported incident details, examine photo evidence, and assess damage severity.
+40
+Manage Vehicle Damage Case
+Incident &amp; Damage Management
+Allows managers to investigate, manage, and oversee vehicle damage cases, garage repair estimates, and customer liability handling.
+41
+Approve Incident Settlement
+Settlement Approval
+Allows the manager to approve final repair costs and compensation amounts to be deducted from the customer's security deposit.
+42
+Calculate Final Rental Settlement
+Financial Settlement &amp; Deposit
+Allows the system to calculate final rental settlements (original deposit minus late fees, fuel difference, and approved incident damages) to determine refundable balances.
+43
+Process Deposit Settlement
+Financial Settlement &amp; Deposit
+Allows managers or authorized staff to process deposit deductions and authorize refunding the remaining deposit balance to the customer upon return completion.
+44
+Complete Rental Contract
+Rental Contract Closure
+Allows authorized staff or managers to finalize and close the rental contract, locking the record as an immutable completed operational snapshot.
+45
+Request Rental Extension
+Rental Extension Management
+Allows customers to request an extension of the current rental duration directly from their active booking.
+46
+Check Extension Availability
+Rental Extension Management
+Allows the system and staff to check vehicle availability and station fleet inventory, verifying if the current vehicle or an alternative vehicle of the same model can accommodate the extension without scheduling conflicts.
+47
+Approve Rental Extension
+Rental Extension Management
+Allows authorized managers or staff to approve or reject a customer's rental extension request based on fleet availability.
+48
+Process Extension Payment
+Rental Extension Management
+Allows customers to pay the additional rental fees resulting from an approved rental extension duration.
+49
+Update Rental Contract Period
+Rental Extension Management
+Updates the official contract return deadline and schedule upon successful payment verification of the approved extension.
+50
+View Vehicle List
+Fleet Management
+Allows managers to view all fleet vehicles managed by the company, including license plates, models, operational statuses, and rental rates.
+51
+Add Vehicle
+Fleet Management
+Allows managers to add a new vehicle to the rental fleet with full specifications, images, and pricing.
+52
+Update Vehicle Information
+Fleet Management
+Allows managers to update vehicle specifications, features, images, and rental rates.
+53
+Delete Vehicle
+Fleet Management
+Allows managers to remove or deactivate a vehicle from the system when it is retired or no longer available for rental.
+54
+Manage Vehicle Status
+Fleet Management
+Allows managers to update vehicle operational statuses (Available, Reserved, Rented, Maintenance, Inactive).
+55
+Manage Rental Price
+Pricing &amp; Rental Policy Management
+Allows managers to configure and update daily rental prices, hourly rates, and weekend/seasonal pricing adjustments.
+56
+Manage Rental Policy
+Pricing &amp; Rental Policy Management
+Allows managers to configure mandatory security deposit amounts, cancellation penalty rules, late return fees, and damage policies.
+57
+Manage Staff Accounts &amp; Shift Scheduling
+Staff Account Management
+Allows managers to create, update, and manage accounts, and assign 3 daily operational work shifts (Shift 1, Shift 2, Shift 3) for both Staff and Manager accounts.
+58
+View Revenue Reports
+Business Reporting
+Displays comprehensive financial analytics and charts covering rental fees, incident deductions, deposit cashflows, and net revenues by period.
+59
+Monitor Manager Dashboard
+Business Reporting
+Allows the Manager to monitor real-time fleet utilization (Total, Rented, Available vehicles) and quickly access pending operational tasks (pending incidents, pending settlements, vehicles in maintenance).
+60
+Manage User Accounts
+User Account Administration
+Allows the administrator to view, create, activate, deactivate, or edit user accounts across the entire system.
+61
+Manage Roles and Permissions
+Role &amp; Permission Management
+Allows the administrator to assign and update system roles (Admin, Manager, Staff, Customer) and manage account security access statuses.
+62
+Manage Vehicle Categories
+Vehicle Category Management
+Allows the administrator to manage vehicle classifications, including brands, vehicle body types, and seating capacities.
+63
+Monitor System Dashboard
+System Monitoring
+Allows the administrator to monitor high-level system metrics including registered user counts, active rentals, overall revenue, and system security health.
+64
+Monitor Staff Dashboard
+Business Reporting
+Allows station staff to monitor real-time daily operational schedules, tracking workload metrics including vehicles pending handover, vehicles pending return, and station tasks for the current shift.
+65
+Inspect Idle Station Vehicles &amp; Report Maintenance
+Station Operations &amp; Maintenance
+Allows station staff on duty to physically inspect, maintain, and record 4-point condition metrics for vehicles idle for 7+ days (12V battery test/engine idle/EV charge, 4-tire pressure, ODO/fuel, cleanliness). Automatically switches vehicle status to 'Maintenance' if battery death or critical defect is detected to block customer bookings, and enables Manager maintenance review and sign-off to restore 'Available' status.
+66
+View Vehicle Rental History
+Lifecycle Tracking
+Allows Admin and Manager to track the entire operational lifecycle of a specific vehicle, including historical rental bookings, renter identities, handover/return inspections, maintenance logs, and incident records.
+67
+Manage &amp; View Rental Contracts
+Rental Contract Management
+Provides Admin and Manager with a centralized management registry for active and completed rental contracts ('InProgress' and 'Completed' only; excludes pending or cancelled bookings). Displays customer signed physical contract photograph as legal signature evidence, itemized financial billing, and supports standardized A4 PDF contract export.
+68
+Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR
+Payment &amp; Deposit Settlement
+Allows Staff and Customers to process 100% cashless security deposit payments and record refund bank account details at vehicle handover, as well as pay any extra compensation deficit  via dynamic Fintech VietQR (Napas 24/7) upon vehicle return.
+69
+Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement
+Payment &amp; Billing
+Allows Customers, Managers, and Admins to view, verify, print, and export the official Electronic Value-Added Tax (VAT) Invoice and itemized Deposit Settlement Statement with full tax breakdown, extra charges, deposit deductions, and refund transaction references.
+70
+Visual Vehicle Fleet Schedule &amp; Timeline Management
+Fleet Operations &amp; Dispatch
+Provides Manager and Admin with an interactive Gantt-style schedule timeline of all vehicles across the fleet, color-coding operational statuses (Available, In Progress, Maintenance) to visualize utilization, spot scheduling gaps, coordinate booking extensions, and reassign vehicles without scheduling conflicts.
+3.3 Use Case Diagrams
+3.3.1 UCs for Guest
+3.3.2 UCs for Admin
+3.3.3 UCs for Staff
+3.3.4 UCs for User
+3.3.5 Actor Generalization Diagram
+3.3.6 UCs for Customer
+3.3.5 UCs for Manager

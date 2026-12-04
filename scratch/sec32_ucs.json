@@ -1,0 +1,422 @@
+[
+  {
+    "id": "1",
+    "name": "View Vehicle Catalog",
+    "feature": "Vehicle Discovery",
+    "desc": "Allows users to view the list of vehicles offered by the company, including vehicle images, brands, types, seating capacity, and rental prices."
+  },
+  {
+    "id": "2",
+    "name": "Search Vehicles",
+    "feature": "Vehicle Discovery",
+    "desc": "Allows users to search for available vehicles based on rental timeframe (pickup/return date &amp; time) and vehicle keywords at the central station."
+  },
+  {
+    "id": "3",
+    "name": "Filter Vehicle Results",
+    "feature": "Vehicle Discovery",
+    "desc": "Allows users to filter vehicle search results by brand, vehicle type, seating capacity, and rental price range."
+  },
+  {
+    "id": "4",
+    "name": "View Vehicle Details",
+    "feature": "Vehicle Discovery",
+    "desc": "Allows users to view detailed information about a selected vehicle, including specifications, images, rental rates, deposit policy, and amenities."
+  },
+  {
+    "id": "5",
+    "name": "Register Account",
+    "feature": "Account Registration &amp; Authentication",
+    "desc": "Allows guests to create a customer account by providing basic registration details (Full Name, Email, Phone Number, Password), immediately activating the account for booking."
+  },
+  {
+    "id": "6",
+    "name": "Login",
+    "feature": "Account Registration &amp; Authentication",
+    "desc": "Allows users to authenticate and access the system according to their assigned role (Customer, Staff, Manager, Administrator)."
+  },
+  {
+    "id": "7",
+    "name": "Google Authentication",
+    "feature": "Account Registration &amp; Authentication",
+    "desc": "Allows users to quickly register or log in using their Google account via Google OAuth 2.0."
+  },
+  {
+    "id": "8",
+    "name": "Logout",
+    "feature": "Account Registration &amp; Authentication",
+    "desc": "Allows authenticated users to safely terminate their active session."
+  },
+  {
+    "id": "9",
+    "name": "Reset Password",
+    "feature": "Account Registration &amp; Authentication",
+    "desc": "Allows users who forgot their password to recover account access via a time-limited secure reset link/token delivered to their registered email through the Email Service."
+  },
+  {
+    "id": "10",
+    "name": "Manage Customer Profile",
+    "feature": "Customer Account Management",
+    "desc": "Allows customers to view and update their personal profile information, including Full Name, Phone Number, Citizen ID (CCCD)/Passport, and Driver's License number."
+  },
+  {
+    "id": "11",
+    "name": "Change Password",
+    "feature": "Customer Account Management",
+    "desc": "Allows authenticated customers to change their account password after validating their current password."
+  },
+  {
+    "id": "12",
+    "name": "Check Vehicle Availability",
+    "feature": "Booking Creation",
+    "desc": "Allows the system to check whether a selected vehicle is available without scheduling conflicts during the requested rental timeframe."
+  },
+  {
+    "id": "13",
+    "name": "Select Rental Vehicle",
+    "feature": "Booking Creation",
+    "desc": "Allows customers to select a specific available vehicle from the catalog or search results to proceed with booking."
+  },
+  {
+    "id": "14",
+    "name": "Create Booking",
+    "feature": "Booking Creation",
+    "desc": "Allows customers to provide required rental schedules, review price breakdowns and mandatory deposit requirements, and create a rental reservation."
+  },
+  {
+    "id": "15",
+    "name": "View Booking Details",
+    "feature": "Booking Management",
+    "desc": "Allows customers to view detailed information, payment progress, vehicle specifications, and current status of a rental booking."
+  },
+  {
+    "id": "16",
+    "name": "View Booking History",
+    "feature": "Booking Management",
+    "desc": "Allows customers to view their past, ongoing, completed, and cancelled bookings."
+  },
+  {
+    "id": "17",
+    "name": "Cancel Booking",
+    "feature": "Booking Management",
+    "desc": "Allows customers to cancel an eligible pending booking prior to vehicle handover according to the cancellation and refund policy."
+  },
+  {
+    "id": "18",
+    "name": "View Cancellation Policy",
+    "feature": "Booking Management",
+    "desc": "Allows customers to view cancellation penalty tiers, refund rules, and conditions applicable before and during booking cancellation."
+  },
+  {
+    "id": "19",
+    "name": "Process Booking Payment",
+    "feature": "Booking Payment Processing",
+    "desc": "Allows the system to generate payment requests for rental fees and required deposits, process online payments via VNPay gateway or VietQR bank transfers, receive transaction callbacks, and confirm the booking upon verified payment."
+  },
+  {
+    "id": "20",
+    "name": "View Payment History",
+    "feature": "Payment History",
+    "desc": "Allows customers to view their past payment transaction logs, payment methods, transaction receipts, and payment statuses."
+  },
+  {
+    "id": "21",
+    "name": "Process Refund",
+    "feature": "Refund Processing",
+    "desc": "Allows the system to record and process eligible refunds for cancelled bookings or deposit releases back to customer accounts."
+  },
+  {
+    "id": "22",
+    "name": "Manage In-App Booking Notifications",
+    "feature": "Booking Notifications",
+    "desc": "Displays real-time in-app status updates to the customer regarding booking confirmations, payment completions, and vehicle handover readiness."
+  },
+  {
+    "id": "23",
+    "name": "Search Customer Booking",
+    "feature": "Booking Operations",
+    "desc": "Allows staff to look up customer bookings using booking ID, customer full name, or phone number."
+  },
+  {
+    "id": "24",
+    "name": "View Booking Information",
+    "feature": "Booking Operations",
+    "desc": "Allows staff to view booking details, customer identity information, vehicle information, rental schedule, and deposit payment status."
+  },
+  {
+    "id": "25",
+    "name": "Verify Customer Information",
+    "feature": "Customer &amp; Rental Eligibility Verification",
+    "desc": "Allows staff to physically verify the customer's Citizen ID (CCCD)/Passport and Driver's License upon arrival at the rental station."
+  },
+  {
+    "id": "26",
+    "name": "Check Rental Eligibility",
+    "feature": "Customer &amp; Rental Eligibility Verification",
+    "desc": "Allows staff to verify whether the customer has completed required rental payments, deposit obligations, and identity verifications before handing over the vehicle."
+  },
+  {
+    "id": "27",
+    "name": "Create Pre-Handover Inspection",
+    "feature": "Pre-Handover Inspection",
+    "desc": "Allows staff to initiate a pre-rental vehicle inspection record before handing over the vehicle."
+  },
+  {
+    "id": "28",
+    "name": "Record Pre-Handover Vehicle Condition",
+    "feature": "Pre-Handover Inspection",
+    "desc": "Allows staff to record odometer mileage, fuel level percentage, interior cleanliness, included accessories, and pre-existing exterior scratches/damages."
+  },
+  {
+    "id": "29",
+    "name": "Complete Pre-Handover Inspection",
+    "feature": "Pre-Handover Inspection",
+    "desc": "Allows staff to finalize and submit the completed pre-handover vehicle inspection checklist."
+  },
+  {
+    "id": "30",
+    "name": "Handover Vehicle",
+    "feature": "Vehicle Handover &amp; Contract Activation",
+    "desc": "Allows staff to hand over the vehicle keys and registration documents to the customer after completing inspection and signing the handover agreement."
+  },
+  {
+    "id": "31",
+    "name": "Activate Rental Contract",
+    "feature": "Vehicle Handover &amp; Contract Activation",
+    "desc": "Shifts the rental contract and vehicle status to 'Rented'/'Active' upon successful vehicle handover."
+  },
+  {
+    "id": "32",
+    "name": "Record Vehicle Handover Evidence",
+    "feature": "Vehicle Handover &amp; Contract Activation",
+    "desc": "Allows staff to upload photos of vehicle condition at handover and capture photographic evidence of the customer-signed physical rental contract agreement as legally binding contract signature."
+  },
+  {
+    "id": "33",
+    "name": "Search Active Rental Contract",
+    "feature": "Vehicle Return Operations",
+    "desc": "Allows staff to search and retrieve active rental contracts when customers return vehicles to the station."
+  },
+  {
+    "id": "34",
+    "name": "Receive Returned Vehicle",
+    "feature": "Vehicle Return Operations",
+    "desc": "Allows staff to receive the rented vehicle and keys back from the customer at the designated rental station."
+  },
+  {
+    "id": "35",
+    "name": "Complete Return Vehicle Inspection",
+    "feature": "Return Inspection &amp; Damage Assessment",
+    "desc": "Allows staff to record return mileage, fuel level, inspect for new exterior/interior damages, compare against pre-handover condition, calculate trip distance, and submit the return inspection."
+  },
+  {
+    "id": "36",
+    "name": "Process Late Return",
+    "feature": "Late Return Management",
+    "desc": "Allows the system to automatically calculate and record overtime penalty fees when a vehicle is returned after the scheduled contract return time."
+  },
+  {
+    "id": "37",
+    "name": "Record Additional Charges",
+    "feature": "Additional Charge Management",
+    "desc": "Allows staff to record additional charges related to late returns, fuel shortages, excess mileage, or minor damage repairs."
+  },
+  {
+    "id": "38",
+    "name": "Report Rental Incident",
+    "feature": "Incident &amp; Damage Management",
+    "desc": "Allows customers or staff to report incidents occurring during or after the rental period with descriptive notes and on-site photo evidence."
+  },
+  {
+    "id": "39",
+    "name": "Verify Rental Incident",
+    "feature": "Incident &amp; Damage Management",
+    "desc": "Allows managers to review reported incident details, examine photo evidence, and assess damage severity."
+  },
+  {
+    "id": "40",
+    "name": "Manage Vehicle Damage Case",
+    "feature": "Incident &amp; Damage Management",
+    "desc": "Allows managers to investigate, manage, and oversee vehicle damage cases, garage repair estimates, and customer liability handling."
+  },
+  {
+    "id": "41",
+    "name": "Approve Incident Settlement",
+    "feature": "Settlement Approval",
+    "desc": "Allows the manager to approve final repair costs and compensation amounts to be deducted from the customer's security deposit."
+  },
+  {
+    "id": "42",
+    "name": "Calculate Final Rental Settlement",
+    "feature": "Financial Settlement &amp; Deposit",
+    "desc": "Allows the system to calculate final rental settlements (original deposit minus late fees, fuel difference, and approved incident damages) to determine refundable balances."
+  },
+  {
+    "id": "43",
+    "name": "Process Deposit Settlement",
+    "feature": "Financial Settlement &amp; Deposit",
+    "desc": "Allows managers or authorized staff to process deposit deductions and authorize refunding the remaining deposit balance to the customer upon return completion."
+  },
+  {
+    "id": "44",
+    "name": "Complete Rental Contract",
+    "feature": "Rental Contract Closure",
+    "desc": "Allows authorized staff or managers to finalize and close the rental contract, locking the record as an immutable completed operational snapshot."
+  },
+  {
+    "id": "45",
+    "name": "Request Rental Extension",
+    "feature": "Rental Extension Management",
+    "desc": "Allows customers to request an extension of the current rental duration directly from their active booking."
+  },
+  {
+    "id": "46",
+    "name": "Check Extension Availability",
+    "feature": "Rental Extension Management",
+    "desc": "Allows the system and staff to check vehicle availability and station fleet inventory, verifying if the current vehicle or an alternative vehicle of the same model can accommodate the extension without scheduling conflicts."
+  },
+  {
+    "id": "47",
+    "name": "Approve Rental Extension",
+    "feature": "Rental Extension Management",
+    "desc": "Allows authorized managers or staff to approve or reject a customer's rental extension request based on fleet availability."
+  },
+  {
+    "id": "48",
+    "name": "Process Extension Payment",
+    "feature": "Rental Extension Management",
+    "desc": "Allows customers to pay the additional rental fees resulting from an approved rental extension duration."
+  },
+  {
+    "id": "49",
+    "name": "Update Rental Contract Period",
+    "feature": "Rental Extension Management",
+    "desc": "Updates the official contract return deadline and schedule upon successful payment verification of the approved extension."
+  },
+  {
+    "id": "50",
+    "name": "View Vehicle List",
+    "feature": "Fleet Management",
+    "desc": "Allows managers to view all fleet vehicles managed by the company, including license plates, models, operational statuses, and rental rates."
+  },
+  {
+    "id": "51",
+    "name": "Add Vehicle",
+    "feature": "Fleet Management",
+    "desc": "Allows managers to add a new vehicle to the rental fleet with full specifications, images, and pricing."
+  },
+  {
+    "id": "52",
+    "name": "Update Vehicle Information",
+    "feature": "Fleet Management",
+    "desc": "Allows managers to update vehicle specifications, features, images, and rental rates."
+  },
+  {
+    "id": "53",
+    "name": "Delete Vehicle",
+    "feature": "Fleet Management",
+    "desc": "Allows managers to remove or deactivate a vehicle from the system when it is retired or no longer available for rental."
+  },
+  {
+    "id": "54",
+    "name": "Manage Vehicle Status",
+    "feature": "Fleet Management",
+    "desc": "Allows managers to update vehicle operational statuses (Available, Reserved, Rented, Maintenance, Inactive)."
+  },
+  {
+    "id": "55",
+    "name": "Manage Rental Price",
+    "feature": "Pricing &amp; Rental Policy Management",
+    "desc": "Allows managers to configure and update daily rental prices, hourly rates, and weekend/seasonal pricing adjustments."
+  },
+  {
+    "id": "56",
+    "name": "Manage Rental Policy",
+    "feature": "Pricing &amp; Rental Policy Management",
+    "desc": "Allows managers to configure mandatory security deposit amounts, cancellation penalty rules, late return fees, and damage policies."
+  },
+  {
+    "id": "57",
+    "name": "Manage Staff Accounts &amp; Shift Scheduling",
+    "feature": "Staff Account Management",
+    "desc": "Allows managers to create, update, and manage accounts, and assign 3 daily operational work shifts (Shift 1, Shift 2, Shift 3) for both Staff and Manager accounts."
+  },
+  {
+    "id": "58",
+    "name": "View Revenue Reports",
+    "feature": "Business Reporting",
+    "desc": "Displays comprehensive financial analytics and charts covering rental fees, incident deductions, deposit cashflows, and net revenues by period."
+  },
+  {
+    "id": "59",
+    "name": "Monitor Manager Dashboard",
+    "feature": "Business Reporting",
+    "desc": "Allows the Manager to monitor real-time fleet utilization (Total, Rented, Available vehicles) and quickly access pending operational tasks (pending incidents, pending settlements, vehicles in maintenance)."
+  },
+  {
+    "id": "60",
+    "name": "Manage User Accounts",
+    "feature": "User Account Administration",
+    "desc": "Allows the administrator to view, create, activate, deactivate, or edit user accounts across the entire system."
+  },
+  {
+    "id": "61",
+    "name": "Manage Roles and Permissions",
+    "feature": "Role &amp; Permission Management",
+    "desc": "Allows the administrator to assign and update system roles (Admin, Manager, Staff, Customer) and manage account security access statuses."
+  },
+  {
+    "id": "62",
+    "name": "Manage Vehicle Categories",
+    "feature": "Vehicle Category Management",
+    "desc": "Allows the administrator to manage vehicle classifications, including brands, vehicle body types, and seating capacities."
+  },
+  {
+    "id": "63",
+    "name": "Monitor System Dashboard",
+    "feature": "System Monitoring",
+    "desc": "Allows the administrator to monitor high-level system metrics including registered user counts, active rentals, overall revenue, and system security health."
+  },
+  {
+    "id": "64",
+    "name": "Monitor Staff Dashboard",
+    "feature": "Business Reporting",
+    "desc": "Allows station staff to monitor real-time daily operational schedules, tracking workload metrics including vehicles pending handover, vehicles pending return, and station tasks for the current shift."
+  },
+  {
+    "id": "65",
+    "name": "Inspect Idle Station Vehicles &amp; Report Maintenance",
+    "feature": "Station Operations &amp; Maintenance",
+    "desc": "Allows station staff on duty to physically inspect, maintain, and record 4-point condition metrics for vehicles idle for 7+ days (12V battery test/engine idle/EV charge, 4-tire pressure, ODO/fuel, cleanliness). Automatically switches vehicle status to 'Maintenance' if battery death or critical defect is detected to block customer bookings, and enables Manager maintenance review and sign-off to restore 'Available' status."
+  },
+  {
+    "id": "66",
+    "name": "View Vehicle Rental History",
+    "feature": "Lifecycle Tracking",
+    "desc": "Allows Admin and Manager to track the entire operational lifecycle of a specific vehicle, including historical rental bookings, renter identities, handover/return inspections, maintenance logs, and incident records."
+  },
+  {
+    "id": "67",
+    "name": "Manage &amp; View Rental Contracts",
+    "feature": "Rental Contract Management",
+    "desc": "Provides Admin and Manager with a centralized management registry for active and completed rental contracts ('InProgress' and 'Completed' only; excludes pending or cancelled bookings). Displays customer signed physical contract photograph as legal signature evidence, itemized financial billing, and supports standardized A4 PDF contract export."
+  },
+  {
+    "id": "68",
+    "name": "Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR",
+    "feature": "Payment &amp; Deposit Settlement",
+    "desc": "Allows Staff and Customers to process 100% cashless security deposit payments and record refund bank account details at vehicle handover, as well as pay any extra compensation deficit  via dynamic Fintech VietQR (Napas 24/7) upon vehicle return."
+  },
+  {
+    "id": "69",
+    "name": "Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement",
+    "feature": "Payment &amp; Billing",
+    "desc": "Allows Customers, Managers, and Admins to view, verify, print, and export the official Electronic Value-Added Tax (VAT) Invoice and itemized Deposit Settlement Statement with full tax breakdown, extra charges, deposit deductions, and refund transaction references."
+  },
+  {
+    "id": "70",
+    "name": "Visual Vehicle Fleet Schedule &amp; Timeline Management",
+    "feature": "Fleet Operations &amp; Dispatch",
+    "desc": "Provides Manager and Admin with an interactive Gantt-style schedule timeline of all vehicles across the fleet, color-coding operational statuses (Available, In Progress, Maintenance) to visualize utilization, spot scheduling gaps, coordinate booking extensions, and reassign vehicles without scheduling conflicts."
+  }
+]

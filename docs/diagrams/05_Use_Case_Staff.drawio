@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="uc_staff" name="UC 3.3 - Staff Use Case">
+    <mxGraphModel dx="1504" dy="827" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_boundary" parent="1" style="shape=rect;html=1;verticalAlign=top;align=center;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;spacingTop=8;" value="Car Rental Booking System" vertex="1">
+          <mxGeometry height="780" width="680" x="220" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="act_staff" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCE8FC;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;" value="Staff" vertex="1">
+          <mxGeometry height="70" width="35" x="75" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act_vietqr" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCE8FC;strokeColor=#000000;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;" value="Payment Gateway (VietQR MBBank)" vertex="1">
+          <mxGeometry height="70" width="35" x="980" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dash" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="View Station Dashboard &amp; Search Bookings" vertex="1">
+          <mxGeometry height="58" width="195" x="280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_handover" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="Handover Vehicle" vertex="1">
+          <mxGeometry height="58" width="190" x="280" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_evidence" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="View Handover Report &amp; Contract Evidences" vertex="1">
+          <mxGeometry height="58" width="195" x="280" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_return" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="Process Vehicle Return" vertex="1">
+          <mxGeometry height="58" width="190" x="280" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_lot" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="Perform Daily Lot Inspection (Night Shift)" vertex="1">
+          <mxGeometry height="55" width="195" x="300" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_logout" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontFamily=Helvetica;fontColor=#000000;fontStyle=1;align=center;verticalAlign=middle;" value="Logout" vertex="1">
+          <mxGeometry height="45" width="145" x="280" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ho_dep" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Collect Deposit via VietQR &amp; Save Refund Bank Info" vertex="1">
+          <mxGeometry height="55" width="220" x="625" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ho_ver" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Verify Customer Identity &amp; Original Documents (CCCD, GPLX)" vertex="1">
+          <mxGeometry height="55" width="225" x="625" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ho_insp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Create Pre-Handover Inspection, Upload 10 Photos &amp; Digital Signature" vertex="1">
+          <mxGeometry height="58" width="235" x="625" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ho_reass" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Reassign Available Vehicle (Same Model at Station)" vertex="1">
+          <mxGeometry height="52" width="220" x="625" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ret_insp" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Create Return Inspection, Upload 8 Photos &amp; Digital Signature" vertex="1">
+          <mxGeometry height="58" width="235" x="625" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ret_extra" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Record Extra Charges (Late, Fuel, Toll, Cleaning, Smoking)" vertex="1">
+          <mxGeometry height="55" width="230" x="625" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ret_dmg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Report Vehicle Damage &amp; Create Incident Case" vertex="1">
+          <mxGeometry height="55" width="220" x="625" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ret_vqr" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=11;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Collect Extra Compensation Deficit via VietQR" vertex="1">
+          <mxGeometry height="55" width="220" x="625" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="e100" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_dash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e101" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_handover" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e102" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_evidence" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e103" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_return" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e104" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_lot" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e105" edge="1" parent="1" source="act_staff" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;" target="uc_logout" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e106" edge="1" parent="1" source="uc_handover" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_ho_dep" value="&amp;lt;&lt;code&gt;include&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e107" edge="1" parent="1" source="uc_handover" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_ho_ver" value="&amp;lt;&lt;code&gt;include&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e108" edge="1" parent="1" source="uc_handover" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_ho_insp" value="&amp;lt;&lt;code&gt;include&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e109" edge="1" parent="1" source="uc_ho_reass" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_handover" value="&amp;lt;&lt;code&gt;extend&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e110" edge="1" parent="1" source="uc_return" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_ret_insp" value="&amp;lt;&lt;code&gt;include&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e111" edge="1" parent="1" source="uc_ret_extra" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_return" value="&amp;lt;&lt;code&gt;extend&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e112" edge="1" parent="1" source="uc_ret_dmg" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_return" value="&amp;lt;&lt;code&gt;extend&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e113" edge="1" parent="1" source="uc_ret_vqr" style="endArrow=open;endSize=10;dashed=1;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;fontSize=10;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#ffffff;" target="uc_return" value="&amp;lt;&lt;code&gt;extend&lt;/code&gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e114" edge="1" parent="1" source="uc_ho_dep" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="act_vietqr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e115" edge="1" parent="1" source="uc_ret_vqr" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="act_vietqr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

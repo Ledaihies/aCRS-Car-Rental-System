@@ -1,0 +1,231 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+
+<%-- Tự động nhận diện managerPage dựa vào servletPath nếu chưa được set hoặc rỗng --%>
+<c:if test="${empty managerPage}">
+    <c:set var="_reqPath" value="${pageContext.request.servletPath}" />
+    <c:choose>
+        <c:when test="${fn:contains(_reqPath, 'dashboard')}"><c:set var="managerPage" value="dashboard"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'vehicle-timeline')}"><c:set var="managerPage" value="timeline"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'vehicles')}"><c:set var="managerPage" value="vehicles"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'maintenance')}"><c:set var="managerPage" value="maintenance"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'inspections')}"><c:set var="managerPage" value="inspections"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'staff')}"><c:set var="managerPage" value="staff"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'incidents') || fn:contains(_reqPath, 'damage-case')}"><c:set var="managerPage" value="incidents"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'extensions')}"><c:set var="managerPage" value="extensions"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'complete-contract') || fn:contains(_reqPath, 'settlements')}"><c:set var="managerPage" value="settlements"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'shift-reports')}"><c:set var="managerPage" value="shift-reports"/></c:when>
+        <c:when test="${fn:contains(_reqPath, 'revenue')}"><c:set var="managerPage" value="revenue"/></c:when>
+    </c:choose>
+</c:if>
+
+<aside class="sidebar w-64 bg-[#0f172a] flex flex-col shrink-0 text-white" style="width: 260px; min-width: 260px; height: 100vh; position: sticky; top: 0; background-color: #0f172a !important; border-right: 1px solid #1e293b !important; color: #ffffff !important; z-index: 50;">
+    <div class="sidebar-header h-16 flex items-center px-6 border-b border-[#1e293b]" style="height: 64px; padding: 0 24px; border-bottom: 1px solid #1e293b; background: #0f172a; display: flex; align-items: center;">
+        <a href="${pageContext.request.contextPath}/manager/vehicles" style="color: #ffffff; text-decoration: none; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 12px; letter-spacing: -0.025em;">
+            <i class="fa-solid fa-car text-blue-400 mr-2 text-lg"></i>
+            <span class="tracking-tight text-white font-bold">Manager Portal</span>
+        </a>
+    </div>
+    <ul class="sidebar-menu flex-1 p-4 space-y-1.5 overflow-y-auto text-sm" style="list-style: none; margin: 0; padding: 16px 12px; flex: 1; overflow-y: auto;">
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/dashboard" data-page="dashboard" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'dashboard' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-chart-line w-6 mr-2"></i> Dashboard
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/vehicles" data-page="vehicles" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'vehicles' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-car-side w-6 mr-2"></i> Quản lý Đội xe
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/vehicle-timeline" data-page="timeline" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'timeline' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-calendar-days w-6 mr-2"></i> Lịch trình xe (Timeline)
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/maintenance" data-page="maintenance" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'maintenance' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-screwdriver-wrench w-6 mr-2"></i> Bảo dưỡng xe
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/inspections" data-page="inspections" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'inspections' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-id-card w-6 mr-2"></i> Đăng kiểm xe
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/staff" data-page="staff" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'staff' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-users-gear w-6 mr-2"></i> Tài khoản Staff
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/incidents?action=list" data-page="incidents" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'incidents' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-file-signature w-6 mr-2"></i> Duyệt sự cố
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/extensions" data-page="extensions" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'extensions' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-clock-rotate-left w-6 mr-2"></i> Quản lý xe gia hạn
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/complete-contract" data-page="settlements" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'settlements' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-money-check-dollar w-6 mr-2"></i> Quyết toán &amp; Đóng hợp đồng
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/shift-reports" data-page="shift-reports" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'shift-reports' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-file-lines w-6 mr-2"></i> Báo cáo ca Staff
+                <c:if test="${pendingCount > 0}"><span style="margin-left:auto; background:#f59e0b; color:#111; border-radius:999px; padding:0 8px; font-size:11px; font-weight:800;">${pendingCount}</span></c:if>
+            </a>
+        </li>
+        <li style="margin-bottom: 4px;">
+            <a href="${pageContext.request.contextPath}/manager/revenue" data-page="revenue" class="sidebar-link flex items-center px-4 py-2.5 rounded-lg transition ${managerPage == 'revenue' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-file-invoice-dollar w-6 mr-2"></i> Đối soát &amp; Doanh thu
+            </a>
+        </li>
+    </ul>
+    <div class="sidebar-footer p-4 border-t border-[#1e293b]" style="padding: 16px 20px; border-top: 1px solid #1e293b; background: #0f172a;">
+        <a href="${pageContext.request.contextPath}/logout" class="flex items-center px-4 py-2.5 text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-[#1e293b] rounded-lg transition" style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s;">
+            <i class="fa-solid fa-right-from-bracket w-6 mr-2"></i> Đăng xuất
+        </a>
+    </div>
+</aside>
+<style>
+/* Đảm bảo Manager Sidebar luôn có màu Dark Navy #0f172a đồng nhất với Admin */
+.sidebar, aside.sidebar {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    border-right: 1px solid #1e293b !important;
+    color: #ffffff !important;
+}
+.sidebar-header, aside.sidebar .sidebar-header {
+    background: #0f172a !important;
+    border-bottom: 1px solid #1e293b !important;
+}
+.sidebar-header a, aside.sidebar .sidebar-header a {
+    color: #ffffff !important;
+}
+.sidebar-menu, aside.sidebar .sidebar-menu {
+    background: #0f172a !important;
+}
+.sidebar-menu li a, aside.sidebar .sidebar-menu li a {
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    transition: all 0.2s ease !important;
+}
+.sidebar-menu li a i, aside.sidebar .sidebar-menu li a i {
+    color: #94a3b8 !important;
+    width: 20px !important;
+    text-align: center !important;
+}
+.sidebar-menu li a:hover, aside.sidebar .sidebar-menu li a:hover {
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+.sidebar-menu li a:hover i, aside.sidebar .sidebar-menu li a:hover i {
+    color: #ffffff !important;
+}
+.sidebar-menu li a.active, aside.sidebar .sidebar-menu li a.active {
+    background: #334155 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+.sidebar-menu li a.active i, aside.sidebar .sidebar-menu li a.active i {
+    color: #ffffff !important;
+}
+.sidebar-footer, aside.sidebar .sidebar-footer {
+    border-top: 1px solid #1e293b !important;
+    background: #0f172a !important;
+    padding: 16px 20px !important;
+}
+.sidebar-footer a, aside.sidebar .sidebar-footer a {
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+.sidebar-footer a:hover, aside.sidebar .sidebar-footer a:hover {
+    background: #1e293b !important;
+    color: #f87171 !important;
+}
+.sidebar-footer a:hover i, aside.sidebar .sidebar-footer a:hover i {
+    color: #f87171 !important;
+}
+</style>
+<script>
+(function() {
+    function highlightActiveManagerNav() {
+        try {
+            var curPath = window.location.pathname;
+            var curSearch = window.location.search;
+            var links = document.querySelectorAll('aside.sidebar .sidebar-menu a.sidebar-link');
+            if (!links || links.length === 0) return;
+
+            var matchedLink = null;
+
+            // 1. Kiểm tra khớp chính xác cả path và query param (ví dụ incidents?action=list)
+            links.forEach(function(link) {
+                var href = link.getAttribute('href');
+                if (!href) return;
+                var u = new URL(href, window.location.origin);
+                if (u.pathname === curPath && u.search && curSearch.indexOf(u.search) !== -1) {
+                    matchedLink = link;
+                }
+            });
+
+            // 2. Kiểm tra khớp chính xác pathname
+            if (!matchedLink) {
+                links.forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (!href) return;
+                    var u = new URL(href, window.location.origin);
+                    if (u.pathname === curPath) {
+                        matchedLink = link;
+                    }
+                });
+            }
+
+            // 3. Khớp tiền tố (prefix) cho các trang con/chi tiết
+            if (!matchedLink) {
+                links.forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (!href) return;
+                    var u = new URL(href, window.location.origin);
+                    // Ngoại trừ /manager/vehicles nếu đang ở subpath đặc thù như /manager/vehicle-timeline
+                    if (u.pathname !== '/' && u.pathname !== '${pageContext.request.contextPath}/manager/vehicles' && curPath.startsWith(u.pathname)) {
+                        matchedLink = link;
+                    }
+                });
+            }
+
+            // Nếu tìm thấy link tương ứng, kích hoạt class active và bỏ active các mục khác
+            if (matchedLink) {
+                links.forEach(function(l) {
+                    l.classList.remove('active', 'font-semibold', 'bg-[#334155]', 'text-white');
+                    l.classList.add('font-medium', 'text-gray-400');
+                });
+                matchedLink.classList.add('active', 'font-semibold', 'bg-[#334155]', 'text-white');
+                matchedLink.classList.remove('font-medium', 'text-gray-400');
+            }
+        } catch (e) {
+            console.warn('Manager sidebar nav sync error:', e);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', highlightActiveManagerNav);
+    } else {
+        highlightActiveManagerNav();
+    }
+})();
+</script>

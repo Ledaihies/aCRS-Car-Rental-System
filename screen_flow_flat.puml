@@ -1,0 +1,166 @@
+@startuml
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam roundCorner 10
+skinparam shadowing false
+skinparam linetype ortho
+
+skinparam rectangle {
+    BackgroundColor #dae8fc
+    BorderColor #6c8ebf
+    FontColor #000000
+    FontSize 12
+    FontStyle bold
+}
+
+' Highlight Dashboards & Key Entry Points (Màu xanh lá)
+rectangle "Login Page" as Login_Page #d5e8d4
+rectangle "Staff Dashboard" as Staff_Dashboard #d5e8d4
+rectangle "Manager Dashboard" as Manager_Dashboard #d5e8d4
+rectangle "Admin Dashboard" as Admin_Dashboard #d5e8d4
+
+' ==============================================================
+' 1. AUTHENTICATION & PUBLIC SCREENS
+' ==============================================================
+rectangle "Register Page" as Register_Page
+rectangle "Forgot Password Page" as Forgot_Password_Page
+rectangle "Reset Password Page" as Reset_Password_Page
+rectangle "Policy & FAQ Page" as Policy_FAQ_Page
+rectangle "About Us Page" as About_Us_Page
+
+' ==============================================================
+' 2. CUSTOMER PORTAL SCREENS
+' ==============================================================
+rectangle "Home Page" as Home_Page
+rectangle "User Profile Page" as User_Profile_Page
+rectangle "Payment History Page" as Payment_History_Page
+rectangle "Vehicle List &\nSearch Page" as Vehicle_List_Page
+rectangle "Vehicle Detail Page" as Vehicle_Detail_Page
+rectangle "Booking Confirmation Page" as Booking_Confirmation_Page
+rectangle "Payment Gateway Page" as Payment_Gateway_Page
+rectangle "Payment Success Page" as Payment_Success_Page
+rectangle "Booking History Page" as Booking_History_Page
+rectangle "Booking Detail Page" as Booking_Detail_Page
+rectangle "Invoice Page" as Invoice_Page
+rectangle "Rental Extension\nRequest Page" as Rental_Extension_Req_Page
+rectangle "Report Incident Page" as Report_Incident_Page
+rectangle "Customer Incident\nHistory Page" as Customer_Incident_History_Page
+rectangle "Self-Resolve &\nInvoice Upload Page" as Customer_Incident_Resolve_Page
+
+' ==============================================================
+' 3. STAFF PORTAL SCREENS (CHỈ ĐIỀU HƯỚNG NỘI BỘ STAFF)
+' ==============================================================
+rectangle "Booking Search Page" as Booking_Search_Page
+rectangle "Customer Verification Page" as Customer_Verification_Page
+rectangle "Pre-Handover\nInspection Page" as PreHandover_Inspection_Page
+rectangle "Vehicle Handover Page" as Vehicle_Handover_Page
+rectangle "Handover Evidence\nUpload Page" as Handover_Evidence_Page
+rectangle "Handover Print Page" as Handover_Print_Page
+rectangle "Return Inspection Page" as Return_Inspection_Page
+rectangle "Staff Maintenance Page" as Staff_Maintenance_Page
+rectangle "Staff Shift Report Page" as Staff_Shift_Report_Page
+
+' ==============================================================
+' 4. MANAGER PORTAL SCREENS (CHỈ ĐIỀU HƯỚNG NỘI BỘ MANAGER)
+' ==============================================================
+rectangle "Fleet Management Page" as Fleet_Management_Page
+rectangle "Add / Edit Vehicle Page" as Add_Edit_Vehicle_Page
+rectangle "Vehicle Timeline\n(Gantt) Page" as Vehicle_Timeline_Page
+rectangle "Vehicle Maintenance\nSupervisor Page" as Vehicle_Maintenance_Supervisor_Page
+rectangle "Vehicle Registration\nInspection Page" as Registration_Inspection_Page
+rectangle "Staff & Shift\nManagement Page" as Staff_Management_Page
+rectangle "Incident Review Page" as Incident_Review_Page
+rectangle "Rental Extension\nApproval Page" as Extension_Approval_Page
+rectangle "Contract Settlement Page" as Contract_Settlement_Page
+rectangle "Manager Shift\nReports Audit Page" as Manager_Shift_Reports_Page
+rectangle "Revenue & Financial\nReport Page" as Revenue_Report_Page
+
+' ==============================================================
+' 5. ADMIN PORTAL SCREENS (CHỈ ĐIỀU HƯỚNG NỘI BỘ ADMIN)
+' ==============================================================
+rectangle "User & Role\nManagement Page" as User_Role_Management_Page
+rectangle "Customer Accounts Page" as Customer_Accounts_Page
+rectangle "Vehicle Lifecycle\nHistory Page" as Vehicle_Lifecycle_Page
+rectangle "Admin Vehicle\nTimeline Page" as Admin_Vehicle_Timeline_Page
+rectangle "Archived Contracts Page" as Archived_Contracts_Page
+rectangle "Contract Detail\nSnapshot Page" as Contract_Snapshot_Page
+rectangle "Vehicle Master Data Page" as Vehicle_Master_Data_Page
+rectangle "Admin Revenue\nReport Page" as Admin_Revenue_Report_Page
+
+' ==============================================================
+' CÁC ĐƯỜNG KẾT NỐI ĐIỀU HƯỚNG MÀN HÌNH (SCREEN FLOW)
+' ==============================================================
+
+' --- 1. Luồng Xác thực (Auth) ---
+Register_Page --> Login_Page
+Login_Page --> Forgot_Password_Page
+Forgot_Password_Page --> Reset_Password_Page
+Reset_Password_Page --> Login_Page
+
+' --- 2. Điều hướng sau đăng nhập theo Role ---
+Login_Page --> Home_Page : Customer
+Login_Page --> Staff_Dashboard : Staff
+Login_Page --> Manager_Dashboard : Manager
+Login_Page --> Admin_Dashboard : Admin
+
+' --- 3. Luồng Khách thuê & Header (Customer Portal) ---
+Home_Page --> Vehicle_List_Page
+Home_Page --> User_Profile_Page
+Home_Page --> Booking_History_Page
+Home_Page --> Policy_FAQ_Page
+Home_Page --> About_Us_Page
+
+User_Profile_Page --> Payment_History_Page
+
+Vehicle_List_Page --> Vehicle_Detail_Page
+Vehicle_Detail_Page --> Booking_Confirmation_Page
+Booking_Confirmation_Page --> Payment_Gateway_Page
+Payment_Gateway_Page --> Payment_Success_Page
+Payment_Success_Page --> Booking_History_Page
+Payment_Success_Page --> Invoice_Page
+
+Booking_History_Page --> Booking_Detail_Page
+Booking_Detail_Page --> Invoice_Page
+Booking_Detail_Page --> Rental_Extension_Req_Page
+Booking_Detail_Page --> Report_Incident_Page
+
+Report_Incident_Page --> Customer_Incident_History_Page
+Customer_Incident_History_Page --> Customer_Incident_Resolve_Page
+
+' --- 4. Luồng Nhân viên trạm (Staff Portal - Khép kín nội bộ Staff) ---
+Staff_Dashboard --> Booking_Search_Page
+Staff_Dashboard --> Return_Inspection_Page
+Staff_Dashboard --> Staff_Maintenance_Page
+Staff_Dashboard --> Staff_Shift_Report_Page
+
+Booking_Search_Page --> Customer_Verification_Page
+Customer_Verification_Page --> PreHandover_Inspection_Page
+PreHandover_Inspection_Page --> Vehicle_Handover_Page
+Vehicle_Handover_Page --> Handover_Evidence_Page
+Handover_Evidence_Page --> Handover_Print_Page
+
+' --- 5. Luồng Quản lý (Manager Portal - Khép kín nội bộ Manager) ---
+Manager_Dashboard --> Fleet_Management_Page
+Manager_Dashboard --> Vehicle_Timeline_Page
+Manager_Dashboard --> Vehicle_Maintenance_Supervisor_Page
+Manager_Dashboard --> Registration_Inspection_Page
+Manager_Dashboard --> Staff_Management_Page
+Manager_Dashboard --> Incident_Review_Page
+Manager_Dashboard --> Extension_Approval_Page
+Manager_Dashboard --> Contract_Settlement_Page
+Manager_Dashboard --> Manager_Shift_Reports_Page
+Manager_Dashboard --> Revenue_Report_Page
+
+Fleet_Management_Page --> Add_Edit_Vehicle_Page
+
+' --- 6. Luồng Quản trị viên (Admin Portal - Khép kín nội bộ Admin) ---
+Admin_Dashboard --> User_Role_Management_Page
+Admin_Dashboard --> Customer_Accounts_Page
+Admin_Dashboard --> Vehicle_Lifecycle_Page
+Admin_Dashboard --> Admin_Vehicle_Timeline_Page
+Admin_Dashboard --> Archived_Contracts_Page
+Admin_Dashboard --> Vehicle_Master_Data_Page
+Admin_Dashboard --> Admin_Revenue_Report_Page
+
+Archived_Contracts_Page --> Contract_Snapshot_Page
+
+@enduml

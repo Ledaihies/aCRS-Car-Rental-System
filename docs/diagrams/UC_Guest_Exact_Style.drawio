@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0">
+  <diagram id="uc_guest" name="UC 3.1 - Guest Use Case">
+    <mxGraphModel dx="2049" dy="1126" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_boundary" parent="1" style="shape=rect;html=1;verticalAlign=top;align=center;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=14;fontFamily=Helvetica;fontColor=#000000;spacingTop=6;" value="Car Rental Booking System" vertex="1">
+          <mxGeometry height="650" width="470" x="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="act_guest" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="Guest" vertex="1">
+          <mxGeometry height="70" width="35" x="75" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="act_google" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;" value="Google Service" vertex="1">
+          <mxGeometry height="70" width="35" x="795" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_home" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="View Home &amp; Featured Vehicles" vertex="1">
+          <mxGeometry height="55" width="145" x="290" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_catalog" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="View Vehicle Catalog" vertex="1">
+          <mxGeometry height="55" width="135" x="335" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_search" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Search Vehicles" vertex="1">
+          <mxGeometry height="55" width="135" x="375" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_filter" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Filter Vehicle Results&amp;nbsp;" vertex="1">
+          <mxGeometry height="65" width="175" x="395" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_details" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="View Vehicle Details &amp; Similar Vehicles" vertex="1">
+          <mxGeometry height="55" width="155" x="385" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_register" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Register Customer Account" vertex="1">
+          <mxGeometry height="55" width="145" x="365" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Login" vertex="1">
+          <mxGeometry height="50" width="125" x="335" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_google" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#80D4FF;strokeColor=#000000;strokeWidth=1;fontSize=12;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Google OAuth 2.0 Authentication" vertex="1">
+          <mxGeometry height="55" width="145" x="280" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="e100" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_home" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e101" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_catalog" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e102" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_search" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e103" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_filter" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e104" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_details" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e105" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_register" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e106" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e107" edge="1" parent="1" source="act_guest" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="uc_google" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e108" edge="1" parent="1" source="uc_google" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1;" target="act_google" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

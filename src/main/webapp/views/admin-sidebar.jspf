@@ -1,0 +1,58 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+    <!-- Sidebar (Dark Theme) -->
+    <aside class="w-64 bg-[#0f172a] flex flex-col shrink-0 text-white">
+        <!-- Logo -->
+        <div class="h-16 flex items-center px-6 border-b border-[#1e293b]">
+            <i class="fa-solid fa-server mr-3 text-lg"></i>
+            <span class="text-xl font-bold tracking-tight">Admin Portal</span>
+        </div>
+
+        <!-- Menu -->
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto mt-4">
+            <a href="${pageContext.request.contextPath}/admin" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'dashboard' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-gauge w-6"></i>
+                Dashboard Hệ thống
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/vehicles" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'vehicles' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-car-side w-6"></i>
+                Vòng đời xe
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/vehicle-timeline" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'timeline' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-calendar-days w-6"></i>
+                Lịch trình xe (Timeline)
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/lot-reports" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'lot-reports' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-clipboard-check w-6"></i>
+                Báo cáo xe lưu bãi
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/contracts" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'contracts' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-file-contract w-6"></i>
+                Quản lý Hợp đồng
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/users" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'users' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-users-gear w-6"></i>
+                Tài khoản Nội bộ
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/customers" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'customers' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-address-card w-6"></i>
+                Tài khoản Khách hàng
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/master-data" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'master-data' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-database w-6"></i>
+                Quản lý Master Data
+            </a>
+            <a href="${pageContext.request.contextPath}/admin/revenue" class="flex items-center px-4 py-3 text-sm rounded-lg transition ${adminPage == 'revenue' ? 'font-semibold bg-[#334155] text-white' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}">
+                <i class="fa-solid fa-building-columns w-6"></i>
+                Đối soát &amp; Doanh thu
+            </a>
+        </nav>
+
+        <!-- Logout -->
+        <div class="p-4 border-t border-[#1e293b]">
+            <a href="${pageContext.request.contextPath}/logout" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-[#1e293b] rounded-lg transition-colors">
+                <i class="fa-solid fa-right-from-bracket w-6"></i>
+                Đăng xuất
+            </a>
+        </div>
+    </aside>

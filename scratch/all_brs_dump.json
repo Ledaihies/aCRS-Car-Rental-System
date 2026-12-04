@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ID",
+    "def": "Rule Definition"
+  },
+  {
+    "id": "BR-01",
+    "def": "Only vehicles with operational status 'Available' or 'Reserved' and not marked as inactive are visible to customers and guests in the catalog."
+  },
+  {
+    "id": "BR-02",
+    "def": "The displayed rental price represents the base 24-hour rate excluding optional add-ons, extra services, and holiday surcharges."
+  },
+  {
+    "id": "BR-03",
+    "def": "The minimum rental duration for any reservation is 24 hours (1 day)."
+  },
+  {
+    "id": "BR-04",
+    "def": "Reservations must be created at least 2 hours prior to the requested vehicle pickup timestamp."
+  },
+  {
+    "id": "BR-05",
+    "def": "A mandatory 2-hour buffer window is systematically appended after every rental completion for vehicle cleaning and technical inspection."
+  },
+  {
+    "id": "BR-06",
+    "def": "Multi-category filtering evaluates distinct attribute groups using logical AND, and multi-selections within the same group using logical OR."
+  },
+  {
+    "id": "BR-07",
+    "def": "The required security deposit amount and cancellation policies must be explicitly displayed on the vehicle details view before entering the booking workflow."
+  },
+  {
+    "id": "BR-08",
+    "def": "Customer email addresses must be strictly unique across the system user directory."
+  },
+  {
+    "id": "BR-09",
+    "def": "Account passwords must contain at least 8 characters, including at least one uppercase letter, one lowercase letter, one numeric digit, and one special character."
+  },
+  {
+    "id": "BR-10",
+    "def": "An account is automatically locked for 15 minutes after 5 consecutive failed login attempts to prevent brute-force authentication attacks."
+  },
+  {
+    "id": "BR-11",
+    "def": "System access, navigation, and role-based redirects are strictly determined by the authenticated user's assigned role (Customer, Staff, Manager, Admin)."
+  },
+  {
+    "id": "BR-12",
+    "def": "Accounts provisioned via Google OAuth2 are automatically marked as email-verified and restricted to the Customer role."
+  },
+  {
+    "id": "BR-13",
+    "def": "Logging out immediately terminates the active session and invalidates authentication tokens on both client and server sides."
+  },
+  {
+    "id": "BR-14",
+    "def": "Password reset verification tokens must be cryptographically secure, single-use, and expire after 15 minutes from creation."
+  },
+  {
+    "id": "BR-15",
+    "def": "Customer accounts are activated immediately upon registration with 'Active' status without requiring email activation; the external Email Service is reserved exclusively for password reset recovery tokens."
+  },
+  {
+    "id": "BR-16",
+    "def": "Customer profile requires a valid 12-digit Citizen Identification Number (CCCD) or Passport number; primary login email cannot be edited directly."
+  },
+  {
+    "id": "BR-17",
+    "def": "The new password must satisfy security complexity rules and cannot be identical to the current active password."
+  },
+  {
+    "id": "BR-18",
+    "def": "A vehicle is available only if no confirmed booking, active contract, or maintenance schedule overlaps with the requested rental period plus buffer."
+  },
+  {
+    "id": "BR-19",
+    "def": "Optional add-on services and insurance packages are calculated per rental day or as fixed fees added to the total rental fee schedule."
+  },
+  {
+    "id": "BR-20",
+    "def": "Newly initialized bookings are placed in 'Pending Payment' status with a temporary 15-minute vehicle reservation hold."
+  },
+  {
+    "id": "BR-21",
+    "def": "The primary driver must be at least 21 years of age with a valid, unexpired national driver's license matching the vehicle category."
+  },
+  {
+    "id": "BR-22",
+    "def": "Customers can only view, download, or access details of bookings created by their own user account."
+  },
+  {
+    "id": "BR-23",
+    "def": "Booking history records are sorted chronologically from newest to oldest with a default pagination of 10 records per page."
+  },
+  {
+    "id": "BR-24",
+    "def": "Booking cancellation requested &gt;48 hours prior to pickup timestamp yields a 100% refund of the paid rental fee"
+  },
+  {
+    "id": "BR-25",
+    "def": "Booking cancellation requested between 24 and 48 hours prior to pickup timestamp yields a 70% refund of the paid rental fee (30% cancellation penalty)."
+  },
+  {
+    "id": "BR-26",
+    "def": "Booking cancellation requested &lt;24 hours prior to pickup timestamp yields a 0% rental fee refund (100% rental fee penalty)."
+  },
+  {
+    "id": "BR-27",
+    "def": "Cancellation penalty tiers and refund percentages are globally configured by the Manager and dynamically enforced during cancellation workflows."
+  },
+  {
+    "id": "BR-28",
+    "def": "A booking is confirmed only after receiving a verified digital signature (HMAC-SHA512 checksum) and success response code from the VNPay payment gateway or verified transaction callback from the VietQR interbank service."
+  },
+  {
+    "id": "BR-29",
+    "def": "Total transaction payment processed by the gateway must exactly match the computed booking total amount down to the single currency unit."
+  },
+  {
+    "id": "BR-30",
+    "def": "Historical payment records and transaction logs are immutable and cannot be modified or deleted by any user."
+  },
+  {
+    "id": "BR-31",
+    "def": "Total refund amount must never exceed the actual amount previously paid by the customer for that specific transaction."
+  },
+  {
+    "id": "BR-32",
+    "def": "Booking status confirmations, payment receipts, and operational alerts are published in real time via in-app dashboard views, order details, and UI status badges without requiring external email or SMS delivery."
+  },
+  {
+    "id": "BR-33",
+    "def": "Booking search and handover enforce the pickup-location scope stored in the Staff session. Current login grants Staff access to all locations; individual station assignment remains pending. This flow does not separately authorize by return location."
+  },
+  {
+    "id": "BR-34",
+    "def": "Access logging for Staff views of customer PII and contract records remains an outstanding requirement. The current booking-search and combined handover flow does not create access-audit records; it must not be described as implemented."
+  },
+  {
+    "id": "BR-35",
+    "def": "Staff must manually inspect the original Citizen ID and driving license and confirm that the recipient matches the displayed booking customer. Recipient and document confirmations and both document photos are required on final submission. License validity/class is a manual responsibility; automated checks and a separately persisted verification status are not implemented."
+  },
+  {
+    "id": "BR-36",
+    "def": "Handover is blocked unless successful rental payments cover the booking TotalAmount and successful Deposit_Pay amounts minus Settlement_Refund amounts cover DepositAmount. These requirements are rechecked during final submission."
+  },
+  {
+    "id": "BR-37",
+    "def": "Successful combined handover creates a PreHandover inspection linked to the booking and actual vehicle, recording responsible Staff, readings, condition, notes and timestamp. Opening the form does not create a persistent In Progress inspection."
+  },
+  {
+    "id": "BR-38",
+    "def": "Staff records integer odometer reading, fuel/battery level, and pre-existing damage in notes and photos. Odometer must not be below the selected vehicle's stored reading. The form offers fuel levels 100%, 75%, 50% and 25%; the server accepts integer values from 0 to 100. No vehicle damage diagram is provided in the combined form."
+  },
+  {
+    "id": "BR-39",
+    "def": "All required identity, document and vehicle-condition confirmations and all seven photos are mandatory for final handover. Unchecked items prevent completion; the combined flow does not persist a separate FAILED inspection."
+  },
+  {
+    "id": "BR-40",
+    "def": "Only an active, authorized Staff account may confirm physical handover of the keys and vehicle documents. Booking status, payments, location scope and selected-vehicle eligibility are rechecked before saving."
+  },
+  {
+    "id": "BR-41",
+    "def": "Successful handover updates Bookings.BookingStatus from Confirmed to InProgress, sets the actual pickup timestamp, and changes the selected vehicle to Rented with updated odometer and fuel. Inspection, evidence references and these updates commit in one database transaction."
+  },
+  {
+    "id": "BR-42",
+    "def": "The combined handover requires seven JPEG/PNG photos, each at most 5 MB: Citizen ID, driving license, four exterior views and interior. Evidence references are saved with the handover. Repeat handover is blocked after activation; the screen has no post-handover evidence editing action. Signed-contract photo upload is not part of the current implementation."
+  },
+  {
+    "id": "BR-43",
+    "def": "Return contract search only retrieves rental contracts with status 'Active' or 'Overdue'."
+  },
+  {
+    "id": "BR-44",
+    "def": "The exact physical return timestamp must be recorded immediately upon vehicle check-in to evaluate potential late return penalties."
+  },
+  {
+    "id": "BR-45",
+    "def": "Return condition must be cross-checked against the Pre-Handover inspection; only newly identified discrepancies are assessed as customer liability."
+  },
+  {
+    "id": "BR-46",
+    "def": "No late return fee applies if the vehicle is returned within 60 minutes of the scheduled time; if the return is delayed by more than 60 minutes, the renter must pay the full late return penalty."
+  },
+  {
+    "id": "BR-47",
+    "def": "Every extra charge must specify an approved charge type, exact amount, detailed reason, supporting evidence, and the issuing staff ID."
+  },
+  {
+    "id": "BR-48",
+    "def": "On-road incident reports must be linked to an active rental contract and include photographic evidence, GPS location, and repair invoices if self-resolved."
+  },
+  {
+    "id": "BR-49",
+    "def": "Staff verifies on-road incident reports before escalating major damage cases to the Manager for settlement authorization."
+  },
+  {
+    "id": "BR-50",
+    "def": "A vehicle damage case tracks investigation findings, repair estimates, and insurance claims until resolution."
+  },
+  {
+    "id": "BR-51",
+    "def": "Damage repair charges exceeding 2,000,000 VND require formal Manager approval before being deducted from the customer's security deposit."
+  },
+  {
+    "id": "BR-52",
+    "def": "Final rental settlement equals total rental fees plus approved additional charges minus paid amounts and refundable deposit."
+  },
+  {
+    "id": "BR-53",
+    "def": "Security deposit deductions and refunds are calculated and authorized directly upon vehicle return inspection and contract closure, based on agreed repair costs, fuel differences, and late return fees without requiring a mandatory 30-day traffic fine delay."
+  },
+  {
+    "id": "BR-54",
+    "def": "A rental contract can only be marked 'Completed' when vehicle return inspection, damage resolution, and financial settlement are fully concluded."
+  },
+  {
+    "id": "BR-55",
+    "def": "Customers may submit an extension request only while the contract is active and at least 3 hours prior to the scheduled return time."
+  },
+  {
+    "id": "BR-56",
+    "def": "An extension request can only be approved if the vehicle has no conflicting future bookings during the extended period plus 2-hour buffer."
+  },
+  {
+    "id": "BR-57",
+    "def": "Manager approval of an extension calculates the additional rental fee based on current pricing policies and holds the vehicle schedule pending payment."
+  },
+  {
+    "id": "BR-58",
+    "def": "Customers must complete online payment for extension fees within 30 minutes of approval via the payment gateway."
+  },
+  {
+    "id": "BR-59",
+    "def": "Contract end time and booking schedule are updated only after extension approval and successful fee payment verification."
+  },
+  {
+    "id": "BR-60",
+    "def": "Fleet vehicle listing supports filtering by operational status: Available, Reserved, Rented, Maintenance, Cleaning, and Inactive."
+  },
+  {
+    "id": "BR-61",
+    "def": "Vehicle registration requires a unique License Plate number and valid Model ID assignment."
+  },
+  {
+    "id": "BR-62",
+    "def": "License plate uniqueness is validated across all vehicles excluding the vehicle currently being updated."
+  },
+  {
+    "id": "BR-63",
+    "def": "A vehicle can only be soft-deleted or marked 'Inactive' if it has no active, ongoing, or future reserved bookings."
+  },
+  {
+    "id": "BR-64",
+    "def": "Vehicle status transitions must follow the valid state lifecycle and cannot manually override 'Rented' status while an active contract exists."
+  },
+  {
+    "id": "BR-65",
+    "def": "Base daily rental price for any vehicle model cannot be set below the minimum threshold of 100,000 VND."
+  },
+  {
+    "id": "BR-66",
+    "def": "Deposit amounts, late return fee rates, and cancellation penalty tiers must be defined within the system rental policy configurations."
+  },
+  {
+    "id": "BR-67",
+    "def": "Staff and Manager account creation, profile updates, account activation/deactivation, and 3-shift assignment (Shift 1: 06:00-14:00, Shift 2: 14:00-22:00, Shift 3: 22:00-06:00) are administered by the Operation Manager."
+  },
+  {
+    "id": "BR-68",
+    "def": "Financial revenue reports aggregate completed rental fees, extra charges, and forfeited deposits while deducting processed customer refunds."
+  },
+  {
+    "id": "BR-69",
+    "def": "Booking reports calculate fleet utilization rates, cancellation rates, and operational turnarounds by station and vehicle category."
+  },
+  {
+    "id": "BR-70",
+    "def": "System administrators can activate, deactivate, or lock accounts, but cannot modify underlying transactional history."
+  },
+  {
+    "id": "BR-71",
+    "def": "Administrators cannot revoke their own administrative privileges or delete system default roles."
+  },
+  {
+    "id": "BR-72",
+    "def": "Vehicle brands, types, or seating capacity records cannot be deleted if referenced by any existing vehicle model."
+  },
+  {
+    "id": "BR-73",
+    "def": "System dashboard metrics refresh in real time to reflect active rentals, fleet health, pending incident settlements, and daily revenue."
+  },
+  {
+    "id": "BR-74",
+    "def": "The Manager is authorized to open Section 2 to record additional incidents that occur. The Manager must provide a detailed reason and upload at least one photo as evidence of the actual damage."
+  },
+  {
+    "id": "BR-75",
+    "def": "Any deposit refund made to the customer must be accompanied by a valid image file of the receipt or bank transfer confirmation for accounting reconciliation purposes."
+  },
+  {
+    "id": "BR-76",
+    "def": "Closing the contract records the completion of the customer's financial obligations. The vehicle's physical status (cleaning, maintenance, readiness) is managed independently in the Fleet Management module"
+  },
+  {
+    "id": "BR-77",
+    "def": "Booking is not permitted if the rental period overlaps with or extends beyond the vehicle's inspection due date (InspectionDate)."
+  },
+  {
+    "id": "BR-78",
+    "def": "Vehicles currently on rent (Rented / InProgress) cannot have their technical or basic information updated."
+  },
+  {
+    "id": "BR-79",
+    "def": "When handing the vehicle over to the customer and upon its return, the fuel or battery level must be at a minimum of 10%."
+  },
+  {
+    "id": "BR-80",
+    "def": "Online booking payments cover only the daily/hourly rental rate and applicable VAT; the security deposit is collected only at the time of vehicle handover."
+  },
+  {
+    "id": "BR-81",
+    "def": "The renter bears full legal liability for any road traffic violations and &quot;cold fines&quot; (fines issued via traffic surveillance cameras) incurred during the rental period."
+  },
+  {
+    "id": "BR-82",
+    "def": "Station staff assigned to Shift 3 (Night Shift: 22:00 - 06:00) must perform physical lot audits and upload photographic evidence (verifying odometer, fuel level ≥10%, exterior integrity, and interior cleanliness) for all idle parked vehicles at the central station lot."
+  },
+  {
+    "id": "BR-83",
+    "def": "Upon contract closure, an immutable audit snapshot is permanently archived (including handover/return odometer, fuel metrics, trip mileage, garage incident photos, deposit settlement breakdown, customer digital signature, and explicit agreement to the 6 legal Terms &amp; Conditions clauses) ensuring that subsequent profile or vehicle changes do not alter historical legal records."
+  },
+  {
+    "id": "BR-84",
+    "def": "Return vehicle inspection systematically computes total trip distance (KmDriven = ReturnOdometer - HandoverOdometer) and assesses fuel shortage surcharges if the return fuel percentage is lower than the recorded pre-handover level."
+  },
+  {
+    "id": "BR-85",
+    "def": "Customers who self-resolve minor on-road vehicle issues must submit itemized garage tax invoices and photo evidence through the customer portal within the active rental timeframe to be eligible for accounting reimbursement or deposit settlement deductions."
+  }
+]

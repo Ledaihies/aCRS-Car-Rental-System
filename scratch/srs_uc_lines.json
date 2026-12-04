@@ -1,0 +1,402 @@
+[
+  {
+    "style": "",
+    "text": "3.2 Use Cases (UC)13"
+  },
+  {
+    "style": "",
+    "text": "3.3 Use Case Diagrams19"
+  },
+  {
+    "style": "",
+    "text": "4. Use Case Specification25"
+  },
+  {
+    "style": "",
+    "text": "Add UC List (3.2)"
+  },
+  {
+    "style": "",
+    "text": "Add UC Diagram (3.3.1-2)"
+  },
+  {
+    "style": "",
+    "text": "Add UC specification (4.1.50-64)"
+  },
+  {
+    "style": "",
+    "text": "The Car Rental Booking System is a web-based system used to manage the company’s vehicle rental operations. The system allows Customers to log in, search for and book vehicles based on pickup and return dates. Customers can filter vehicles by type, brand, number of seats, and rental price. The system checks vehicle availability and existing bookings to identify vehicles available for the selected rental period. Customers can view vehicle details, create a booking, and see the rental fee and required deposit. Customers make payments through the VNPay Payment Gateway, and the booking is confirmed after successful payment. Staff manages vehicle pickup and return at the company’s parking lot. Staff verifies customer information and records the vehicle condition before handover. During the rental period, Customers can report incidents or request an extension according to company policies. When the vehicle is returned, Staff inspects its condition and records any additional charges if necessary. The system calculates deductions from the deposit and processes the remaining deposit refund to the Customer. Manager manages vehicles, rental prices, policies, maintenance, Staff, bookings, and revenue. Admin manages user accounts, roles, payments, system configuration, and activity logs. The system supports Google Authentication and Email Notification Service for authentication. The system provides a centralized platform to manage the complete vehicle rental lifecycle from booking and payment to pickup, return, and deposit settlement."
+  },
+  {
+    "style": "",
+    "text": "Human actor. An employee responsible for daily rental operations at stations across 3 work shifts (Morning, Evening, Night). Key duties include verifying customer credentials, conducting vehicle handover/return inspections (recording ODO, fuel/battery levels, photos, and signatures), handling incidents, and performing daily lot inspections during the evening shift."
+  },
+  {
+    "style": "Heading3",
+    "text": "3.2 Use Cases (UC)"
+  },
+  {
+    "style": "",
+    "text": "Use Case"
+  },
+  {
+    "style": "",
+    "text": "Shifts the rental contract and vehicle status to 'Rented'/'Active' upon successful vehicle handover."
+  },
+  {
+    "style": "",
+    "text": "Allows the manager to approve final repair costs and compensation amounts to be deducted from the customer's security deposit."
+  },
+  {
+    "style": "",
+    "text": "Allows managers or authorized staff to process deposit deductions and authorize refunding the remaining deposit balance to the customer upon return completion."
+  },
+  {
+    "style": "",
+    "text": "Updates the official contract return deadline and schedule upon successful payment verification of the approved extension."
+  },
+  {
+    "style": "",
+    "text": "Displays comprehensive financial analytics and charts covering rental fees, incident deductions, deposit cashflows, and net revenues by period."
+  },
+  {
+    "style": "",
+    "text": "Allows Customers, Managers, and Admins to view, verify, print, and export the official Electronic Value-Added Tax (VAT) Invoice and itemized Deposit Settlement Statement with full tax breakdown, extra charges, deposit deductions, and refund transaction references."
+  },
+  {
+    "style": "Heading3",
+    "text": "3.3 Use Case Diagrams"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.1 UCs for Guest"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.2 UCs for Admin"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.3 UCs for Staff"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.4 UCs for User"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.6 UCs for Customer"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.5 UCs for Manager"
+  },
+  {
+    "style": "Heading2",
+    "text": "4. Use Case Specification"
+  },
+  {
+    "style": "",
+    "text": "UC01 - View Home Page"
+  },
+  {
+    "style": "",
+    "text": "Allows visitors and customers to view the public landing page introducing car rental services, featured vehicles, promotional banners, quick search bar, rental procedures, and customer benefits."
+  },
+  {
+    "style": "",
+    "text": "The user browses the content or clicks on a featured vehicle card to inspect details (UC04)."
+  },
+  {
+    "style": "",
+    "text": "→ The system redirects to /vehicles with pre-filled date parameters (UC02)."
+  },
+  {
+    "style": "",
+    "text": "UC02 - Search Vehicles"
+  },
+  {
+    "style": "",
+    "text": "UC03 - Filter Vehicle Results"
+  },
+  {
+    "style": "",
+    "text": "UC04 - View Vehicle Details"
+  },
+  {
+    "style": "",
+    "text": "UC05 - Register Account"
+  },
+  {
+    "style": "",
+    "text": "Newly created accounts are successfully registered with an &quot;Active&quot; status, allowing immediate login."
+  },
+  {
+    "style": "",
+    "text": "The system displays a success toast notification: &quot;Đăng ký tài khoản thành công! Vui lòng đăng nhập để tiếp tục&quot; and redirects the user to /login."
+  },
+  {
+    "style": "",
+    "text": "→ System redirects to Google OAuth 2.0 flow (UC07)."
+  },
+  {
+    "style": "",
+    "text": "UC06 - Log in"
+  },
+  {
+    "style": "",
+    "text": "Upon successful authentication, the system creates an active session storing the user identity and resets failed login counters."
+  },
+  {
+    "style": "",
+    "text": "→ Handled via Google OAuth flow (UC07)."
+  },
+  {
+    "style": "",
+    "text": "UC07 - Google Authentication"
+  },
+  {
+    "style": "",
+    "text": "UC08 - Log out"
+  },
+  {
+    "style": "",
+    "text": "UC09 - Reset Password"
+  },
+  {
+    "style": "",
+    "text": "The user enters their registered Email address and clicks &quot;Gửi yêu cầu&quot; (Send Request)."
+  },
+  {
+    "style": "",
+    "text": "The system informs the user: &quot;Yêu cầu đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư email của bạn.&quot;"
+  },
+  {
+    "style": "",
+    "text": "The system displays a success notification and redirects the user to /login."
+  },
+  {
+    "style": "",
+    "text": "→ System displays an error: &quot;Liên kết đặt lại mật khẩu đã hết hạn hoặc không hợp lệ. Vui lòng gửi lại yêu cầu mới.&quot;"
+  },
+  {
+    "style": "",
+    "text": "UC10 - Manage Customer Profile"
+  },
+  {
+    "style": "",
+    "text": "The customer is successfully logged into the system (Customer)."
+  },
+  {
+    "style": "",
+    "text": "The system updates the session user object and displays a success notification: &quot;Cập nhật hồ sơ cá nhân thành công.&quot;"
+  },
+  {
+    "style": "",
+    "text": "UC11 - Change Password"
+  },
+  {
+    "style": "",
+    "text": "The system displays a success toast message: &quot;Cập nhật mật khẩu thành công.&quot;"
+  },
+  {
+    "style": "",
+    "text": "UC12 - Check Vehicle Availability"
+  },
+  {
+    "style": "",
+    "text": "UC13 - Select Rental Vehicle"
+  },
+  {
+    "style": "",
+    "text": "If not logged in: System redirects to /login with a redirect parameter to return to this vehicle upon successful login."
+  },
+  {
+    "style": "",
+    "text": "The system constructs the booking session parameters containing vehicleId, base daily rental rate, required security deposit amount, and selected timeframe."
+  },
+  {
+    "style": "",
+    "text": "UC14 - Create Booking"
+  },
+  {
+    "style": "",
+    "text": "The system redirects the customer to the online payment processing gateway (UC19)."
+  },
+  {
+    "style": "",
+    "text": "UC15 - View Booking Details"
+  },
+  {
+    "style": "",
+    "text": "Action Options: &quot;Thanh toán ngay&quot; (if pending), &quot;Hủy đơn&quot; (if eligible), &quot;Báo cáo sự cố&quot; (if in-progress), &quot;Yêu cầu gia hạn&quot; (if in-progress)."
+  },
+  {
+    "style": "",
+    "text": "UC16 - View Booking History"
+  },
+  {
+    "style": "",
+    "text": "UC17 - Cancel Booking"
+  },
+  {
+    "style": "",
+    "text": "The system displays a success toast: &quot;Hủy đơn đặt thành công. Số tiền hoàn lại sẽ được xử lý theo quy định.&quot;"
+  },
+  {
+    "style": "",
+    "text": "UC18 - View Cancellation Policy"
+  },
+  {
+    "style": "",
+    "text": "UC19 -  Process Booking Payment"
+  },
+  {
+    "style": "",
+    "text": "A payment record is saved in Payments with status Success (BR-30), the booking status changes to Confirmed, and in-app status notifications are updated."
+  },
+  {
+    "style": "",
+    "text": "The system validates the digital signature (HMAC-SHA512) and verifies the transaction success response code."
+  },
+  {
+    "style": "",
+    "text": "The system records the payment transaction in the Payments table with PaymentStatus = 'Success' (immutable record - BR-30)."
+  },
+  {
+    "style": "",
+    "text": "The system updates real-time in-app dashboard alerts for the customer and displays a payment success confirmation screen (/payment-success)."
+  },
+  {
+    "style": "",
+    "text": "Payment gateway sandbox/production API credentials are valid and secure."
+  },
+  {
+    "style": "",
+    "text": "UC20 - View Payment History"
+  },
+  {
+    "style": "",
+    "text": "Status Badge: Success (Green), Failed (Red), Refunded (Blue)."
+  },
+  {
+    "style": "",
+    "text": "UC21 - Process Refund"
+  },
+  {
+    "style": "",
+    "text": "A customer cancels an eligible booking (UC17) or the Manager/Staff executes contract settlement upon vehicle return (UC43)."
+  },
+  {
+    "style": "",
+    "text": "Scenario B (Deposit Settlement upon Vehicle Return): System deducts approved repair damages, late fees, and fuel differences from the original deposit to compute the net refundable deposit (BR-52)."
+  },
+  {
+    "style": "",
+    "text": "The manager/accounting attaches a bank transfer confirmation receipt or voucher image for financial reconciliation (BR-75)."
+  },
+  {
+    "style": "",
+    "text": "UC22 - Manage In-App Booking Notifications"
+  },
+  {
+    "style": "",
+    "text": "A booking lifecycle transition is triggered (e.g., successful payment via VNPay/VietQR, booking approval, handover completion, or contract closure)."
+  },
+  {
+    "style": "",
+    "text": "The customer clicks on the notification banner or booking card to view detailed instructions or invoice receipts."
+  },
+  {
+    "style": "",
+    "text": "UC24 - Search Customer Booking"
+  },
+  {
+    "style": "",
+    "text": "UC25 - View Booking Information"
+  },
+  {
+    "style": "",
+    "text": "UC25 - Verify Customer Information"
+  },
+  {
+    "style": "",
+    "text": "The system marks customer verification as passed and unlocks the vehicle handover form (UC27)."
+  },
+  {
+    "style": "",
+    "text": "UC26 - Check Rental Eligibility"
+  },
+  {
+    "style": "",
+    "text": "If all criteria are satisfied, the system displays a green badge: &quot;Đủ điều kiện nhận xe&quot; (Eligible for Handover) and activates the Pre-Handover Inspection button (UC27)."
+  },
+  {
+    "style": "",
+    "text": "→ System requires completing UC25 first."
+  },
+  {
+    "style": "",
+    "text": "UC27 - Create Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "Booking is eligible for handover (UC26 passed). Target vehicle is parked at the station."
+  },
+  {
+    "style": "",
+    "text": "UC28 - Record Pre-Handover Vehicle Condition"
+  },
+  {
+    "style": "",
+    "text": "UC29 - Complete Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "The system displays a success confirmation: &quot;Biên bản kiểm tra xe trước giao đã được tạo thành công.&quot; and routes to Handover Signature step (UC30)."
+  },
+  {
+    "style": "",
+    "text": "UC30 - Handover Vehicle"
+  },
+  {
+    "style": "",
+    "text": "Pre-handover inspection is completed and saved (UC29). Customer is physically present."
+  },
+  {
+    "style": "",
+    "text": "UC31 - Activate Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "Staff submits the signed handover agreement in UC30."
+  },
+  {
+    "style": "",
+    "text": "Staff is redirected to the handover evidence upload screen (UC32)."
+  },
+  {
+    "style": "",
+    "text": "UC32 - Record Vehicle Handover Evidence"
+  },
+  {
+    "style": "",
+    "text": "UC33 - Search Active Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "Staff selects the contract and opens the Return Inspection screen (UC35)."
+  },
+  {
+    "style": "",
+    "text": "UC34 - Receive Returned Vehicle"
+  },
+  {
+    "style": "",
+    "text": "Staff invites the customer to witness the physical return inspection (UC35)."
+  },
+  {
+    "style": "",
+    "text": "UC35 - Complete Return Vehicle Inspection"
+  }
+]

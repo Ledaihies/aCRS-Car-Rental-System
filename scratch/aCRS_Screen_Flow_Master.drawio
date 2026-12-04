@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-07T07:45:27.720Z" agent="aCRS SWP391 Screen Flow" version="21.0.0" type="device">
+  <diagram id="acrs-screen-flow-all" name="aCRS Toàn bộ Screen Flow Dự án">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LANE_PUBLIC" value="1. CÔNG KHAI &amp; XÁC THỰC
+(Public &amp; Authentication)" style="swimlane;startSize=50;horizontal=1;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#F39C12;swimlaneFillColor=#FEF9E7;strokeColor=#D68910;strokeWidth=2;rounded=1;arcSize=8;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="320" height="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Home" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Trang chủ&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/home&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Banner, Giới thiệu &amp; Tìm xe nhanh&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="110" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Vehicles" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Danh mục &amp; Lọc xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/vehicles&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Lọc hãng, dòng xe, số chỗ, giá&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="225" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Detail" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Chi tiết xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/vehicles/detail?id={id}&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Thông số, giá thuê, cọc, hạn đăng kiểm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="340" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Policy" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Chính sách thuê &amp; FAQ&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/policy-faq&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Quy định cọc, hoàn hủy, phạt nguội&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="455" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_Login" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Đăng nhập hệ thống&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/login&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đăng nhập Form &amp; Google OAuth2&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="570" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_Register" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Đăng ký tài khoản&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/register&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Tự động kích hoạt tài khoản ngay&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="685" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="A_Forgot" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quên mật khẩu&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/forgot-password&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Gửi mã token OTP qua Email (15p)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D68910;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="800" width="270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="D_Role" value="Phân quyền
+Truy cập Role" style="rhombus;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fontColor=#2C3E50;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="915" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="LANE_CUSTOMER" value="2. PHÂN HỆ KHÁCH HÀNG
+(Customer Portal)" style="swimlane;startSize=50;horizontal=1;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#16A085;swimlaneFillColor=#E8F8F5;strokeColor=#117A65;strokeWidth=2;rounded=1;arcSize=8;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="40" width="330" height="1435" as="geometry" />
+        </mxCell>
+        <mxCell id="C_BookingConfirm" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Xác nhận Đặt xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/booking-confirmation&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Giữ xe 15p, cam kết &gt;=21t &amp; GPLX&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="110" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_Payment" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Cổng thanh toán Online&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/payment&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;VNPay / VietQR (100% tiền thuê)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="225" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_Invoice" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Hóa đơn điện tử VAT&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/invoice?id={id}&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Xem/in hóa đơn giá trị gia tăng&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="340" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_Bookings" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Lịch sử Chuyến thuê&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/bookings&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Quản lý danh sách các chuyến đi&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="455" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_BookingDetail" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Chi tiết đơn &amp; Hủy xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/booking-detail&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Hủy đơn theo chính sách 100%/70%/0%&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="570" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_ContractDetail" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Hợp đồng đang chạy&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/contract-detail&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Biên bản nhận xe, theo dõi chuyến&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="685" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_RentalExtension" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Gia hạn Hợp đồng&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/rental-extension&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Gia hạn &lt;=24h tự duyệt, trả online&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="800" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_IncidentReport" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Báo cáo sự cố xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/incidents/report&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Gửi ảnh hiện trường &amp; tọa độ GPS&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="915" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_IncidentResolve" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Tự khắc phục sự cố&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/incidents/resolve&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Tải hóa đơn gara để khấu trừ cọc&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1030" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PaymentHistory" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Lịch sử Thanh toán&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/payment-history&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đối soát nộp cọc và hoàn trả&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1145" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C_Profile" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Hồ sơ cá nhân &amp; KYC&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/customer/profile&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Cập nhật CCCD 12 số, bằng lái&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#117A65;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1260" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="LANE_STAFF" value="3. PHÂN HỆ NHÂN VIÊN TRẠM
+(Station Staff Portal)" style="swimlane;startSize=50;horizontal=1;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#2980B9;swimlaneFillColor=#EBF5FB;strokeColor=#1F618D;strokeWidth=2;rounded=1;arcSize=8;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="40" width="330" height="1435" as="geometry" />
+        </mxCell>
+        <mxCell id="S_Dashboard" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Staff Station Dashboard&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/station-dashboard&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Tổng quan xe tại trạm &amp; ca trực&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="110" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_BookingSearch" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Tra cứu đơn giao xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/handover/search&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Tìm theo mã đơn hoặc SĐT khách&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="225" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_CustomerVerify" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Đối chiếu Giấy tờ gốc&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/customer-verification&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Xác thực CCCD &amp; GPLX gốc đối chiếu&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="340" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_PreHandover" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Nghiệm thu trước giao&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/pre-handover-inspection&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đo ODO, xăng/pin &gt;=10%, kiểm tra&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="455" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_VehicleSwap" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Đổi xe khẩn cấp&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/vehicle-swap&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đổi xe cùng dòng nếu gặp sự cố&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="570" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_Evidence" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Chụp 7 ảnh &amp; Thu cọc VietQR&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/handover-evidence&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Quét VietQR MBBank cọc + Ký số&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="685" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_HandoverPrint" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;In biên bản bàn giao&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/handover-print&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Xe chuyển Rented, đơn InProgress&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="800" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_Return" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Biên bản Thu hồi &amp; Trả xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/return&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Ghi ODO, đo xăng, phụ phí &amp; ký số&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="915" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="D_DamageCheck" value="Kiểm tra hư hỏng
+hoặc sự cố trả xe?" style="rhombus;whiteSpace=wrap;html=1;fontStyle=1;fontSize=11;fontColor=#2C3E50;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=2;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="775" y="1030" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="S_Maintenance" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Bảo dưỡng 10.000 km&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/maintenance&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Nghiệm thu kỹ thuật &amp; tải hóa đơn gara&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="1145" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="S_ShiftReport" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Báo cáo ca trực 3 Ca&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/staff/shift-report&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đối soát tiền VietQR &amp; Napas 24/7&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#1F618D;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="775" y="1260" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="LANE_MANAGER" value="4. PHÂN HỆ QUẢN LÝ TRẠM
+(Station Manager Portal)" style="swimlane;startSize=50;horizontal=1;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#8E44AD;swimlaneFillColor=#F5EEF8;strokeColor=#6C3483;strokeWidth=2;rounded=1;arcSize=8;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="40" width="330" height="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Dashboard" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Manager Dashboard&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/dashboard&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Chỉ số KPI trạm, cảnh báo đội xe&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="110" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Vehicles" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quản lý Đội xe trạm&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/vehicles&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Theo dõi 6 trạng thái vòng đời xe&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="225" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Timeline" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Lịch trình xe (Gantt)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/vehicle-timeline&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Biểu đồ trực quan 7/14/30 ngày&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="340" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Incidents" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Danh sách sự cố chờ duyệt&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/incidents&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Hàng đợi các vụ việc từ Staff&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="455" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_IncidentReview" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Duyệt Sự cố (BR-74)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/incidents/review?id={id}&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Chỉ xác nhận &amp; duyệt, không sửa phí&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="570" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Extensions" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Duyệt gia hạn xe &gt; 24h&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/contract-extensions&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Kiểm tra xung đột lịch xe trạm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="685" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_CompleteContract" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quyết toán &amp; Đóng HĐ (BR-83)&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/complete-contract&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Hoàn cọc Napas 24/7 trong 5p / Thu bù&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="800" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Maintenance" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Giám sát Bảo dưỡng Đội xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/maintenance&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Biểu đồ chi phí gara &amp; Mốc 10.000 km&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="915" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Inspections" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Giám sát &amp; Đăng kiểm&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/inspections&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Cảnh báo 30 ngày, gia hạn +6M/+12M&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="1030" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_ShiftAudit" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Kiểm duyệt Báo cáo ca&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/shift-reports&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Phê duyệt đối soát ca Staff&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="1145" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Revenue" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Báo cáo Doanh thu trạm&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/revenue&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Đối soát thu nộp &amp; lợi nhuận trạm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="1260" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="M_Staff" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quản lý Phân ca Staff&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/manager/staff&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Phân ca Sáng / Chiều / Đêm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#6C3483;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="1375" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="LANE_ADMIN" value="5. PHÂN HỆ QUẢN TRỊ VIÊN
+(System Admin Portal)" style="swimlane;startSize=50;horizontal=1;fontStyle=1;fontSize=14;fontColor=#FFFFFF;fillColor=#C0392B;swimlaneFillColor=#FDEDEC;strokeColor=#922B21;strokeWidth=2;rounded=1;arcSize=8;collapsible=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="40" width="330" height="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Dashboard" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Admin System Dashboard&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/dashboard&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Tổng quan vận hành toàn hệ thống&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="110" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Vehicles" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quản lý Đội xe hệ thống&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/vehicles&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Danh sách xe toàn bộ các trạm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="225" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_VehicleDetail" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Hồ sơ &amp; Vòng đời xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/vehicles/detail?id={id}&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;4 KPI, 3 Tab: Khách, Sự cố, Bảo dưỡng&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="340" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Timeline" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Lịch trình xe toàn hệ thống&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/vehicle-timeline&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Gantt điều phối xe đa chi nhánh&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="455" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Contracts" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quản lý Hợp đồng lưu trữ&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/contracts&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Xem bản chụp pháp lý RentalContractArchive&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="570" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Users" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Tài khoản Nội bộ&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/users&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Quản lý Staff &amp; Manager (CRUD / Khóa)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="685" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Customers" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Quản lý Khách hàng&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/customers&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Xem CCCD/KYC, Khóa/Mở inline trực tiếp&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="800" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Revenue" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Báo cáo Tài chính toàn công ty&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/revenue&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Doanh thu, chi phí gara, lợi nhuận&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="915" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_Pricing" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Cấu hình Giá &amp; Phụ phí&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/pricing-policy&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Bảng giá ngày, cọc, phí trễ, hủy xe&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1030" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="AD_MasterData" value="&lt;b&gt;&lt;font style=&quot;font-size: 13px;&quot; color=&quot;#1A365D&quot;&gt;Danh mục Hãng &amp; Dòng xe&lt;/font&gt;&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#7F8C8D&quot;&gt;&lt;i&gt;/admin/master-data&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font style=&quot;font-size: 10px;&quot; color=&quot;#34495E&quot;&gt;Hãng xe, loại xe, số chỗ, thông số&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#922B21;strokeWidth=1.5;shadow=1;align=left;spacingLeft=12;spacingRight=8;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1145" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_2" value="Tìm xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="P_Home" target="P_Vehicles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_3" value="Xem chi tiết" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="P_Vehicles" target="P_Detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_4" value="Chính sách" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="P_Home" target="P_Policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_5" value="Đặt xe ngay" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="P_Detail" target="C_BookingConfirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_6" value="Đăng nhập" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="P_Home" target="A_Login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" value="Đăng ký mới" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="A_Login" target="A_Register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_8" value="Quên MK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="A_Login" target="A_Forgot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" value="Thành công" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="A_Login" target="D_Role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_10" value="Customer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_Role" target="C_Bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_11" value="Staff" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_Role" target="S_Dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_12" value="Manager" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_Role" target="M_Dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_13" value="Admin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_Role" target="AD_Dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_14" value="Xác nhận (Giữ 15p)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_BookingConfirm" target="C_Payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_15" value="Thanh toán OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Payment" target="C_Bookings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_16" value="Xuất hóa đơn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Payment" target="C_Invoice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_17" value="Xem đơn / Hủy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Bookings" target="C_BookingDetail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_18" value="Đang thuê" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Bookings" target="C_ContractDetail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_19" value="Báo sự cố" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_ContractDetail" target="C_IncidentReport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_20" value="Tự sửa gara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_IncidentReport" target="C_IncidentResolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_21" value="Gia hạn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_ContractDetail" target="C_RentalExtension">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_22" value="Trả tiền online" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_RentalExtension" target="C_Payment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_23" value="Hồ sơ KYC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Bookings" target="C_Profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_24" value="Ví / Lịch sử" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="C_Bookings" target="C_PaymentHistory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_25" value="Giao xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Dashboard" target="S_BookingSearch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_26" value="Khách đến" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_BookingSearch" target="S_CustomerVerify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_27" value="Kiểm tra xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_CustomerVerify" target="S_PreHandover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_28" value="Lỗi xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_PreHandover" target="S_VehicleSwap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_29" value="Xe đổi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_VehicleSwap" target="S_PreHandover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_30" value="Thu cọc &amp; Ký" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_PreHandover" target="S_Evidence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_31" value="In biên bản" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Evidence" target="S_HandoverPrint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_32" value="Khách trả xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Dashboard" target="S_Return">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_33" value="Lưu biên bản" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Return" target="D_DamageCheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_34" value="Có sự cố -&gt; BẢO DƯỠNG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_DamageCheck" target="M_IncidentReview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_35" value="Sạch sẽ -&gt; SẴN SÀNG" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="D_DamageCheck" target="M_CompleteContract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_36" value="Mốc 10.000 km" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Dashboard" target="S_Maintenance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_37" value="Chốt ca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="S_Dashboard" target="S_ShiftReport">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_38" value="Gantt xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Timeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_39" value="Duyệt sự cố" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Incidents">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_40" value="Xem hồ sơ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Incidents" target="M_IncidentReview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_41" value="Duyệt phí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_IncidentReview" target="M_CompleteContract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_42" value="Duyệt gia hạn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Extensions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_43" value="Quyết toán" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_CompleteContract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_44" value="Giám sát gara" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Maintenance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_45" value="Đăng kiểm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Inspections">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_46" value="Duyệt ca Staff" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_ShiftAudit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_47" value="Doanh thu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Revenue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_48" value="Phân ca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="M_Dashboard" target="M_Staff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_49" value="Đội xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Vehicles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_50" value="3 Tab / 4 KPI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Vehicles" target="AD_VehicleDetail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_51" value="Gantt tổng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Timeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_52" value="Hợp đồng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Contracts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_53" value="Tài khoản" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_54" value="Khách hàng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Customers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_55" value="Tài chính" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Revenue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_56" value="Chính sách giá" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_Pricing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_57" value="Hãng / Dòng xe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.5;fontSize=10;fontColor=#1B4F72;fontStyle=1;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.5;exitX=1;exitY=0.5;" edge="1" parent="1" source="AD_Dashboard" target="AD_MasterData">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

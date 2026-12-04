@@ -1,0 +1,31 @@
+/* Khung chung cho các màn Staff: sidebar + topbar (theo giao diện Staff Dashboard).
+   Dùng class tiền tố staff- để không đụng CSS riêng của từng màn. */
+.staff-sidebar { width: 256px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; background: #0f172a; border-right: 1px solid #1e293b; color: #fff; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; box-sizing: border-box; }
+.staff-sidebar *, .staff-topbar *, .staff-mobile-nav * { box-sizing: border-box; }
+.staff-sidebar svg, .staff-topbar svg { flex-shrink: 0; }
+.staff-brand { height: 64px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid #1e293b; color: #fff; text-decoration: none; transition: opacity .15s; }
+.staff-brand:hover { opacity: .8; }
+.staff-brand svg { width: 24px; height: 24px; margin-right: 12px; color: #fff; }
+.staff-brand span { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.025em; }
+.staff-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.staff-nav-link { display: flex; align-items: center; padding: 10px 16px; font-size: 14px; line-height: 20px; font-weight: 500; border-radius: 8px; color: #94a3b8; text-decoration: none; transition: background-color .15s, color .15s; }
+.staff-nav-link svg { width: 20px; height: 20px; margin-right: 12px; color: #9ca3af; }
+.staff-nav-link:hover { background: #1e293b; color: #fff; }
+.staff-nav-link.active { background: #334155; color: #fff; font-weight: 600; }
+.staff-nav-link.active svg { color: #374151; }
+.staff-sidebar-footer { padding: 16px; border-top: 1px solid #1e293b; }
+.staff-logout { display: flex; align-items: center; padding: 8px 16px; font-size: 14px; line-height: 20px; font-weight: 500; color: #ef4444; border-radius: 8px; text-decoration: none; transition: background-color .15s; }
+.staff-logout svg { width: 20px; height: 20px; margin-right: 12px; }
+.staff-logout:hover { background: #fef2f2; color: #ef4444; }
+
+.staff-topbar { height: 64px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 32px; background: #fff; border-bottom: 1px solid #e5e7eb; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+.staff-topbar h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; color: #111827; letter-spacing: normal; }
+.staff-user { display: flex; align-items: center; gap: 12px; }
+.staff-user-name { font-size: 14px; font-weight: 600; color: #1f2937; }
+.staff-user-avatar { width: 32px; height: 32px; border-radius: 4px; background: #111827; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+
+@media (max-width: 639px) { .staff-user-name { display: none; } }
+
+/* Sidebar cố định cứng 256px không đổi trên mọi kích cỡ */
+.staff-mobile-nav { display: none !important; }
+.staff-sidebar { width: 256px !important; min-width: 256px !important; max-width: 256px !important; flex-shrink: 0 !important; height: 100vh !important; position: sticky !important; top: 0 !important; background: #0f172a !important; border-right: 1px solid #1e293b !important; z-index: 50 !important; display: flex !important; }

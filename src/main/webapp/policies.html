@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điều khoản thuê xe & Hợp đồng điện tử - ThueNhanh</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-dark: #0f172a;
+            --accent-green: #16a34a;
+            --accent-orange: #ea580c;
+            --bg-card: #ffffff;
+            --border-light: #e2e8f0;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Header */
+        .policy-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 60px 0 45px 0;
+            text-align: center;
+        }
+        .policy-hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .policy-hero p {
+            font-size: 15.5px;
+            color: #94a3b8;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .policy-nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 9px 20px;
+            border-radius: 9999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Container & Document Styling */
+        .policy-container {
+            max-width: 1050px;
+            margin: 40px auto 70px auto;
+            padding: 0 20px;
+        }
+        .document-wrapper {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            padding: 48px;
+        }
+
+        /* Preamble / Quốc hiệu */
+        .contract-preamble {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 30px;
+            margin-bottom: 36px;
+        }
+        .preamble-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .preamble-title .republic {
+            font-weight: 800;
+            font-size: 15px;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .preamble-title .motto {
+            font-weight: 700;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .preamble-title .divider {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .contract-name {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .contract-name h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.3px;
+        }
+        .contract-name p {
+            font-size: 13.5px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* Quick Index / Mục lục điều khoản */
+        .terms-index-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 36px;
+        }
+        .terms-index-box h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .terms-index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 8px 24px;
+        }
+        .terms-index-grid a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+        }
+        .terms-index-grid a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        /* Article Sections */
+        .term-article {
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .term-article:last-of-type {
+            border-bottom: none;
+        }
+        .article-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .article-title i {
+            color: #2563eb;
+            font-size: 18px;
+            background: #eff6ff;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .article-content {
+            font-size: 14.5px;
+            color: #334155;
+            line-height: 1.7;
+        }
+        .article-content p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .article-content ul {
+            padding-left: 22px;
+            margin: 8px 0 14px 0;
+        }
+        .article-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Alert Callout Boxes */
+        .alert-callout {
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .alert-callout.warning {
+            background: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-left: 5px solid #ea580c;
+            color: #9a3412;
+        }
+        .alert-callout.danger {
+            background: #fef2f2;
+            border: 1.5px solid #fecaca;
+            border-left: 5px solid #dc2626;
+            color: #991b1b;
+        }
+        .alert-callout.info {
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-left: 5px solid #0284c7;
+            color: #0369a1;
+        }
+        .alert-callout.success {
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            border-left: 5px solid #16a34a;
+            color: #166534;
+        }
+        .alert-callout-header {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin: 16px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .policy-table th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .policy-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+        .policy-table tr:hover {
+            background: #f8fafc;
+        }
+        .badge-tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12.5px;
+            display: inline-block;
+        }
+        .badge-tag.green { background: #dcfce7; color: #166534; }
+        .badge-tag.orange { background: #ffedd5; color: #9a3412; }
+        .badge-tag.red { background: #fee2e2; color: #991b1b; }
+        .badge-tag.blue { background: #e0e7ff; color: #3730a3; }
+
+        /* Action Bar / In văn bản */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .btn-action {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-action.primary {
+            background: #0f172a;
+            color: #fff;
+            border: 1px solid #0f172a;
+        }
+        .btn-action.primary:hover {
+            background: #1e293b;
+        }
+        .btn-action.outline {
+            background: #fff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-action.outline:hover {
+            background: #f1f5f9;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            header, .policy-hero, .policy-nav-tabs, .action-bar, footer {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .policy-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .document-wrapper {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+            .term-article {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .document-wrapper {
+                padding: 24px 18px;
+            }
+            .policy-hero h1 {
+                font-size: 26px;
+            }
+            .article-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation (Đồng bộ với ThueNhanh & PolicyFaqServlet) -->
+    <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <nav style="display: flex; justify-content: space-between; align-items: center; height: 70px;">
+                <a href="home" style="font-size: 22px; font-weight: 800; color: #0f172a; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-car" style="color: #2563eb;"></i> ThueNhanh.
+                </a>
+
+                <ul style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; align-items: center;">
+                    <li><a href="home" style="color: #64748b; text-decoration: none; font-size: 14.5px; font-weight: 500;">Trang chủ</a></li>
+                    <li><a href="vehicles" style="color: #64748b; text-decoration: none; font-size: 14.5px; font-weight: 500;">Danh mục xe</a></li>
+                    <li><a href="policies" style="color: #64748b; text-decoration: none; font-size: 14.5px; font-weight: 500;">Chính sách & FAQ</a></li>
+                    <li><a href="policies.html" style="color: #2563eb; text-decoration: none; font-size: 14.5px; font-weight: 700;">Điều khoản thuê xe</a></li>
+                    <li><a href="about.jsp" style="color: #64748b; text-decoration: none; font-size: 14.5px; font-weight: 500;">Về chúng tôi</a></li>
+                </ul>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <a href="policies" class="btn" style="border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-circle-question" style="color: #2563eb;"></i> Xem Chính sách & FAQ
+                    </a>
+                    <button onclick="window.print()" class="btn" style="background: #0f172a; color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-print"></i> In / Xuất PDF
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Đồng bộ gradient xanh navy) -->
+    <section class="policy-hero">
+        <div class="container" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+            <h1>Điều Khoản Thuê Xe & Hợp Đồng Pháp Lý</h1>
+            <p>Văn bản pháp lý xác lập quyền, nghĩa vụ và trách nhiệm giữa Khách hàng (Bên Thuê) và ThueNhanh (Bên Cho Thuê). Có giá trị ràng buộc tương đương Hợp đồng điện tử cho thuê xe tự lái.</p>
+            
+            <div class="policy-nav-tabs">
+                <a href="policies" class="tab-btn"><i class="fa-solid fa-arrow-left"></i> Quay lại Chính sách & FAQ</a>
+                <a href="#dieu-2" class="tab-btn"><i class="fa-solid fa-id-card"></i> Hồ sơ nhận xe</a>
+                <a href="#dieu-4" class="tab-btn"><i class="fa-solid fa-qrcode"></i> Tiền cọc VietQR</a>
+                <a href="#dieu-5" class="tab-btn"><i class="fa-solid fa-calendar-xmark"></i> Phí hủy đơn</a>
+                <a href="#dieu-6" class="tab-btn"><i class="fa-solid fa-clock"></i> Phụ phí quá giờ</a>
+                <a href="#dieu-8" class="tab-btn" style="background: rgba(220, 38, 38, 0.3); border-color: #f87171;"><i class="fa-solid fa-triangle-exclamation"></i> Phạt nguội (Quan trọng)</a>
+                <a href="#dieu-9" class="tab-btn"><i class="fa-solid fa-car-burst"></i> Bồi thường sự cố</a>
+                <button onclick="window.print()" class="tab-btn" style="background: #ffffff; color: #0f172a;"><i class="fa-solid fa-print"></i> In văn bản</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="policy-container">
+        <div class="document-wrapper">
+
+            <!-- Preamble Quốc hiệu & Tiêu đề văn bản pháp lý -->
+            <div class="contract-preamble">
+                <div class="preamble-title">
+                    <div class="republic">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                    <div class="motto">Độc lập - Tự do - Hạnh phúc</div>
+                    <div class="divider">---------o0o---------</div>
+                </div>
+                <div class="contract-name">
+                    <h2>ĐIỀU KHOẢN VÀ ĐIỀU KIỆN THUÊ XE Ô TÔ TỰ LÁI</h2>
+                    <p>(Hợp đồng điện tử ký kết trực tuyến theo quy định của Luật Giao dịch điện tử số 20/2023/QH15)</p>
+                </div>
+            </div>
+
+            <!-- Mục lục điều khoản nhanh -->
+            <div class="terms-index-box">
+                <h3><i class="fa-solid fa-list-check" style="color: #2563eb;"></i> Mục lục 10 Điều khoản Hợp đồng:</h3>
+                <div class="terms-index-grid">
+                    <a href="#dieu-1"><i class="fa-solid fa-angle-right"></i> Điều 1. Căn cứ pháp lý & Hiệu lực thỏa thuận</a>
+                    <a href="#dieu-2"><i class="fa-solid fa-angle-right"></i> Điều 2. Điều kiện người lái & Hồ sơ nhận xe tại trạm</a>
+                    <a href="#dieu-3"><i class="fa-solid fa-angle-right"></i> Điều 3. Giá thuê, Thuế VAT 8% & Cổng thanh toán VNPay</a>
+                    <a href="#dieu-4"><i class="fa-solid fa-angle-right"></i> Điều 4. Tiền cọc VietQR & Hoàn cọc tự động Napas 24/7</a>
+                    <a href="#dieu-5"><i class="fa-solid fa-angle-right"></i> Điều 5. Chính sách & Biểu phí hủy đơn đặt xe</a>
+                    <a href="#dieu-6"><i class="fa-solid fa-angle-right"></i> Điều 6. Bàn giao, Trả xe & Phụ thu quá giờ, Phí dịch vụ</a>
+                    <a href="#dieu-7"><i class="fa-solid fa-angle-right"></i> Điều 7. Quy trình Gia hạn thời gian thuê xe trực tuyến</a>
+                    <a href="#dieu-8"><i class="fa-solid fa-angle-right" style="color: #dc2626;"></i> Điều 8. Trách nhiệm pháp lý, Vi phạm giao thông & Phạt nguội</a>
+                    <a href="#dieu-9"><i class="fa-solid fa-angle-right"></i> Điều 9. Xử lý sự cố va chạm, Bồi thường & Xe nằm xưởng</a>
+                    <a href="#dieu-10"><i class="fa-solid fa-angle-right"></i> Điều 10. Quyền hạn ThueNhanh & Giải quyết tranh chấp</a>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 1 -->
+            <div class="term-article" id="dieu-1">
+                <div class="article-title">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Điều 1. Căn cứ pháp lý &amp; Hiệu lực thỏa thuận điện tử</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        Văn bản Điều khoản và Điều kiện này được lập dựa trên các quy định pháp luật hiện hành của nước Cộng hòa Xã hội Chủ nghĩa Việt Nam, bao gồm: Bộ luật Dân sự số 91/2015/QH13, Luật Giao thông Đường bộ số 23/2008/QH12 (và Luật Trật tự, An toàn Giao thông Đường bộ 2024), Luật Thương mại số 36/2005/QH11, Luật Giao dịch điện tử số 20/2023/QH15, Nghị định 123/2020/NĐ-CP và Thông tư 78/2021/TT-BTC về Hóa đơn chứng từ điện tử.
+                    </p>
+                    <p>
+                        Bằng việc tích chọn <strong>"Tôi đã đọc và đồng ý với Điều khoản thuê xe"</strong> trên giao diện đặt xe của <strong>ThueNhanh (aCRS)</strong> và hoàn tất giao dịch thanh toán trực tuyến, Quý khách hàng (sau đây gọi là <strong>Bên Thuê</strong>) xác nhận đã đọc, thấu hiểu đầy đủ và đồng ý bị ràng buộc vô điều kiện bởi toàn bộ các điều khoản trong văn bản này với Công ty Cho thuê xe <strong>ThueNhanh</strong> (sau đây gọi là <strong>Bên Cho Thuê</strong>).
+                    </p>
+                    <p>
+                        Hợp đồng điện tử này có giá trị pháp lý tương đương với Hợp đồng bằng văn bản có chữ ký trực tiếp của các bên theo Điều 34 Luật Giao dịch điện tử.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 2 -->
+            <div class="term-article" id="dieu-2">
+                <div class="article-title">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Điều 2. Điều kiện người lái &amp; Hồ sơ nhận xe tại trạm</span>
+                </div>
+                <div class="article-content">
+                    <p>Để đảm bảo an toàn vận hành phương tiện và tuân thủ quy định kiểm soát giao thông, Bên Thuê bắt buộc phải đáp ứng đầy đủ các tiêu chuẩn sau tại thời điểm nhận xe:</p>
+                    <ul>
+                        <li><strong>Căn cước công dân (CCCD):</strong> Xuất trình CCCD gắn chip chính chủ (bản gốc còn hạn sử dụng) trùng khớp với họ tên và số giấy tờ đã đăng ký trên tài khoản ThueNhanh. Nhân viên trạm sẽ tiến hành kiểm tra và chụp ảnh lưu hồ sơ bàn giao.</li>
+                        <li><strong>Giấy phép lái xe (GPLX):</strong> Xuất trình GPLX bản gốc Hạng B1, B2 trở lên còn hiệu lực pháp luật. Người lái xe phải đảm bảo đủ sức khỏe, không sử dụng chất kích thích, nồng độ cồn và đủ điều kiện điều khiển phương tiện theo Luật Giao thông.</li>
+                        <li><strong>Nhận xe trực tiếp:</strong> Người đến nhận xe phải là người đứng tên trên đơn đặt xe. Hệ thống <strong>tuyệt đối không bàn giao xe cho người nhận thay</strong> hoặc người không có giấy tờ đối chiếu hợp lệ.</li>
+                        <li><strong>Biên bản bàn giao &amp; Chữ ký điện tử Canvas:</strong> Trước khi nhận chìa khóa, nhân viên trạm cùng Bên Thuê tiến hành lập Biên bản kiểm tra trước giao xe (Pre-Handover Inspection): ghi nhận chỉ số ODO, vạch xăng, chụp ảnh đối chiếu 4 góc xe và các vết trầy xước cũ (nếu có). Bên Thuê trực tiếp ký tên xác nhận điện tử trên màn hình Canvas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 3 -->
+            <div class="term-article" id="dieu-3">
+                <div class="article-title">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Điều 3. Giá thuê xe, Thuế GTGT 8% &amp; Cổng thanh toán VNPay</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        <strong>3.1. Giá thuê xe:</strong> Giá thuê được hiển thị công khai, minh bạch theo từng mẫu xe, số ngày thuê và ngày nhận/trả xe đã chọn. Tổng số tiền thanh toán bao gồm: Tiền thuê xe theo ngày và <strong>Thuế giá trị gia tăng (VAT 8%)</strong> theo quy định hiện hành.
+                    </p>
+                    <p>
+                        <strong>3.2. Thanh toán trước 100%:</strong> Bên Thuê phải thanh toán trước 100% Tổng tiền thuê xe qua Cổng thanh toán trực tuyến <strong>VNPay</strong> (hỗ trợ quét mã VNPAY-QR, thẻ ATM nội địa, Internet Banking, thẻ Visa/Mastercard). Sau khi thanh toán thành công, hệ thống tự động khóa xe trên lịch và chuyển trạng thái đơn sang <em>Confirmed</em>.
+                    </p>
+                    <p>
+                        <strong>3.3. Hóa đơn điện tử VAT hợp pháp:</strong> Sau khi đơn hoàn tất thanh toán hoặc kết thúc chuyến đi, hệ thống phát hành Hóa đơn điện tử giá trị gia tăng chuẩn mẫu Nghị định 123/2020/NĐ-CP và Thông tư 78/2021/TT-BTC, có chữ ký số doanh nghiệp và mã QR tra cứu hóa đơn trực tiếp trên trang Thuế.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 4 -->
+            <div class="term-article" id="dieu-4">
+                <div class="article-title">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Điều 4. Tiền cọc thế chân 100% Cashless (VietQR) &amp; Hoàn cọc tự động Napas 24/7</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        Nhằm đảm bảo an toàn tài chính, chuẩn mực minh bạch và loại bỏ hoàn toàn rủi ro thất thoát tiền mặt, ThueNhanh áp dụng quy chế <strong>100% Cashless (Không dùng tiền mặt)</strong> đối với tiền cọc thế chân:
+                    </p>
+                    <ul>
+                        <li><strong>Nộp cọc qua VietQR MBBank:</strong> Khi đến nhận xe tại bãi xe, Bên Thuê quét mã <strong>VietQR MBBank</strong> động hiển thị tại màn hình nhân viên trạm. Tiền cọc được chuyển thẳng vào tài khoản chuyên thu thế chân của Công ty. Hệ thống <strong>không thu tiền mặt</strong> tại bãi.</li>
+                        <li><strong>Đăng ký STK ngân hàng nhận hoàn cọc:</strong> Khách hàng cung cấp thông tin tài khoản ngân hàng thụ hưởng (Số tài khoản, Tên chủ tài khoản, Tên ngân hàng) để nhân viên lưu vào biên bản điện tử và thiết lập kênh hoàn tiền tự động.</li>
+                        <li><strong>Hoàn cọc tự động qua Napas 24/7 Payout:</strong> Ngay sau khi hai bên nghiệm thu bàn giao lại xe và quyết toán các khoản phụ phí/phí phát sinh (nếu có), hệ thống kích hoạt lệnh chuyển khoản tự động <strong>Napas 24/7 Payout</strong> hoàn tiền cọc còn lại về đúng STK khách hàng trong vòng 24 giờ.</li>
+                    </ul>
+
+                    <div class="alert-callout info">
+                        <div class="alert-callout-header"><i class="fa-solid fa-circle-info"></i> Quy định định mức tiền cọc:</div>
+                        Định mức cọc dao động từ <strong>5.000.000 VNĐ đến 20.000.000 VNĐ</strong> tùy theo phân khúc xe (Sedan phổ thông, SUV gia đình hay xe sang điện VinFast VF 8 / VF 9). Tiền cọc là khoản bảo đảm thực hiện nghĩa vụ hợp đồng, bồi thường hư hại và phụ phí phát sinh (nếu có).
+                    </div>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 5 -->
+            <div class="term-article" id="dieu-5">
+                <div class="article-title">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <span>Điều 5. Chính sách &amp; Biểu phí hủy đơn đặt xe (Cancellation Policy)</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        Trường hợp Bên Thuê có nhu cầu thay đổi kế hoạch và gửi yêu cầu Hủy đơn trên hệ thống, chính sách hoàn tiền thuê xe được áp dụng theo các mốc thời gian khách bấm nút "Hủy đơn" trên trang Chuyến đi:
+                    </p>
+
+                    <table class="policy-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Thời điểm gửi yêu cầu hủy</th>
+                                <th style="width: 25%;">Tỷ lệ hoàn tiền thuê</th>
+                                <th style="width: 20%;">Phí phạt hủy đơn</th>
+                                <th>Phương thức hoàn tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hủy trước giờ nhận ≥ 24 giờ</strong></td>
+                                <td><span class="badge-tag green"><i class="fa-solid fa-check"></i> Hoàn 100% tiền thuê</span></td>
+                                <td><strong style="color: #166534;">0% (Miễn phí)</strong></td>
+                                <td>Tự động hoàn về tài khoản thanh toán gốc qua VNPay.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hủy từ 6 giờ đến 24 giờ trước giờ nhận</strong></td>
+                                <td><span class="badge-tag orange">Hoàn 70% tiền thuê</span></td>
+                                <td><span class="badge-tag red">Phạt 30% tiền thuê</span></td>
+                                <td>Khấu trừ 30% chi phí chuẩn bị kỹ thuật, hoàn 70% còn lại trong 24h.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hủy dưới 6 giờ trước giờ nhận</strong></td>
+                                <td><span class="badge-tag red"><i class="fa-solid fa-xmark"></i> Không hoàn tiền (0%)</span></td>
+                                <td><strong style="color: #dc2626;">Phạt 100% tiền thuê</strong></td>
+                                <td>Do xe đã được phân bổ cố định và giữ trọn lịch tại bãi.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="font-size: 13.5px; color: #64748b;">
+                        <em>* Ghi chú:</em> Do tiền cọc xe chỉ thu tại thời điểm nhận xe tại trạm, trường hợp hủy đơn trước giờ nhận thì Bên Thuê chưa nộp cọc nên không bị phát sinh hay khấu trừ cọc.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 6 -->
+            <div class="term-article" id="dieu-6">
+                <div class="article-title">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Điều 6. Bàn giao, Trả xe &amp; Biểu phí phụ thu quá giờ, Phụ phí dịch vụ</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        <strong>6.1. Thời gian và địa điểm trả xe:</strong> Bên Thuê có nghĩa vụ bàn giao lại xe đúng ngày, giờ và địa điểm trạm xe đã ghi trên đơn đặt xe. Xe phải được giữ gìn vệ sinh sạch sẽ, nguyên trạng nội thất, máy móc và phụ tùng như thời điểm nhận.
+                    </p>
+                    <p>
+                        <strong>6.2. Biểu phí phụ thu và phát sinh chuẩn:</strong>
+                    </p>
+
+                    <table class="policy-table">
+                        <thead>
+                            <tr>
+                                <th>Danh mục phụ phí phát sinh</th>
+                                <th>Mức phụ thu tiêu chuẩn</th>
+                                <th>Nguyên tắc tính toán nghiệp vụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Phụ phí trả xe quá giờ (Late Fee)</strong></td>
+                                <td><strong style="color: #dc2626;">100.000 VNĐ / giờ</strong></td>
+                                <td>Hệ thống tính tự động theo chênh lệch giờ thực trả so với giờ hợp đồng. Trả quá từ 5 giờ trở lên tính tròn thêm 01 ngày thuê xe.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vệ sinh xe bẩn / Hút thuốc trên xe</strong></td>
+                                <td><strong>150.000 VNĐ</strong></td>
+                                <td>Áp dụng khi xe bám bùn đất khoang lái, vương vãi rác, có mùi thuốc lá, hải sản hoặc chất bẩn cần đem rửa dịch vụ.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phí bù hao hụt nhiên liệu / Pin</strong></td>
+                                <td><strong>Tính theo giá xăng thị trường</strong></td>
+                                <td>Áp dụng khi mức xăng/pin lúc trả thấp hơn mức nhiên liệu ban đầu khi bàn giao.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Chi phí hư hại vượt cọc (Extra Deficit)</strong></td>
+                                <td><strong>Tính theo báo giá thực tế</strong></td>
+                                <td>Nếu tổng chi phí bồi thường và phụ phí vượt số tiền cọc, khách hàng quét mã VietQR nộp bù phần thiếu tại trạm trước khi đóng hợp đồng.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 7 -->
+            <div class="term-article" id="dieu-7">
+                <div class="article-title">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <span>Điều 7. Quy trình Gia hạn thời gian thuê xe trực tuyến (Rental Extension)</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        Trường hợp Bên Thuê có nhu cầu sử dụng xe thêm ngoài thời hạn đã ký trên hợp đồng:
+                    </p>
+                    <ul>
+                        <li><strong>Thời điểm gửi yêu cầu:</strong> Bên Thuê phải truy cập mục <em>"Chuyến đi của tôi" &gt; "Chi tiết đơn đặt xe"</em> và bấm nút <strong>"Yêu cầu gia hạn thuê xe"</strong> trước giờ trả xe dự kiến ít nhất <strong>02 (hai) giờ</strong>.</li>
+                        <li><strong>Điều kiện phê duyệt:</strong> Việc gia hạn chỉ được chấp thuận khi hệ thống kiểm tra xe chưa có lịch đặt của khách hàng khác tiếp sau đó và được Quản lý trạm phê duyệt.</li>
+                        <li><strong>Thanh toán tiền gia hạn:</strong> Bên Thuê thanh toán tiền thuê bổ sung cho số giờ/ngày gia hạn qua cổng thanh toán trực tuyến.</li>
+                        <li><strong>Trường hợp không được phê duyệt:</strong> Nếu xe đã có khách tiếp theo đặt trước, yêu cầu gia hạn sẽ bị từ chối. Bên Thuê có nghĩa vụ bàn giao xe đúng giờ quy định; nếu cố tình trả muộn sẽ bị tính phụ thu quá giờ và chịu trách nhiệm bồi thường thiệt hại cho khách hàng kế tiếp.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 8 (QUAN TRỌNG - ALERT CALLOUT) -->
+            <div class="term-article" id="dieu-8">
+                <div class="article-title">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #dc2626; background: #fef2f2;"></i>
+                    <span style="color: #dc2626;">Điều 8. Trách nhiệm pháp lý, Vi phạm Luật Giao thông &amp; Phạt nguội (QUAN TRỌNG)</span>
+                </div>
+                <div class="article-content">
+                    
+                    <div class="alert-callout danger">
+                        <div class="alert-callout-header"><i class="fa-solid fa-shield-halved"></i> QUY ĐỊNH TRÁCH NHIỆM BẮT BUỘC ĐỐI VỚI NGƯỜI ĐIỀU KHIỂN PHƯƠNG TIỆN:</div>
+                        <p style="margin-bottom: 8px;">
+                            Bên Thuê phải <strong>tự chịu hoàn toàn 100% trách nhiệm trước pháp luật</strong> (bao gồm trách nhiệm hành chính, dân sự và hình sự) đối với mọi hành vi vi phạm Luật Giao thông Đường bộ, các quy định về an toàn trật tự công cộng và các lỗi <strong>phạt nguội camera giao thông</strong> phát sinh trong toàn bộ khoảng thời gian từ lúc ký nhận bàn giao xe đến lúc hoàn tất trả xe.
+                        </p>
+                        <p style="margin: 0;">
+                            <strong>Nghĩa vụ nộp phạt nguội có hiệu lực vĩnh viễn</strong> đối với chuyến đi: Kể cả sau khi Hợp đồng đã kết thúc thanh lý và tiền cọc đã được hoàn trả, nếu Cơ quan Cảnh sát Giao thông gửi thông báo phạt nguội về các lỗi vi phạm trong thời gian Bên Thuê sử dụng xe, Bên Thuê <strong>có nghĩa vụ bắt buộc nộp toàn bộ số tiền phạt vi phạm và chi phí xử lý liên quan</strong>.
+                        </p>
+                    </div>
+
+                    <p>
+                        Bên Cho Thuê (ThueNhanh) có toàn quyền sử dụng Hợp đồng điện tử, thông tin căn cước công dân (CCCD), giấy phép lái xe (GPLX), chữ ký số và dữ liệu hành trình GPS của phương tiện để cung cấp cho Cục Cảnh sát Giao thông, Công an các tỉnh/thành phố và cơ quan chức năng để phục vụ công tác xử phạt vi phạm hành chính đúng đối tượng người điều khiển.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 9 -->
+            <div class="term-article" id="dieu-9">
+                <div class="article-title">
+                    <i class="fa-solid fa-car-burst"></i>
+                    <span>Điều 9. Xử lý sự cố kỹ thuật, Va chạm, Hư hỏng &amp; Bồi thường thiệt hại</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        <strong>9.1. Trách nhiệm thông báo khẩn cấp:</strong> Khi xảy ra va chạm, tai nạn hoặc hư hỏng kỹ thuật trên đường, Bên Thuê <strong>BẮT BUỘC</strong> phải giữ an toàn, bảo vệ hiện trường, chụp ảnh chi tiết các góc tổn thất và thông báo ngay cho ThueNhanh qua Hotline <strong>1900 6868</strong> hoặc tính năng <em>"Báo cáo sự cố trên đường"</em> trên hệ thống.
+                    </p>
+                    <p>
+                        <strong>9.2. Phương án giải quyết sự cố:</strong>
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Phương án 1 - Sự cố nhẹ (Khách hàng tự khắc phục):</strong> Được sự chấp thuận của ThueNhanh, Bên Thuê tự chi trả chi phí và mang xe đến Garage uy tín/Garage do ThueNhanh chỉ định để phục hồi nguyên trạng trước thời điểm trả xe.
+                        </li>
+                        <li>
+                            <strong>Phương án 2 - Sự cố nặng hoặc đưa xe về trạm:</strong> Bộ phận kỹ thuật của ThueNhanh tiếp nhận và đưa xe vào xưởng/Hãng giám định. Bên Thuê có nghĩa vụ bồi thường 100% chi phí sửa chữa thay thế phụ tùng chính hãng theo báo giá thực tế.
+                        </li>
+                    </ul>
+
+                    <div class="alert-callout warning">
+                        <div class="alert-callout-header"><i class="fa-solid fa-triangle-exclamation"></i> Bồi thường chi phí thiệt hại do xe nằm xưởng (Idle Fleet Loss):</div>
+                        Bên Thuê có trách nhiệm bồi thường khoản <strong>tiền thuê xe trong những ngày xe nằm xưởng chờ sửa chữa</strong> (tính bằng: <em>Đơn giá thuê 01 ngày của xe đó × Số ngày xe nằm xưởng</em>) do ThueNhanh bị gián đoạn hoạt động kinh doanh phương tiện. Trường hợp có bảo hiểm vật chất chi trả, Bên Thuê vẫn phải thanh toán chi phí chế tài (miễn thường) và chi phí nằm xưởng.
+                    </div>
+                </div>
+            </div>
+
+            <!-- ĐIỀU 10 -->
+            <div class="term-article" id="dieu-10">
+                <div class="article-title">
+                    <i class="fa-solid fa-gavel"></i>
+                    <span>Điều 10. Quyền hạn ThueNhanh &amp; Cam kết giải quyết tranh chấp</span>
+                </div>
+                <div class="article-content">
+                    <p>
+                        <strong>10.1. Cam kết an toàn kỹ thuật:</strong> Bên Cho Thuê cam kết bàn giao xe đúng chủng loại, đã kiểm định định kỳ, được bảo dưỡng kỹ thuật chu kỳ 10.000 km và chu kỳ 6 tháng đầy đủ theo quy chuẩn an toàn xe lưu thông.
+                    </p>
+                    <p>
+                        <strong>10.2. Quyền đơn phương chấm dứt hợp đồng và thu hồi xe khẩn cấp:</strong> Bên Cho Thuê có toàn quyền đơn phương đình chỉ hợp đồng, kích hoạt thiết bị định vị và thu hồi phương tiện ngay lập tức (không hoàn lại bất kỳ khoản tiền nào) nếu phát hiện Bên Thuê có một trong các hành vi sau:
+                    </p>
+                    <ul>
+                        <li>Sử dụng xe vào mục đích phi pháp: chở hàng cấm, vũ khí, chất ma túy, buôn lậu, đua xe trái phép.</li>
+                        <li>Mang xe đi cầm cố, thế chấp, gán nợ hoặc tự ý cho bên thứ ba thuê lại trái phép.</li>
+                        <li>Cắt định vị GPS, tháo lắp hoặc thay tráo phụ tùng linh kiện của xe.</li>
+                        <li>Bỏ trốn, tắt máy hoặc mất liên lạc quá 24 giờ kể từ thời điểm quá hạn hợp đồng thuê.</li>
+                    </ul>
+                    <p>
+                        <strong>10.3. Giải quyết tranh chấp:</strong> Hai bên cam kết thực hiện nghiêm túc các điều khoản trong hợp đồng này. Mọi mâu thuẫn phát sinh sẽ được ưu tiên giải quyết thông qua thương lượng hòa giải thiện chí. Trường hợp không thể thương lượng, một trong hai bên có quyền khởi kiện yêu cầu Tòa án nhân dân có thẩm quyền tại nơi Bên Cho Thuê đặt trụ sở giải quyết theo quy định pháp luật Việt Nam.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons Footer -->
+            <div class="action-bar">
+                <a href="policies" class="btn-action outline">
+                    <i class="fa-solid fa-arrow-left"></i> Về trang Chính sách &amp; FAQ
+                </a>
+                <button onclick="window.print()" class="btn-action primary">
+                    <i class="fa-solid fa-print"></i> In / Xuất PDF Hợp đồng
+                </button>
+                <button onclick="window.close()" class="btn-action outline">
+                    <i class="fa-solid fa-xmark"></i> Đóng cửa sổ
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer Đồng bộ ThueNhanh -->
+    <footer style="background: #0f172a; color: #f8fafc; padding: 40px 0 20px 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center;">
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 12px;">© 2026 ThueNhanh - Hệ thống Quản lý &amp; Cho thuê xe tự lái trực tuyến (aCRS).</p>
+            <p style="color: #64748b; font-size: 13px; margin: 0;">Mọi thắc mắc cần hỗ trợ khẩn cấp, vui lòng liên hệ Hotline: <strong style="color: #38bdf8;">1900 6868</strong></p>
+        </div>
+    </footer>
+
+</body>
+</html>

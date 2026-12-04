@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- Topbar dùng chung cho mọi màn Staff (đi kèm staff-sidebar.jspf). Tiêu đề lấy từ staffTitle nếu trang có đặt. --%>
+<c:set var="staffDisplayName" value="${not empty staffName ? staffName : (not empty sessionScope.user.fullName ? sessionScope.user.fullName : 'Staff')}"/>
+<header class="staff-topbar">
+    <h1><c:out value="${staffTitle}" default="Bảng điều khiển trạm (Dashboard)"/></h1>
+    <div class="staff-user">
+        <span class="staff-user-name"><c:out value="${staffDisplayName}"/> (Staff)</span>
+        <div class="staff-user-avatar"><c:out value="${fn:substring(staffDisplayName, 0, 1)}"/></div>
+    </div>
+</header>
+<%-- Menu cho màn hình nhỏ (sidebar bị ẩn) --%>
+<nav class="staff-mobile-nav" aria-label="Điều hướng Staff">
+    <a href="${pageContext.request.contextPath}/staff/dashboard" class="${staffNavKey == 'dashboard' or staffNavKey == 'bookings' ? 'active' : ''}">Dashboard</a>
+    <a href="${pageContext.request.contextPath}/staff/handover" class="${staffNavKey == 'handover' ? 'active' : ''}">Giao xe</a>
+    <a href="${pageContext.request.contextPath}/staff/return-inspection" class="${staffNavKey == 'return' ? 'active' : ''}">Trả xe</a>
+    <a href="${pageContext.request.contextPath}/staff/lot-inspections" class="${staffNavKey == 'lot-inspections' ? 'active' : ''}">Xe lưu bãi</a>
+    <a href="${pageContext.request.contextPath}/staff/maintenance" class="${staffNavKey == 'maintenance' ? 'active' : ''}">Bảo dưỡng và đăng kiểm xe</a>
+    <a href="${pageContext.request.contextPath}/logout" class="staff-mobile-logout">Đăng xuất</a>
+</nav>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Trang mặc định -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Bộ lọc mã hoá UTF-8 toàn cục cho tất cả Request/Response -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>com.swp391.acrs.filter.CharacterEncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!--
+        Các Servlet đã đăng ký qua @WebServlet annotation, không cần khai báo lại ở đây.
+        web.xml chỉ cần cho các cấu hình global như error page, session timeout, v.v.
+    -->
+
+    <!-- Thời gian session tự động hết hạn: 60 phút -->
+    <session-config>
+        <session-timeout>60</session-timeout>
+    </session-config>
+
+    <!-- Trang lỗi 403 Forbidden (phân quyền bị chặn) -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/views/error/403.jsp</location>
+    </error-page>
+
+    <!-- Trang lỗi 404 Not Found -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/views/error/404.jsp</location>
+    </error-page>
+
+    <!-- Mã hoá UTF-8 cho tất cả JSP/JSPF (thêm bởi Sơn) -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>

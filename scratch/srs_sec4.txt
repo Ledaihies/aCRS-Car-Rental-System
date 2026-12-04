@@ -1,0 +1,3101 @@
+4. Use Case Specification
+4.1.1 View Home Page
+UC01 - View Home Page
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer
+Secondary Actors
+None
+Trigger
+The user navigates to the website root URL (/ or /home) or clicks the company logo on the navigation header.
+Description
+Allows visitors and customers to view the public landing page introducing car rental services, featured vehicles, promotional banners, quick search bar, rental procedures, and customer benefits.
+Preconditions
+The user has access to a web browser connected to the Internet.
+Postconditions
+The homepage is fully rendered with promotional banners, quick search form, and active vehicle showcase cards.
+Normal Flow
+The user accesses the website URL (/ or /home).
+The system checks the user's active session:
+If logged in as Staff, Manager, or Admin, the system automatically redirects them to their respective management portal (BR-11).
+If Guest or Customer, the system proceeds to load the public homepage.
+The system queries the database for available vehicle brands, vehicle body types, seating capacities, and top featured vehicles with status Available (BR-01).
+The system renders the homepage containing:
+Hero Banner &amp; Quick Search Form: Pickup date/time, return date/time, and car brand/type dropdowns.
+Featured Vehicles Section: Vehicle thumbnail images, model name, seating capacity, transmission (Auto/Manual), fuel type, and base daily rental rate (24h rate - BR-02).
+&quot;How It Works&quot; Section: Step-by-step visual rental guide (Search → Book → Pickup → Enjoy).
+Customer Benefits: Transparent pricing, insurance policies, 24/7 road assistance.
+Navigation Links: Links to Vehicle Catalog (/vehicles), Login (/login), and Register (/register).
+The user browses the content or clicks on a featured vehicle card to inspect details (UC04).
+Alternative Flows
+A1 — Logged-in Staff/Manager/Admin: If an internal employee accesses /home while logged in
+→ System automatically redirects to /staff/dashboard, /manager/dashboard, or /admin/dashboard.
+A2 — Quick Search Submission: The user fills in rental dates on the Hero Banner form and clicks &quot;Tìm xe&quot; (Find Cars)
+→ The system redirects to /vehicles with pre-filled date parameters (UC02).
+Exceptions
+E1 — Database Unreachable: The system cannot query vehicle data
+→ System displays a graceful fallback banner: &quot;Hệ thống đang bảo trì, quý khách vui lòng quay lại sau ít phút.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-01, BR-02, BR-11
+Other Information
+Responsive UI layout optimized for mobile, tablet, and desktop viewports. Maintains an optimized responsive interface across devices.
+Assumptions
+Server and database services are operational.
+4.1.2 Search Vehicles
+UC02 - Search Vehicles
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer
+Secondary Actors
+None
+Trigger
+The user enters rental criteria in the search bar and clicks the &quot;Search&quot; / &quot;Tìm kiếm&quot; button on the homepage (/home) or vehicle catalog page (/vehicles).
+Description
+Allows users to search for available vehicles at the central station lot based on rental timeframe (pickup date/time, return date/time) and keyword query (car brand or model name).
+Preconditions
+The user is on the homepage (/home) or vehicle catalog page (/vehicles).
+Postconditions
+A list of active, available vehicles matching the selected timeframe and search keywords is rendered on the screen.
+Normal Flow
+The user navigates to the search bar.
+The user selects the Pickup Date &amp; Time and Return Date &amp; Time.
+The user optionally enters keywords into the search box (e.g., &quot;Toyota&quot;, &quot;Sedan&quot;, &quot;VF8&quot;).
+The user clicks the &quot;Search&quot; button.
+The system validates the rental timeframe against business constraints:
+Return time must be after pickup time.
+Minimum rental duration must be at least 24 hours (BR-03).
+Pickup time must be scheduled at least 2 hours in advance (BR-04).
+The system queries the database for vehicles with status Available that have no overlapping bookings, active rental contracts, or scheduled maintenance during the selected timeframe plus a mandatory 2-hour cleaning buffer (BR-05, BR-18).
+The system filters out any vehicle whose statutory inspection due date (InspectionDate) falls within or before the rental timeframe (BR-77).
+The system renders the filtered search results on /vehicles displaying vehicle card metrics: thumbnail photo, model name, brand, seat count, transmission type, and daily rental rate.
+Alternative Flows
+A1 — Modify Search Criteria: The user modifies the date/time or keyword directly from the search toolbar on the /vehicles page and clicks &quot;Search&quot; again
+→ The system re-executes steps 5–8 without reloading the entire page.
+Exceptions
+E1 — Return Time Prior to or Equal to Pickup Time: The system highlights the date fields with the error message: &quot;Return date and time must be after pickup date and time.&quot;
+E2 — Rental Duration Less Than 24 Hours: The system displays an error message: &quot;Minimum rental duration is 24 hours (BR-03).&quot;
+E3 — Pickup Time Too Close: If pickup time is less than 2 hours from current time
+→ Displays: &quot;Reservations must be booked at least 2 hours in advance (BR-04).&quot;
+E4 — No Matching Vehicles Found: If all vehicles are reserved or overlap
+→ The system displays an empty state: &quot;No suitable vehicles found for the selected timeframe. Please try different dates.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-01, BR-03, BR-04, BR-05, BR-18, BR-77
+Other Information
+Search parameters are preserved in query parameters (?pickup=...&amp;return=...&amp;keyword=...) to allow direct linking and refreshing.
+Assumptions
+Vehicle availability calendar and maintenance schedules are updated in real time in the database.
+4.1.3 Filter Vehicle Results
+UC03 - Filter Vehicle Results
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer
+Secondary Actors
+None
+Trigger
+The user selects or toggles filter criteria on the sidebar filter panel of the vehicle catalog page (/vehicles).
+Description
+Allows users to narrow down displayed vehicle search results using multiple combined criteria: car brand, vehicle body type, seating capacity, and price range.
+Preconditions
+The user is on the vehicle catalog/search results page (/vehicles).
+Postconditions
+The vehicle listing is instantly refreshed to display only vehicles satisfying all active filter constraints.
+Normal Flow
+The user views the vehicle search result list and opens the filter panel.
+The user checks one or more filter options:
+Car Brand: (e.g., Toyota, Honda, Hyundai, VinFast).
+Vehicle Type: (e.g., Sedan, SUV, Crossover, MPV).
+Seating Capacity: (e.g., 4 seats, 5 seats, 7 seats).
+Price Range: (e.g., Under 1,000,000 VND, 1,000,000 – 2,000,000 VND, Over 2,000,000 VND).
+The user clicks &quot;Apply Filters&quot; (or the UI automatically applies on checkbox toggle).
+The system evaluates distinct attribute groups using logical AND, and multiple selections within the same group using logical OR (BR-06).
+The system queries and filters the vehicle dataset.
+The system updates the vehicle listing view with the matching vehicles.
+Alternative Flows
+A1 — Reset Filters: The user clicks the &quot;Clear All Filters&quot; button → The system clears all checked checkboxes, resets the price slider, and displays all available vehicles.
+Exceptions
+E1 — No Matching Filter Results: If no vehicle satisfies the combined criteria
+→ The system displays an informative message: &quot;No vehicles match your selected filter criteria. Try expanding your search options.&quot;
+Priority
+Medium
+Frequency of Use
+High
+Business Rules
+BR-01, BR-06
+Other Information
+Provides an interactive filtering sidebar layout.
+Assumptions
+Vehicle master data attributes (brands, types, seats) are properly mapped in database tables.
+4.1.4 View Vehicle Details
+UC04 - View Vehicle Details
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer
+Secondary Actors
+None
+Trigger
+The user clicks on a vehicle card or clicks &quot;Chi tiết xe&quot; (View Details) on the vehicle catalog list.
+Description
+Allows users to inspect comprehensive technical specifications, photo galleries, daily rental rates, deposit policy, cancellation rules, and included amenities for a specific vehicle.
+Preconditions
+The user is viewing vehicle cards on /home or /vehicles. The requested vehicle exists in the database.
+Postconditions
+The vehicle detail page (/vehicle-detail?id=...) is rendered with complete technical, commercial, and policy data.
+Normal Flow
+The user clicks on a vehicle card.
+The system captures the vehicleId and redirects to /vehicle-detail?id={vehicleId}.
+The system queries Vehicles, VehicleModels, Brands, and VehicleImages tables.
+The system loads and renders:
+Vehicle photo gallery (exterior angles, interior views).
+Key specifications: Model year, transmission (Automatic/Manual), fuel type (Gasoline/Diesel/Electric), fuel consumption rate, seat capacity.
+Pricing breakdown: Base daily rate (24h) and hourly rate (BR-02).
+Deposit &amp; Rental Policies: Mandatory security deposit amount required at handover, insurance coverage, and cancellation penalty tiers (BR-07).
+Included amenities: Bluetooth, reverse camera, GPS navigation, dashcam, spare tire.
+The user reviews the details and can click &quot;Đặt xe ngay&quot; (Book Now) to initiate reservation.
+Alternative Flows
+A1 — Logged-in Customer: If the customer is already logged in, their saved contact details are pre-loaded when they proceed to booking.
+Exceptions
+E1 — Vehicle Not Found or Inactive: If the vehicle ID is invalid, deleted, or set to Inactive
+→ The system redirects to /vehicles with an error alert: &quot;The requested vehicle is unavailable or does not exist.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-01, BR-02, BR-07
+Other Information
+Policy and deposit terms must be transparently displayed before entering the booking workflow (BR-07). Provides an interactive vehicle specification showcase.
+Assumptions
+Vehicle images and specifications are hosted and accessible.
+4.1.5 Register Account
+UC05 - Register Account
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Guest
+Secondary Actors
+None
+Trigger
+The guest clicks the &quot;Đăng ký&quot; (Register) button on the top navigation bar.
+Description
+Allows new visitors to create a customer account by providing personal registration details and agreeing to the Terms of Service. The account is activated immediately for instant booking without requiring email activation.
+Preconditions: The visitor is not logged into any account on the system.
+Preconditions
+A new user record is created in the database with role Customer (Customer) and status AccountStatus = 'Active', allowing immediate sign-in.
+Postconditions
+Newly created accounts are successfully registered with an &quot;Active&quot; status, allowing immediate login.
+Normal Flow
+The user clicks &quot;Đăng ký&quot; on the header.
+The system renders the registration form at the registration screen (/register).
+The user fills in the form fields:
+Full Name: (e.g., &quot;Nguyen Van A&quot;, max 100 characters).
+Phone Number: (10 digits starting with 0).
+Email: (Valid email address format).
+Password: (Minimum 8 characters with upper, lower, number, and special character).
+Confirm Password: (Must match Password).
+The user checks the agreement checkbox: &quot;Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật&quot;.
+The user clicks the &quot;Tạo tài khoản&quot; (Create Account) button.
+The system validates the input fields:
+Checks email uniqueness in the Users table (BR-08).
+Checks password complexity (BR-09).
+Verifies password confirmation match.
+The system hashes the password using BCrypt with salt.
+The system inserts the new user into the database with Customer role and AccountStatus = 'Active' (BR-15).
+The system displays a success toast notification: &quot;Đăng ký tài khoản thành công! Vui lòng đăng nhập để tiếp tục&quot; and redirects the user to /login.
+Alternative Flows
+A1 — Sign up with Google: The user clicks &quot;Đăng ký bằng Google&quot;
+→ System redirects to Google OAuth 2.0 flow (UC07).
+Exceptions
+E1 — Terms Not Accepted: The user fails to check the agreement box
+→ Form submission is blocked with an alert: &quot;Vui lòng đồng ý với Điều khoản dịch vụ để tiếp tục.&quot;
+E2 — Duplicate Email: The entered email already exists in the system
+→ System displays an inline error under the Email field: &quot;Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác (BR-08).&quot;
+E3 — Password Mismatch: &quot;Confirm Password&quot; does not match &quot;Password&quot;
+→ Displays: &quot;Mật khẩu xác nhận không khớp.&quot;
+E4 — Weak Password: Password has fewer than 8 characters or lacks required character types
+→ Displays: &quot;Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường, số và ký tự đặc biệt (BR-09).&quot;
+E5 — Invalid Phone Number: Phone number is not 10 digits starting with 0
+→ Displays: &quot;Số điện thoại không hợp lệ.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-08, BR-09, BR-15
+Other Information
+In accordance with BR-15, customer accounts are activated directly with no email confirmation link required.
+Assumptions
+Database connection is stable and responsive.
+4.1.6 Log in
+UC06 - Log in
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer, Staff, Manager, Admin
+Secondary Actors
+None
+Trigger
+The user clicks &quot;Đăng nhập&quot; (Log in) on the navigation bar or attempts to access a protected URL.
+Description
+Authenticates the user's credentials (Email and Password) and redirects the user to their role-specific portal or previous destination page.
+Preconditions
+The user already possesses an active account in the system database.
+Postconditions
+An HTTP session is established on the server storing the user's authentication details (User object and role permissions), and the client is routed to the authorized portal.
+Normal Flow
+The user accesses the login page at /login.
+The user inputs their registered Email and Password.
+The user clicks the &quot;Đăng nhập&quot; button.
+The system queries Users by email.
+The system verifies the account status is Active (not locked or suspended).
+The system verifies the submitted raw password against the stored BCrypt hash using BCrypt.checkpw().
+Upon successful authentication, the system creates an active session storing the user identity and resets failed login counters.
+The system performs role-based redirect (BR-11):
+Customer (Customer): Redirects to /home (or back to the booking checkout page if redirected from a booking flow).
+Staff (with Staff privileges): Redirects to /staff/dashboard.
+Manager (with Manager privileges): Redirects to /manager/dashboard.
+Admin (with Admin privileges): Redirects to /admin/dashboard.
+Alternative Flows
+A1 — Log in with Google: User selects &quot;Đăng nhập với Google&quot;
+→ Handled via Google OAuth flow (UC07).
+A2 — Redirect to Target Page: If the user was redirected to /login due to an authentication barrier (e.g., trying to book a car), after login the system returns them directly to /booking-confirmation.
+Exceptions
+E1 — Incorrect Email or Password: The email is not found or the password hash comparison fails
+→ System increments the failed attempt counter and displays an error message: &quot;Tài khoản hoặc mật khẩu không chính xác.&quot;
+E2 — Account Locked (BR-10): User enters incorrect credentials 5 consecutive times
+→ System automatically locks the account for 15 minutes and displays: &quot;Tài khoản tạm thời bị khóa 15 phút do nhập sai mật khẩu quá 5 lần (BR-10).&quot;
+E3 — Deactivated / Suspended Account: The account status is Inactive or Suspended
+→ System blocks login and displays: &quot;Tài khoản của bạn đã bị vô hiệu hóa. Vui lòng liên hệ quản trị viên.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-10, BR-11
+Other Information
+Passwords are never stored in plain text; hashed securely and verified against user credentials.
+Assumptions
+Network connection is active.
+4.1.7 Google Authentication
+UC07 - Google Authentication
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Guest, Customer
+Secondary Actors
+Google Authentication Service (OAuth 2.0)
+Trigger
+The user clicks &quot;Đăng nhập với Google&quot; on the login or registration page.
+Description
+Enables fast registration and authentication using a verified Google account through Google OAuth 2.0 protocol.
+Preconditions
+The user possesses an active Google account and an internet connection.
+Postconditions
+The user is logged in as a Customer (Customer), an account session is initialized, and a linked database user record is verified.
+Normal Flow
+The user clicks the &quot;Đăng nhập với Google&quot; button on /login or /register.
+The system generates the Google OAuth 2.0 authorization URL containing client_id, redirect_uri, and required scopes (email, profile), then redirects the browser to Google's sign-in page.
+The user logs in to Google and authorizes the application.
+Google redirects back to the system callback URL (/google-callback) with an authorization code.
+The system securely exchanges the authorization code for an access token and queries user profile data.
+The system extracts the Google user ID, verified email, and full name.
+The system checks the database:
+If a user with this email or GoogleId already exists: Links the GoogleId (if not linked) and retrieves the user profile.
+If the email does not exist: Creates a new user in Users with Customer role (Customer), AccountStatus = 'Active', generates a secure random password hash, and marks IsEmailVerified = 1 (BR-12).
+The system sets the session attribute user and redirects the user to /home (or pending booking page).
+Alternative Flows
+A1 — User Cancels Consent on Google Page: The user cancels the OAuth prompt on Google
+→ Google redirects to callback with error=access_denied
+→ The system displays: &quot;Đăng nhập bằng Google đã bị hủy.&quot; and routes back to /login.
+Exceptions
+E1 — Account Suspended: The Google email matches an existing user whose status is Inactive or Suspended
+→ System blocks session creation and displays an account suspension notice.
+E2 — Token Exchange Failure: Network error connecting to Google servers
+→ System logs the exception and displays: &quot;Không thể kết nối đến dịch vụ Google. Vui lòng thử lại sau.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-11, BR-12
+Other Information
+Authentication credentials and security keys are encrypted and managed securely.
+Assumptions
+Google OAuth API services are operating normally.
+4.1.8 Log out
+UC08 - Log out
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Customer, Staff, Manager, Admin
+Secondary Actors
+None
+Trigger
+The authenticated user clicks the &quot;Đăng xuất&quot; (Log out) link in the user account dropdown menu.
+Description
+Safely terminates the user's active session, purges server-side session attributes, and invalidates authentication cookies.
+Preconditions
+The user is currently authenticated with an active session.
+Postconditions
+The session is completely invalidated on the server, user identity data is cleared, and the user is redirected to the public homepage.
+Normal Flow
+The user clicks &quot;Đăng xuất&quot; in the user navigation menu.
+The browser dispatches a request to /logout.
+The system terminates the user active session.
+The system invalidates the session using session.invalidate() (BR-13).
+The system removes any persistent authentication cookies.
+The system redirects the user to the public homepage at /home.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-13
+Other Information
+After logout, attempting to access restricted URLs (e.g., /customer-profile, /staff/dashboard, /manager/*, /admin/*) are protected by access control policies and redirect unauthenticated requests to the login screen.
+Assumptions
+Client browser accepts standard session invalidation headers.
+4.1.9 Reset Password
+UC09 - Reset Password
+Created By
+SWP391 Team
+Date Created
+15/09/2026
+Primary Actor
+Customer, Staff, Manager, Admin (Registered Users who forgot password)
+Secondary Actors
+None
+Trigger
+The user clicks the &quot;Quên mật khẩu?&quot; (Forgot password?) link on the login page on the login screen.
+Description
+Allows users who have forgotten their password to regain account access by providing their registered email address. The system dispatches a time-limited verification token via the external Email Service, enabling the user to securely configure a new password.
+Preconditions
+The user account already exists in the system database. The user has access to their registered email inbox.
+Postconditions
+A new password is encrypted with BCrypt and updated in Users.PasswordHash; the used reset token is invalidated; the user can sign in immediately with the new password.
+Normal Flow
+The user clicks &quot;Quên mật khẩu?&quot; on the login page.
+The system displays the password recovery form at /forgot-password.
+The user enters their registered Email address and clicks &quot;Gửi yêu cầu&quot; (Send Request).
+The system queries the database to confirm the email belongs to an existing active account.
+The system generates a cryptographically secure random token with an expiration timestamp of 15 minutes (BR-14) and stores it in the database.
+The system invokes the Email Service to send an email containing the reset link: https://thuenhanh.com/reset-password?token={resetToken}.
+The system informs the user: &quot;Yêu cầu đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư email của bạn.&quot;
+The user opens the email and clicks the reset link.
+The system validates the token: checks that it exists, has not been used, and has not exceeded the 15-minute validity window (BR-14).
+The system displays the &quot;Thiết lập mật khẩu mới&quot; (New Password) form.
+The user inputs their Mật khẩu mới (New Password) and Xác nhận mật khẩu (Confirm Password).
+The user clicks &quot;Lưu mật khẩu mới&quot;.
+The system validates password complexity (BR-09) and confirms it is not identical to the old password (BR-17).
+The system encrypts the new password using BCrypt, updates Users.PasswordHash, marks the token as used/expired, and clears failed login attempt counters.
+The system displays a success notification and redirects the user to /login.
+Alternative Flows
+A1 — User Cancels Recovery: The user clicks &quot;Quay lại đăng nhập&quot; at any step
+→ System cancels the operation and returns to /login.
+Exceptions
+E1 — Email Does Not Exist: The entered email is not found in the database
+→ System displays an error: &quot;Email không tồn tại trong hệ thống. Vui lòng kiểm tra lại.&quot;
+E2 — Expired or Invalid Token (BR-14): The user clicks the link after 15 minutes or uses an altered token
+→ System displays an error: &quot;Liên kết đặt lại mật khẩu đã hết hạn hoặc không hợp lệ. Vui lòng gửi lại yêu cầu mới.&quot;
+E3 — Password Mismatch or Weak Password: Passwords do not match or do not meet 8-character complexity
+→ System highlights the invalid fields and displays validation errors.
+E4 — Email Service Failure: The external email gateway encounters a network timeout
+→ System logs the error and displays: &quot;Không thể gửi email lúc này. Vui lòng thử lại sau ít phút.&quot;
+Priority
+Medium
+Frequency of Use
+Low
+Business Rules
+BR-09, BR-14, BR-17
+Other Information
+This is the only workflow in the entire system that utilizes the external Email Service. Handled via token authorization and BCrypt hashing.
+Assumptions
+The user possesses legitimate access to their registered email inbox.
+4.1.10 Manage Customer Profile
+UC10 - Manage Customer Profile
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The logged-in customer clicks &quot;Hồ sơ cá nhân&quot; (Personal Profile) in the account menu.
+Description
+Allows customers to view and update their personal identification details (Full Name, Phone Number, Citizen ID/Passport, Driver's License Number) to fulfill vehicle rental eligibility requirements.
+Preconditions
+The customer is successfully logged into the system (Customer).
+Postconditions
+The customer's identity records in Users and customer legal profiles are updated in the database.
+Normal Flow
+The customer navigates to their personal profile screen.
+The system queries Users and customer legal profiles by userId.
+The system renders the customer profile screen displaying:
+Email: (Read-only, cannot be modified directly - BR-16).
+Full Name: (Editable text field).
+Phone Number: (Editable text field).
+Citizen ID / Passport (Số CCCD/Hộ chiếu): (Editable text field - BR-16).
+Driver's License Number (Số GPLX): (Editable text field).
+The customer updates their contact or identity information.
+The customer clicks the &quot;Lưu thay đổi&quot; (Save Changes) button at the top right of the page.
+The system validates the inputs:
+Full Name must not be blank and max 100 characters.
+Phone Number must be exactly 10 digits starting with 0.
+Citizen ID must be exactly 12 numeric digits or a valid Passport format (8–12 alphanumeric characters) (BR-16).
+The system updates Users.FullName, Users.PhoneNumber and persists customer legal profiles record via the customer profile repository.
+The system updates the session user object and displays a success notification: &quot;Cập nhật hồ sơ cá nhân thành công.&quot;
+Alternative Flows
+A1 — Profile Does Not Exist Yet: If a newly registered user accesses the page for the first time, the system initializes an empty CustomerProfile model for them to populate.
+Exceptions
+E1 — Invalid CCCD / Phone Format: The customer inputs an invalid phone number or CCCD format
+→ The system displays inline validation error messages under the respective fields and prevents saving.
+E2 — Duplicate CCCD: The entered CCCD number has already been registered by another user in customer legal profiles
+→ The system displays an error: &quot;Số CCCD/Hộ chiếu này đã được đăng ký bởi tài khoản khác.&quot;
+E3 — Missing Mandatory Fields: The customer clears the Full Name or Phone Number
+→ System blocks submission and highlights the required fields.
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-16
+Other Information
+Primary email address is locked from direct editing to ensure audit trail integrity.
+Assumptions
+The customer provides truthful legal identity information matching their physical documents.
+4.1.11 Change Password
+UC11 - Change Password
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer scrolls to section &quot;3. Đổi mật khẩu&quot; on the profile page (/customer-profile) and clicks &quot;Lưu thay đổi&quot;.
+Description
+Allows authenticated customers to update their account password by verifying their current active password and setting a secure new password.
+Preconditions
+The customer is logged into the system and is on the /customer-profile page.
+Postconditions
+The new password is encrypted with BCrypt and updated in the database.
+Normal Flow
+The customer accesses /customer-profile and scrolls down to &quot;3. Đổi mật khẩu&quot; (Change Password).
+The customer enters:
+Mật khẩu hiện tại (Current Password).
+Mật khẩu mới (New Password).
+Xác nhận mật khẩu mới (Confirm New Password).
+The customer clicks &quot;Lưu thay đổi&quot; (Save Changes).
+The system validates the current password against Users.PasswordHash using BCrypt.checkpw().
+The system validates the new password:
+Must be at least 6 characters in length.
+Must not be identical to the current active password (BR-17).
+Must match the confirm password field.
+The system generates a new BCrypt hash for the new password.
+The system updates Users.PasswordHash in the database via the user repository.updatePassword().
+The system displays a success toast message: &quot;Cập nhật mật khẩu thành công.&quot;
+Alternative Flows
+None
+Exceptions
+E1 — Incorrect Current Password: The entered current password does not match the database hash
+→ The system displays an error: &quot;Mật khẩu hiện tại không chính xác.&quot;
+E2 — New Password Identical to Old Password (BR-17): The customer enters their current password as the new password
+→ Displays: &quot;Mật khẩu mới không được trùng với mật khẩu hiện tại (BR-17).&quot;
+E3 — Password Mismatch: The confirm password does not match the new password
+→ Displays: &quot;Xác nhận mật khẩu mới không khớp.&quot;
+E4 — Password Too Short: The new password is under 6 characters
+→ Displays: &quot;Mật khẩu mới phải có ít nhất 6 ký tự.&quot;
+Priority
+High
+Frequency of Use
+Low
+Business Rules
+BR-17
+Other Information
+Password characters are masked in the UI. Password change can be executed independently or together with profile updates.
+Assumptions
+Network connection is stable.
+4.1.12  Check Vehicle Availability
+UC12 - Check Vehicle Availability
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer, System
+Secondary Actors
+None
+Trigger
+The customer selects rental dates on the vehicle detail page or proceeds to the booking confirmation step.
+Description
+Allows the system to check whether a specific vehicle is available without scheduling conflicts during the requested rental timeframe, enforcing turnaround buffers and inspection limits.
+Preconditions
+The vehicle is active (Status = 'Available'). The customer has specified pickup and return timestamps.
+Postconditions
+Confirms vehicle availability or notifies the customer of a scheduling conflict, preventing overlapping reservations.
+Normal Flow
+The system receives the target vehicleId, pickupDateTime, and returnDateTime.
+The system verifies that the rental timeframe satisfies duration constraints:
+Rental duration is at least 24 hours (BR-03).
+Pickup time is scheduled at least 2 hours in advance (BR-04).
+The system adds a mandatory 2-hour cleaning and technical buffer after the requested return time (BR-05).
+The system queries Bookings, RentalContracts, and VehicleMaintenance to verify that no confirmed booking (Confirmed), active contract (InProgress), or maintenance block overlaps with the requested interval plus buffer (BR-18).
+The system verifies that the rental period does not exceed or overlap with the vehicle's statutory inspection due date (InspectionDate - BR-77).
+If all checks pass, the system flags the vehicle as available and allows the customer to proceed to booking creation.
+Alternative Flows
+None
+Exceptions
+E1 — Timeframe Overlap Detected: Another customer has booked the vehicle in the overlapping timeframe
+→ The system displays an alert: &quot;Xe đã có lịch thuê trong khoảng thời gian này. Vui lòng chọn khung giờ khác hoặc xe khác (BR-18).&quot;
+E2 — Vehicle Under Maintenance: The vehicle has scheduled maintenance
+→ Displays: &quot;Xe đang có lịch bảo dưỡng định kỳ.&quot;
+E3 — Vehicle Inspection Expiring: Rental period overlaps with vehicle inspection date
+→ Displays: &quot;Không thể đặt xe do xe sắp đến hạn kiểm định kỹ thuật (BR-77).&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-03, BR-04, BR-05, BR-18, BR-77
+Other Information
+Core verification logic enforced by the booking engine to prevent double-booking.
+Assumptions
+Booking schedules are committed and isolated in the database using ACID transactions.
+4.1.13 Select Rental Vehicle
+UC13 - Select Rental Vehicle
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Đặt xe ngay&quot; (Book Now) on a vehicle card in /vehicles or on the vehicle detail page (/vehicle-detail).
+Description
+Allows the customer to select an available vehicle and carry forward its specifications and rental rates into the booking workflow.
+Preconditions
+The vehicle is listed as Available and visible in the catalog (BR-01).
+Postconditions
+The selected vehicle ID and base pricing parameters are saved to the user session / request parameters, navigating the customer to /booking-confirmation.
+Normal Flow
+The customer selects a vehicle from /vehicles or /vehicle-detail.
+The customer clicks &quot;Đặt xe ngay&quot;.
+The system checks if the user is authenticated:
+If not logged in: System redirects to /login with a redirect parameter to return to this vehicle upon successful login.
+If logged in as Customer: System proceeds directly.
+The system validates that the vehicle is still Available.
+The system constructs the booking session parameters containing vehicleId, base daily rental rate, required security deposit amount, and selected timeframe.
+The system redirects the customer to the Booking Confirmation screen at /booking-confirmation.
+Alternative Flows
+None
+Exceptions
+E1 — Vehicle Becomes Unavailable: Another user reserved the vehicle while the customer was browsing
+→ The system displays an error message: &quot;Xe vừa được khách hàng khác đặt giữ chỗ. Vui lòng chọn mẫu xe khác.&quot; and returns to /vehicles.
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-01, BR-07, BR-11
+Other Information
+Handled by the vehicle catalog.
+Assumptions
+Session persistence is active.
+4.1.14 Create Booking
+UC14 - Create Booking
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer fills in required booking information on /booking-confirmation and clicks &quot;Xác nhận đặt xe&quot; (Confirm Booking).
+Description
+Allows customers to review rental schedules, contact details, driver qualifications, pricing breakdowns, and deposit requirements, creating a rental reservation in Pending Payment status with a 15-minute temporary hold.
+Preconditions
+The customer is authenticated (Customer) and has selected an available vehicle.
+Postconditions
+A new booking record is created in Bookings with BookingStatus = 'Pending Payment', and the vehicle is temporarily reserved for 15 minutes.
+Normal Flow
+The customer is on the booking confirmation screen (/booking-confirmation).
+The system pre-fills the customer's Full Name, Phone Number, and Email from their account profile.
+The customer reviews:
+Selected Vehicle specifications and license plate model.
+Pickup Date/Time and Return Date/Time.
+Pricing Breakdown: Number of rental days × daily rate, 10% VAT, and the required security deposit amount (BR-80).
+The customer checks the age verification declaration: &quot;Tôi xác nhận người lái xe đủ từ 21 tuổi trở lên và có bằng lái xe hợp lệ (BR-21)&quot;.
+The customer selects the desired payment method (VNPay Gateway or VietQR Bank Transfer).
+The customer clicks &quot;Xác nhận đặt xe&quot;.
+The system validates the submission:
+Driver age ≥21 confirmed (BR-21).
+Timeframe passes availability constraints (BR-03, BR-04, BR-18).
+The system generates a unique BookingCode (e.g., BK-20261021-XXXX).
+The system inserts the record into Bookings with BookingStatus = 'Pending Payment' and sets a 15-minute expiration timestamp (BR-20).
+The system redirects the customer to the online payment processing gateway (UC19).
+Alternative Flows
+A1 — Missing Profile Information: If the customer's phone number or CCCD is missing from their profile, the form prompts them to fill in the required fields inline before submitting.
+Exceptions
+E1 — Driver Age Declaration Not Confirmed (BR-21): The customer unchecks the age checkbox
+→ Form submission is blocked with an alert: &quot;Người thuê xe bắt buộc phải từ 21 tuổi trở lên và có GPLX hợp lệ.&quot;
+E2 — Booking Overlap During Checkout: Another transaction locked the vehicle concurrently
+→ System rolls back and displays: &quot;Khung giờ này vừa có người đặt. Vui lòng chọn khung giờ khác.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-18, BR-19, BR-20, BR-21, BR-80
+Other Information
+The 15-minute hold guarantees that the vehicle cannot be double-booked while the customer completes payment.
+Assumptions
+Pricing policies and tax rates are correctly stored in the database.
+4.1.15 View Booking Details
+UC15 - View Booking Details
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Xem chi tiết&quot; (View Details) or &quot;Hóa đơn&quot; (Invoice) on a booking card in /customer-bookings.
+Description
+Allows customers to inspect full details of an individual booking, including vehicle specifications, pickup/return schedules, payment receipts, deposit status, and contract status.
+Preconditions
+The customer is authenticated. The booking exists and belongs to the customer's account (BR-22).
+Postconditions
+The booking detail view (the booking history screen modal or /invoice) is rendered with comprehensive booking data.
+Normal Flow
+The customer accesses /customer-bookings.
+The customer locates the target booking and clicks &quot;Xem chi tiết&quot; or &quot;Hóa đơn&quot; (/invoice?bookingId=...).
+The system queries Bookings, Vehicles, Payments, and RentalContracts.
+The system validates ownership: verifies booking.UserId == currentUser.UserId (BR-22).
+The system displays:
+Booking Code &amp; Status: (Pending Payment, Confirmed, InProgress, Completed, Cancelled).
+Vehicle Information: Vehicle image, model name, brand, license plate, transmission, seats.
+Schedule: Scheduled pickup date/time, scheduled return date/time, rental station location.
+Financial Breakdown: Daily rate, rental days, total rental fee, deposit status (unpaid, held, refunded), and payment transaction reference numbers.
+Action Options: &quot;Thanh toán ngay&quot; (if pending), &quot;Hủy đơn&quot; (if eligible), &quot;Báo cáo sự cố&quot; (if in-progress), &quot;Yêu cầu gia hạn&quot; (if in-progress).
+Alternative Flows
+None
+Exceptions
+E1 — Unauthorized Access (BR-22): A customer attempts to access another user's booking ID via URL manipulation
+→ The system intercepts the request and throws a 403 Forbidden error with message: &quot;Bạn không có quyền truy cập thông tin đơn đặt này.&quot;
+E2 — Booking Not Found: The booking ID does not exist
+→ Redirects to /customer-bookings with an error message.
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-22
+Other Information
+Implemented in the booking history service and the billing service.
+Assumptions
+Data integrity is maintained across relational booking tables.
+4.1.16 View Booking History
+UC16 - View Booking History
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Lịch sử đặt xe&quot; (Booking History) or &quot;Đơn của tôi&quot; (My Bookings) in the user account menu.
+Description
+Allows customers to review all past, current, and upcoming rental reservations, filterable by status and sorted chronologically from newest to oldest.
+Preconditions
+The customer is authenticated (Customer).
+Postconditions
+The customer booking management screen (/customer-bookings) is rendered showing their historical and active bookings.
+Normal Flow
+The customer accesses their booking history screen.
+The system queries the Bookings table filtered by UserId = currentUser.UserId.
+The system sorts the records chronologically in descending order (newest to oldest - BR-23).
+The system renders the booking cards grouped by status tabs:
+Tất cả (All)
+Chờ thanh toán (Pending Payment)
+Đã xác nhận (Confirmed)
+Đang thuê (InProgress)
+Hoàn thành (Completed)
+Đã hủy (Cancelled)
+The customer can filter by clicking tabs or search by booking code.
+Alternative Flows
+A1 — No Bookings Yet: If the customer has never booked a vehicle
+→ The system displays an empty state banner: &quot;Bạn chưa có chuyến đi nào. Khám phá các mẫu xe ngay!&quot; with a button linking to /vehicles.
+Exceptions
+None
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-22, BR-23
+Other Information
+Pagination is configured at 10 bookings per page (BR-23) with comprehensive status filters.
+Assumptions
+Session contains a valid customer identity.
+4.1.17 Cancel Booking
+UC17 - Cancel Booking
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Hủy đơn đặt&quot; (Cancel Booking) on an eligible booking card in /customer-bookings.
+Description
+Allows customers to cancel a pending or confirmed booking prior to vehicle handover, calculating refund and cancellation penalties according to system policy tiers.
+Preconditions
+The customer is authenticated. The booking status is Pending Payment or Confirmed (vehicle has not been handed over yet).
+Postconditions
+The booking status is changed to Cancelled, the vehicle schedule is released back to Available, and an eligible refund transaction is recorded.
+Normal Flow
+The customer clicks &quot;Hủy đơn đặt&quot; on an eligible booking card.
+The system opens the cancellation confirmation dialog (the booking history screen).
+The system calculates the remaining time between the current timestamp and the scheduled PickupDateTime:
+Case 1 (&gt; 48 hours prior to pickup): 100% refund of paid rental amount and deposit (0% penalty - BR-24).
+Case 2 (24 to 48 hours prior to pickup): 70% refund of paid amount (30% cancellation penalty - BR-25).
+Case 3 (&lt; 24 hours prior to pickup): 0% refund of deposit (100% deposit forfeit penalty - BR-26).
+The system displays the cancellation policy terms, penalty fee, and the exact net refund amount the customer will receive.
+The customer selects a cancellation reason and clicks &quot;Xác nhận hủy đơn&quot;.
+The system dispatches and processes the cancellation request.
+The system updates Bookings.BookingStatus = 'Cancelled' and records cancellation details.
+If a refund is due, the system creates a refund record in Payments with status Pending Refund or Refunded (BR-31).
+The system immediately unlocks the vehicle schedule, making the vehicle available for other customers (BR-01).
+The system displays a success toast: &quot;Hủy đơn đặt thành công. Số tiền hoàn lại sẽ được xử lý theo quy định.&quot;
+Alternative Flows
+A1 — Cancel Unpaid Booking: If the booking is in Pending Payment status
+→ System cancels the booking immediately without penalty and releases the 15-minute temporary hold.
+Exceptions
+E1 — Booking Ineligible for Cancellation: The vehicle has already been handed over (InProgress or Completed)
+→ The cancel button is disabled. If requested via URL, system rejects with: &quot;Không thể hủy đơn khi xe đã bàn giao.&quot;
+E2 — Unauthorized Cancellation: Customer attempts to cancel someone else's booking
+→ Request is blocked with 403 Forbidden.
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-24, BR-25, BR-26, BR-27, BR-31
+Other Information
+Handled by the booking cancellation service.
+Assumptions
+Accurate system server clock for timeframe calculations.
+4.1.18  View Cancellation Policy
+UC18 - View Cancellation Policy
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer, Guest
+Secondary Actors
+None
+Trigger
+The user clicks &quot;Chính sách hủy đơn&quot; (Cancellation Policy) on the vehicle detail page, footer, or inside the cancellation modal dialog.
+Description
+Displays the official cancellation penalty tiers, refund percentages, and conditions applicable before and during booking cancellation.
+Preconditions
+Accessible to guests and authenticated users.
+Postconditions
+The cancellation policy breakdown is clearly presented to the user.
+Normal Flow
+The user clicks &quot;Chính sách hủy xe&quot;.
+The system renders the policy modal or dedicated section showing:
+Hủy trước 48 giờ: Hoàn lại 100% tiền thuê và tiền cọc (Miễn phí hủy - BR-24).
+Hủy từ 24 đến 48 giờ trước nhận xe: Hoàn lại 70% tổng tiền đã đóng (Phạt 30% phí hủy - BR-25).
+Hủy trong vòng 24 giờ trước nhận xe: Không hoàn lại tiền cọc (Phạt 100% tiền cọc giữ xe - BR-26).
+Thời gian xử lý hoàn tiền: Từ 1 đến 3 ngày làm việc về tài khoản ngân hàng của khách hàng.
+The user reviews the terms and closes the modal.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+Medium
+Frequency of Use
+Medium
+Business Rules
+BR-07, BR-24, BR-25, BR-26, BR-27
+Other Information
+Embedded in the vehicle details page and the booking history screen.
+Assumptions
+Cancellation rules comply with the active company refund policy.
+4.1.19  Process Booking Payment
+UC19 -  Process Booking Payment
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+Payment Gateways (VNPay, VietQR / SePay)
+Trigger
+The customer clicks &quot;Thanh toán ngay&quot; (Pay Now) upon creating a booking or from an unpaid booking card in /customer-bookings.
+Description
+Allows the system to generate payment requests for rental fees and deposits, process online payments via the VNPay gateway or automated VietQR bank transfer, receive transaction callbacks, verify digital signatures, and confirm bookings upon verified payment.
+Preconditions
+The customer is authenticated. The booking status is Pending Payment and the 15-minute temporary reservation hold has not expired (BR-20).
+Postconditions
+A payment record is saved in Payments with status Success (BR-30), the booking status changes to Confirmed, and in-app status notifications are updated.
+Normal Flow
+The customer selects their payment method:
+Option 1: VNPay Gateway (ATM / Domestic card / International credit card / VNPay QR).
+Option 2: VietQR Bank Transfer (Instant interbank QR code via SePay).
+The customer clicks &quot;Tiến hành thanh toán&quot;.
+For VNPay Flow:
+The system (the VNPay payment gateway integration) generates a unique transaction reference, calculates the exact payment amount down to the single VND unit (BR-29), generates the HMAC-SHA512 cryptographic checksum signature (BR-28), and redirects the customer to the VNPay checkout portal.
+The customer completes the transaction on VNPay.
+The payment gateway redirects back to the system with transaction response codes and verification signature.
+The system validates the digital signature (HMAC-SHA512) and verifies the transaction success response code.
+For VietQR Flow:
+The system renders a dynamic VietQR image with the exact booking amount and transfer memo (e.g., BK1234).
+The customer scans and transfers via their mobile banking app.
+The webhook receives the instant payment callback, matching the transfer memo and amount.
+The system records the payment transaction in the Payments table with PaymentStatus = 'Success' (immutable record - BR-30).
+The system updates Bookings.BookingStatus = 'Confirmed'.
+The system updates real-time in-app dashboard alerts for the customer and displays a payment success confirmation screen (/payment-success).
+Alternative Flows
+A1 — Customer Cancels on Payment Portal: Customer clicks &quot;Hủy giao dịch&quot; on VNPay
+→ VNPay returns response code 24
+→ System keeps booking in Pending Payment status and displays a retry payment button if within the 15-minute window.
+A2 — VNPay Simulator (Development/Testing): The payment workflow supports automated verification and instant transaction reconciliation.
+Exceptions
+E1 — Transaction Expired (BR-20): Customer completes payment after the 15-minute hold has elapsed and the vehicle was booked by another user
+→ System marks payment as Pending Refund and notifies the customer.
+E2 — Checksum Signature Invalid (BR-28): Returned hash signature fails validation
+→ System logs the tampering attempt, rejects order confirmation, and marks transaction as Failed.
+E3 — Transaction Failed: Insufficient funds or incorrect OTP on gateway
+→ System displays: &quot;Giao dịch không thành công. Quý khách vui lòng thử lại hoặc chọn phương thức khác.&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-20, BR-28, BR-29, BR-30, BR-80
+Other Information
+Handled by the VNPay payment gateway integration and the payment return verification handler.
+Assumptions
+Payment gateway sandbox/production API credentials are valid and secure.
+4.1.20 View Payment History
+UC20 - View Payment History
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Lịch sử thanh toán&quot; (Payment History) in the account navigation menu.
+Description
+Allows customers to review all historical payment transactions, including rental fees, deposits, refunds, transaction reference codes, payment methods, and timestamps.
+Preconditions
+The customer is authenticated (Customer).
+Postconditions
+The payment history ledger (/customer-payment-history) is rendered showing read-only, immutable transaction logs.
+Normal Flow
+The customer accesses /customer-payment-history.
+The system retrieves all payment and refund transactions associated with the customer account.
+The system orders records chronologically by PaymentDate descending.
+The system renders the payment history screen displaying:
+Transaction Code / Ref: (TxnRef / BankTransactionNo).
+Associated Booking Code: Clickable link to view booking details.
+Payment Type: Rental Fee, Security Deposit, Extension Fee, or Refund.
+Payment Method: VNPay (Domestic ATM / QR), VietQR.
+Amount: Formatted in VND.
+Status Badge: Success (Green), Failed (Red), Refunded (Blue).
+Timestamp: Exact date and time of transaction completion.
+The customer reviews their payment records.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+Medium
+Frequency of Use
+Medium
+Business Rules
+BR-30
+Other Information
+Payment history records are immutable and read-only for audit compliance (BR-30).
+Assumptions
+All financial transactions are persisted with accurate server timestamps.
+4.1.21 Process Refund
+UC21 - Process Refund
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer, Manager, System
+Secondary Actors
+None
+Trigger
+A customer cancels an eligible booking (UC17) or the Manager/Staff executes contract settlement upon vehicle return (UC43).
+Description
+Allows the system to calculate, record, and authorize eligible refunds for cancelled bookings or refundable security deposits back to customer accounts.
+Preconditions
+The booking is cancelled within refund-eligible policy tiers (BR-24, BR-25) or a rental contract is finalized with a positive remaining deposit balance.
+Postconditions
+A refund transaction is created in Payments with status Refunded, accounting proof is attached, and the customer's balance ledger is reconciled.
+Normal Flow
+The system triggers the refund calculation workflow:
+Scenario A (Booking Cancellation): System calculates refund based on policy hours (&gt;48h = 100%, 24-48h = 70% - BR-24, BR-25).
+Scenario B (Deposit Settlement upon Vehicle Return): System deducts approved repair damages, late fees, and fuel differences from the original deposit to compute the net refundable deposit (BR-52).
+The system verifies that the refund amount does not exceed the amount originally paid by the customer for that booking (BR-31).
+The manager/accounting attaches a bank transfer confirmation receipt or voucher image for financial reconciliation (BR-75).
+The system creates a transaction record in Payments with PaymentType = 'Refund' and PaymentStatus = 'Refunded'.
+The system updates the booking financial settlement status to Settled.
+The system displays the refund completion notice on the customer's invoice view.
+Alternative Flows
+None
+Exceptions
+E1 — Refund Exceeds Paid Amount (BR-31): The calculated refund is greater than the captured payment
+→ The system blocks transaction creation and logs a financial discrepancy warning.
+E2 — Zero Refund Eligibility: Cancellation occurred &lt; 24 hours prior to pickup
+→ System sets refund to 0 VND and records deposit forfeiture (BR-26).
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-24, BR-25, BR-26, BR-31, BR-52, BR-75
+Other Information
+Handled in the booking cancellation service and the contract settlement service.
+Assumptions
+Financial records maintain referential integrity with the originating booking ID.
+4.1.22 Manage In-App Booking Notifications
+UC22 - Manage In-App Booking Notifications
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+System, Customer
+Secondary Actors
+None
+Trigger
+Key booking lifecycle events occur (order created, payment confirmed, booking cancelled, vehicle ready for handover, return schedule reminder).
+Description
+Displays real-time in-app status updates, alert banners, and order status badges across the web application, keeping customers informed of their rental progress without relying on external SMS delivery.
+Preconditions
+The customer is authenticated and has at least one active or updated booking.
+Postconditions
+In-app status badges, header alert indicators, and order detail status cards reflect the latest operational state in real time.
+Normal Flow
+A booking lifecycle transition is triggered (e.g., successful payment via VNPay/VietQR, booking approval, handover completion, or contract closure).
+The system updates the booking state in the database.
+The system generates an in-app operational notification record.
+When the customer views /home, /customer-bookings, or the top navigation bar:
+The system renders real-time status badges (e.g., green Đã xác nhận badge, countdown timer for upcoming pickup).
+Displays top alert banners informing the customer: &quot;Đơn đặt #BK... đã thanh toán thành công. Xe sẵn sàng bàn giao vào lúc...&quot;.
+The customer clicks on the notification banner or booking card to view detailed instructions or invoice receipts.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+Medium
+Frequency of Use
+Frequent
+Business Rules
+BR-32
+Other Information
+In accordance with architectural requirements, external SMS and booking emails are not used; notifications are delivered strictly via in-app dashboard views and UI status badges (BR-32).
+Assumptions
+Customer accesses the web portal to review their reservation status.
+4.1.23 Search Customer Booking
+UC24 - Search Customer Booking
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Staff enters search criteria in the booking search bar on the Staff Operations dashboard (/staff/bookings).
+Description
+Allows station staff on duty to look up customer bookings using Booking Code, Customer Full Name, or Phone Number to prepare for vehicle handover or return processing.
+Preconditions
+Staff is logged in with valid operational credentials (with Staff privileges).
+Postconditions
+A list of customer bookings matching the query is displayed with status tags and operational actions.
+Normal Flow
+Staff accesses the station booking lookup screen (/staff/bookings).
+The system loads the station booking management screen with default bookings scheduled for the current shift.
+Staff inputs search keywords: Booking Code (e.g., BK-20261021-001), Customer Full Name, or 10-digit Phone Number.
+Staff clicks the &quot;Tìm kiếm&quot; (Search) button.
+The system queries Bookings joined with Users, Vehicles, and RentalContracts (BR-33).
+The system logs the staff query activity for audit compliance (BR-34).
+The system renders matching booking cards showing customer name, vehicle model, license plate, pickup/return times, and current status (Confirmed, InProgress, Completed).
+Alternative Flows
+A1 — Filter by Operational Status: Staff clicks filter tabs: &quot;Chờ giao xe&quot; (Confirmed awaiting handover) or &quot;Chờ nhận trả&quot; (InProgress awaiting return)
+→ System filters the booking list accordingly.
+Exceptions
+E1 — No Matching Bookings Found: No records match the search query
+→ System displays an empty state message: &quot;Không tìm thấy đơn đặt xe phù hợp.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-33, BR-34
+Other Information
+Accessible across all stations under current station authorization scope (BR-33).
+Assumptions
+Staff session is active and valid.
+4.1.24 View Booking Information
+UC25 - View Booking Information
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Staff clicks &quot;Xem chi tiết&quot; (View Details) on a booking card in the booking management list.
+Description
+Displays full operational booking details, assigned vehicle attributes, scheduled timeframe, customer identity verification status, and financial deposit records.
+Preconditions
+Staff is authenticated and has access to the booking search view.
+Postconditions
+Complete booking and customer details are displayed on screen.
+Normal Flow
+Staff selects a booking and clicks &quot;Xem chi tiết&quot;.
+The system queries Bookings, Vehicles, customer legal profiles, and Payments by BookingId.
+The system renders the detailed view showing:
+Customer Legal Identity: Full Name, Phone, CCCD/Passport number, Driver's License number.
+Vehicle Assignment: Model, Brand, License Plate, Color, current ODO, fuel percentage.
+Rental Schedule: Scheduled pickup date/time, return date/time, rental station.
+Financial Status: Rental fee payment verification, security deposit status (Unpaid, Held).
+The system displays contextual action buttons based on status: &quot;Bàn giao xe&quot; (if Confirmed), &quot;Nhận trả xe&quot; (if InProgress).
+Alternative Flows
+None
+Exceptions
+E1 — Booking ID Not Found: Invalid booking ID
+→ System displays an error: &quot;Đơn đặt không tồn tại hoặc đã bị hủy.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-35
+Other Information
+Sensitive customer identity details are visible only to authorized station staff during the rental window (BR-35).
+Assumptions
+Booking records are up-to-date.
+4.1.25 Verify Customer Information
+UC25 - Verify Customer Information
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Staff clicks &quot;Xác minh khách hàng&quot; (Verify Customer) upon the customer's physical arrival at the station.
+Description
+Allows station staff to physically inspect and cross-verify the customer's original Citizen ID (CCCD)/Passport and National Driver's License against the digital profile before authorizing vehicle handover.
+Preconditions
+Customer is present at the station. Booking status is Confirmed.
+Postconditions
+Customer verification status is confirmed and recorded in the handover checklist.
+Normal Flow
+Staff accesses the customer identity verification screen.
+Staff requests the customer's physical Citizen ID (CCCD/Passport) and Driver's License (GPLX).
+Staff inspects document authenticity, expiration date, and vehicle class eligibility:
+Driver must be at least 21 years of age (BR-21).
+Driver's license must be valid and match vehicle category (B1/B2 for passenger cars).
+Staff compares the physical documents with the data registered on the system.
+Staff clicks &quot;Xác nhận giấy tờ hợp lệ&quot; (Documents Verified).
+The system marks customer verification as passed and unlocks the vehicle handover form (UC27).
+Alternative Flows
+A1 — Missing or Expired Documents: Customer fails to present valid documents
+→ Staff selects &quot;Giấy tờ không hợp lệ&quot; and provides reason
+→ Handover is suspended until valid documents are presented.
+Exceptions
+E1 — Underage Driver (&lt; 21 years old - BR-21): Customer is under 21
+→ System blocks handover: &quot;Khách hàng chưa đủ 21 tuổi theo quy định thuê xe (BR-21).&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-21, BR-36
+Other Information
+Handled by the identity verification service. Physical verification is mandatory prior to releasing keys.
+Assumptions
+Staff can physically inspect documents.
+4.1.26 Check Rental Eligibility
+UC26 - Check Rental Eligibility
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff, System
+Secondary Actors
+None
+Trigger
+Staff opens the handover workflow for a confirmed booking.
+Description
+Verifies that the customer has settled all upfront rental charges, fulfilled mandatory security deposit obligations, and completed document verification before vehicle release.
+Preconditions
+Booking status is Confirmed.
+Postconditions
+Handover eligibility is confirmed, or blocking reasons are clearly displayed.
+Normal Flow
+Staff accesses the handover initialization screen.
+The system automatically evaluates 3 mandatory eligibility criteria:
+Criterion 1: Rental Fee: Full rental fee paid via online gateway (VNPay/VietQR).
+Criterion 2: Security Deposit: Mandatory deposit collected online or held at counter (BR-80).
+Criterion 3: Identity Verification: Customer CCCD and Driver's License verified (BR-36).
+If all criteria are satisfied, the system displays a green badge: &quot;Đủ điều kiện nhận xe&quot; (Eligible for Handover) and activates the Pre-Handover Inspection button (UC27).
+Alternative Flows
+None
+Exceptions
+E1 — Unpaid Security Deposit (BR-80): Deposit has not been paid
+→ System disables handover and displays: &quot;Khách hàng chưa hoàn tất nộp tiền đặt cọc (BR-80).&quot;
+E2 — Incomplete Document Verification: CCCD/GPLX unverified
+→ System requires completing UC25 first.
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-36, BR-80
+Other Information
+Enforced systematically in the identity verification service.
+Assumptions
+Payment records are verified.
+4.1.27 Create Pre-Handover Inspection
+UC27 - Create Pre-Handover Inspection
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Staff clicks &quot;Tạo biên bản giao xe&quot; (Create Handover Inspection) on an eligible booking.
+Description
+Initiates an official pre-rental vehicle inspection record, loading vehicle details, checklist items, and camera/upload inputs for capturing vehicle condition prior to handover.
+Preconditions
+Booking is eligible for handover (UC26 passed). Target vehicle is parked at the station.
+Postconditions
+An unsubmitted inspection checklist form is initialized on /staff/inspection/pre-handover.
+Normal Flow
+Staff accesses the pre-handover vehicle inspection screen.
+The system loads the pre-handover vehicle inspection screen with customer and assigned vehicle details.
+Staff verifies the assigned vehicle's license plate.
+The system presents the inspection checklist: ODO reading, fuel level dropdown (100%, 75%, 50%, 25%), 5 photo upload inputs, and accessory verification checkboxes (spare tire, jack, tool kit, vehicle documents).
+Staff begins the physical walk-around inspection together with the customer.
+Alternative Flows
+A1 — Vehicle Reassignment: If the assigned car has an unexpected issue before handover, Staff can select another available vehicle of the exact same model at the station lot.
+Exceptions
+E1 — Fuel Level Under 10% (BR-79): If vehicle fuel/battery is under 10%
+→ System warns staff to refuel before releasing to customer.
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-37, BR-79
+Other Information
+Pre-handover inspection data forms the baseline for return comparison and dispute resolution.
+Assumptions
+Staff and customer physically inspect the vehicle together.
+4.1.28 Record Pre-Handover Vehicle Condition
+UC28 - Record Pre-Handover Vehicle Condition
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Staff enters odometer, fuel level, checklist items, and uploads photos in the handover inspection form.
+Description
+Records the baseline physical state of the vehicle at handover: odometer reading, fuel/battery percentage, 5 exterior/interior photos, checklist items, and descriptive notes of any pre-existing scratches.
+Preconditions
+Handover inspection form is active. Staff and customer are inspecting the vehicle.
+Postconditions
+Vehicle condition data and photos are populated in the form fields ready for submission.
+Normal Flow
+Staff enters the current Odometer Reading (integer km).
+Staff selects the Fuel/Battery Level: 100%, 75%, 50%, or 25% (BR-38).
+Staff inspects and checks off verification items:
+Exterior body (paint, bumpers, glass).
+Interior cabin (seats, dashboard, floor mats).
+Lights, horn, wipers, air conditioning.
+Spare tire, car jack, toolkit.
+Original vehicle registration copy and insurance certificate.
+Staff uploads 5 condition photos: Front, Rear, Left Side, Right Side, and Interior cabin.
+Staff notes any pre-existing minor scratches or cosmetic imperfections in the description box.
+The customer inspects the car alongside staff and acknowledges the recorded notes.
+Alternative Flows
+A1 — Re-uploading Unclear Photo: Staff can replace any photo before submitting the form.
+Exceptions
+E1 — ODO Lower Than Stored Reading: Staff enters an ODO lower than previous database record
+→ System displays an error: &quot;Số km nhập vào không thể nhỏ hơn số km ghi nhận gần nhất.&quot;
+E2 — Missing Mandatory Photos: Staff leaves required photo slots empty
+→ Form blocks submission: &quot;Vui lòng chụp đủ 5 ảnh tình trạng xe trước khi tiếp tục.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-38
+Other Information
+Form fields are validated comprehensively before confirmation.
+Assumptions
+Staff mobile device or camera can upload clear images.
+4.1.29  Complete Pre-Handover Inspection
+UC29 - Complete Pre-Handover Inspection
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Staff clicks &quot;Hoàn tất kiểm tra&quot; (Complete Inspection) on /staff/inspection/pre-handover.
+Description
+Finalizes, validates, and persists the pre-handover inspection report, updating the vehicle's baseline metrics in the database.
+Preconditions
+All inspection fields, checklist items, and 5 condition photos are populated.
+Postconditions
+A new inspection record is saved in vehicle inspection records with InspectionType = 'Pre-Handover', and photo paths are stored in the inspection evidence gallery.
+Normal Flow
+Staff reviews the completed inspection checklist with the customer.
+Staff clicks &quot;Hoàn tất kiểm tra&quot;.
+The system validates all form inputs.
+The system stores uploaded image files to server disk storage (/uploads/inspections/).
+The system inserts an inspection record into vehicle inspection records linking BookingId, VehicleId, StaffId, Odometer, FuelLevel, and notes.
+The system links uploaded image evidence to the inspection report.
+The system updates the vehicle's CurrentOdometer and FuelPercent.
+The system displays a success confirmation: &quot;Biên bản kiểm tra xe trước giao đã được tạo thành công.&quot; and routes to Handover Signature step (UC30).
+Alternative Flows
+None
+Exceptions
+E1 — File Upload Error: Server storage failure
+→ System aborts database insert and displays an error alert.
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-39
+Other Information
+Creates the permanent reference record used during return inspection comparison.
+Assumptions
+Database transactions ensure atomicity between report creation and image inserts.
+4.1.30 Handover Vehicle
+UC30 - Handover Vehicle
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Staff navigates to /staff/handover after pre-handover inspection is completed.
+Description
+Allows staff to present the handover contract agreement, capture the customer's signature, hand over keys and vehicle documents, and initiate contract activation.
+Preconditions
+Pre-handover inspection is completed and saved (UC29). Customer is physically present.
+Postconditions
+Customer accepts the vehicle condition and terms, signing the handover agreement.
+Normal Flow
+Staff opens the vehicle handover screen (/staff/handover).
+The system renders the vehicle handover screen displaying:
+Customer details and booking schedule.
+Recorded vehicle metrics (Handover ODO, Fuel %).
+6-clause Terms &amp; Conditions legal agreement (responsibilities, fines, return policies).
+Customer reads and confirms the terms.
+Staff presents the physical Rental Contract Agreement. The customer reviews and hand-signs the physical contract document, and staff captures a clear photograph of the signed document as legally binding contract evidence.
+Staff hands over the physical vehicle keys, registration copy, and insurance booklet to the customer.
+Staff clicks &quot;Xác nhận bàn giao xe&quot; (Confirm Handover).
+Alternative Flows
+A1 — Customer Disputes Pre-existing Flaw: Customer spots a flaw not in the inspection
+→ Staff updates the inspection record before capturing the signed physical contract photograph.
+Exceptions
+E1 — Missing Signature: Customer clicks submit without signing
+→ System prompts: &quot;Khách hàng vui lòng ký tên xác nhận bàn giao.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-40
+Other Information
+The photograph of the signed physical contract is uploaded and archived as the legally binding customer signature evidence.
+Assumptions
+Physical car keys and documents are available.
+4.1.31 Activate Rental Contract
+UC31 - Activate Rental Contract
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Staff submits the signed handover agreement in UC30.
+Description
+Activates the rental contract in the database, switching contract status to InProgress / Active and vehicle status to Rented, locking vehicle technical specifications from modification.
+Preconditions
+Signed handover agreement is submitted.
+Postconditions
+RentalContracts.ContractStatus = 'InProgress', Vehicles.Status = 'Rented', and Bookings.BookingStatus = 'InProgress'.
+Normal Flow
+The system receives the handover submission.
+The system inserts/updates a record in RentalContracts setting ActualPickupDateTime = CURRENT_TIMESTAMP, ContractStatus = 'InProgress'.
+The system updates Vehicles.Status = 'Rented' (BR-41).
+The system locks the vehicle record preventing edits to technical specs while on rent (BR-78).
+The system updates Bookings.BookingStatus = 'InProgress'.
+The system triggers in-app notification to the customer confirming active trip commencement.
+Staff is redirected to the handover evidence upload screen (UC32).
+Alternative Flows
+None
+Exceptions
+E1 — Database Update Error: System encounters a lock timeout
+→ Re-attempts transaction and rolls back on failure.
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-41, BR-78
+Other Information
+Assumptions
+Contract data links properly with booking records.
+4.1.32 Record Vehicle Handover Evidence
+UC32 - Record Vehicle Handover Evidence
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Contract is activated upon vehicle handover.
+Description
+Uploads photographic evidence of the customer receiving the vehicle and keys at the station, establishing audit and legal compliance.
+Preconditions
+Contract status is InProgress.
+Postconditions
+Handover evidence photos and the signed physical contract photograph are linked to the rental contract record.
+Normal Flow
+Staff accesses the vehicle handover evidence screen.
+Staff captures/uploads a photo of the customer receiving the car keys at the rental station.
+Staff submits the evidence file.
+The system validates the image format (JPG/PNG, max 5MB).
+The system saves the file into /uploads/handover_evidence/ and records the URL in RentalContracts.HandoverEvidenceImage.
+The system displays a completion banner: &quot;Bàn giao xe thành công. Hợp đồng đang trong quá trình thực hiện.&quot;
+Alternative Flows
+None
+Exceptions
+E1 — File Exceeds Size Limit: File &gt; 5MB
+→ Displays: &quot;Kích thước ảnh vượt quá 5MB. Vui lòng chọn ảnh khác.&quot;
+Priority
+Medium
+Frequency of Use
+Frequent
+Business Rules
+BR-42
+Other Information
+Managed by the handover evidence management service.
+Assumptions
+Valid image capture device.
+4.1.33 Search Active Rental Contract
+UC33 - Search Active Rental Contract
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Customer arrives at the station to return the vehicle, and Staff navigates to /staff/inspection/return.
+Description
+Allows staff to retrieve active ongoing rental contracts (ContractStatus = 'InProgress') by Booking ID, Customer Name, or License Plate to process vehicle return.
+Preconditions
+Staff is authenticated with Staff role.
+Postconditions
+The active contract record is retrieved, loading initial handover metrics for return comparison.
+Normal Flow
+Staff accesses the return vehicle inspection screen (/staff/inspection/return).
+Staff enters the License Plate (e.g., 51K-123.45) or Booking Code.
+Staff clicks &quot;Tìm hợp đồng&quot; (Find Contract).
+The system queries RentalContracts joined with Bookings and Vehicles where ContractStatus = 'InProgress'.
+The system retrieves:
+Baseline Handover Odometer and Fuel percentage.
+Customer identity data.
+Scheduled return deadline.
+Staff selects the contract and opens the Return Inspection screen (UC35).
+Alternative Flows
+None
+Exceptions
+E1 — Contract Not Found: No active rental matches the search query
+→ System displays: &quot;Không tìm thấy hợp đồng đang thuê cho biển số hoặc mã đơn này.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-43
+Other Information
+Handled by the return vehicle inspection service.
+Assumptions
+The car has an active ongoing contract.
+4.1.34 Receive Returned Vehicle
+UC34 - Receive Returned Vehicle
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Customer brings the vehicle back to the company central station lot.
+Description
+Staff physically meets the customer, takes back the vehicle keys and registration documents, and parks the car in the inspection bay.
+Preconditions
+Active rental contract exists. Vehicle arrives at the station.
+Postconditions
+Physical custody of the vehicle and keys is transferred back to the station staff.
+Normal Flow
+Staff greets the customer at the return station bay.
+Staff receives the vehicle keys, registration copy, and insurance papers.
+Staff verifies that the vehicle license plate matches the contract.
+Staff invites the customer to witness the physical return inspection (UC35).
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-44
+Other Information
+Operational step preceding technical inspection.
+Assumptions
+Vehicle is returned to the company station.
+4.1.35 Complete Return Vehicle Inspection
+UC35 - Complete Return Vehicle Inspection
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Staff fills in return metrics on /staff/inspection/return and clicks &quot;Lưu biên bản trả xe&quot;.
+Description
+Records return odometer and fuel level, automatically computes trip mileage (KmDriven) and fuel difference, compares vehicle condition against baseline pre-handover records, and assesses any new exterior/interior damage.
+Preconditions
+Active contract is loaded in the return vehicle inspection service.
+Postconditions
+A return inspection record is created in vehicle inspection records with InspectionType = 'Return'.
+Normal Flow
+Staff enters the Return Odometer Reading (km).
+Staff selects the Return Fuel Level: 100%, 75%, 50%, 25%.
+The system automatically computes:
+Trip Mileage: KmDriven = ReturnOdometer - HandoverOdometer.
+Fuel Difference: Checks if Return Fuel &lt; Handover Fuel (BR-45).
+Staff inspects vehicle exterior and interior against the pre-handover photos (UC28).
+If new scratches, dents, or broken components are found, Staff uploads photo proof and notes the damage description.
+Staff checks accessory checklist (spare tire, toolkit returned intact).
+Staff submits the inspection.
+The system saves the report into vehicle inspection records and prompts staff to enter applicable additional charges (UC37).
+Alternative Flows
+A1 — No Damages Detected: Vehicle is returned in identical condition with full fuel
+→ System flags zero damage penalties.
+Exceptions
+E1 — Return ODO Lower Than Handover ODO: Staff enters a return ODO less than the handover reading
+→ System blocks submission: &quot;Số km khi trả xe không thể nhỏ hơn số km lúc bàn giao.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-45, BR-79
+Other Information
+Handled by the return vehicle inspection service and the vehicle return inspection screen.
+Assumptions
+Accurate odometer input.
+4.1.36 Process Late Return
+UC36 - Process Late Return
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff, System
+Secondary Actors
+None
+Trigger
+Vehicle is returned after the scheduled contract return timestamp.
+Description
+Automatically calculates overtime penalty charges based on the number of overdue hours and system policy rates.
+Preconditions
+Return inspection timestamp is greater than ScheduledReturnDateTime.
+Postconditions
+Late return overtime hours and penalty fee are calculated and appended to additional charges.
+Normal Flow
+The system compares ActualReturnDateTime with ScheduledReturnDateTime.
+If overdue:
+System calculates overdue duration in hours (rounded up).
+System applies configured late return hourly rate (e.g., 100,000 VND/hour) if overdue &gt; 60 minutes(BR-46).
+The system appends the calculated late fee to the financial settlement invoice.
+The system presents the breakdown to staff and customer on the settlement screen.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-46
+Other Information
+Calculated in the return vehicle inspection service.
+Assumptions
+Server clock is synchronized.
+4.1.37 Record Additional Charges
+UC37 - Record Additional Charges
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Staff
+Secondary Actors
+Customer
+Trigger
+Additional expenses are incurred upon vehicle return (fuel shortage, cleaning fee, minor scratches, late return).
+Description
+Allows staff to record itemized surcharges incurred during the rental trip to be deducted from the customer's security deposit.
+Preconditions
+Return inspection is submitted.
+Postconditions
+Itemized charges are appended to the contract settlement record.
+Normal Flow
+Staff accesses the additional charges section on the vehicle return inspection screen.
+Staff inputs applicable surcharge items:
+Phí bù xăng (Fuel Shortage Fee): If return fuel &lt; handover fuel (calculated automatically based on market fuel rate).
+Phí vệ sinh (Cleaning Fee): If vehicle interior is excessively soiled (e.g., 200,000 VND).
+Phí trễ giờ (Late Fee): Carried over from UC36.
+Phí bồi thường hư hỏng nhỏ (Minor Damage Fee): Pre-agreed repair costs.
+Staff clicks &quot;Cập nhật phụ phí&quot; (Update Charges).
+The system recalculates total additional fees and updates the settlement statement.
+Alternative Flows
+None
+Exceptions
+E1 — Negative Charge Amount: Staff inputs a negative value
+→ System blocks submission: &quot;Phụ phí phải là số dương.&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-47
+Other Information
+Itemized charges appear on customer invoice receipts.
+Assumptions
+Charges align with rental policy.
+4.1.38  Report Rental Incident
+UC38 - Report Rental Incident
+Created By
+SWP391 Team
+Date Created
+16/09/2026
+Primary Actor
+Customer, Staff
+Secondary Actors
+None
+Trigger
+An accident, collision, breakdown, or road damage occurs during the active rental period.
+Description
+Allows customers or staff to submit formal incident reports with descriptions, GPS location, police/third-party notes, and on-site photo evidence.
+Preconditions
+An active rental contract exists (ContractStatus = 'InProgress').
+Postconditions
+A new incident record is created in incident damage claim records with status Pending Verification.
+Normal Flow
+Customer or Staff accesses the rental incident reporting screen.
+The system loads the rental incident reporting screen with active booking details.
+The reporter inputs:
+Incident Timestamp: Date and time of occurrence.
+Location: Street address or GPS coordinates.
+Description: Detailed description of what happened.
+Severity Level: Minor, Moderate, Severe.
+The reporter uploads at least one photo of the damage scene (BR-48).
+The reporter submits the report.
+The system saves the incident record and marks status as Pending Verification.
+The system sends an operational alert to the Manager dashboard (UC60).
+Alternative Flows
+None
+Exceptions
+E1 — Missing Photo Proof (BR-48): User submits without attaching photos
+→ System blocks submission: &quot;Bắt buộc phải tải lên ít nhất 1 ảnh hiện trường sự cố (BR-48).&quot;
+Priority
+High
+Frequency of Use
+Low
+Business Rules
+BR-48
+Other Information
+Handled by the incident reporting service.
+Assumptions
+Network connectivity allows photo upload.
+4.1.39 Verify Rental Incident
+UC39 - Verify Rental Incident
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager opens a reported incident case on the Manager Incident portal (/manager/damage-cases).
+Description
+Allows the manager to review reported incident details, inspect scene photos, assess vehicle damages, and record supplementary findings in Section 2.
+Preconditions
+Incident case is in Pending Verification status.
+Postconditions
+Incident case status is updated to Verified or Under Investigation.
+Normal Flow
+Manager accesses the damage case management screen (/manager/damage-cases).
+Manager selects an incident case.
+The system renders case details, reporter notes, and uploaded photos.
+Manager inspects the damage severity and cross-checks with garage partner guidelines.
+If additional damages are uncovered upon vehicle return, Manager opens Section 2 to record additional damages, entering detailed reasons and uploading evidence photos (BR-74).
+Manager updates status to Verified (BR-49).
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Low
+Business Rules
+BR-49, BR-74
+Other Information
+Handled in the damage case management service.
+Assumptions
+Evidence photos are legible.
+4.1.40 Manage Vehicle Damage Case
+UC40 - Manage Vehicle Damage Case
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+An incident case is verified and vehicle requires garage repair or insurance claim.
+Description
+Allows managers to track garage inspection quotes, repair timelines, insurance claim filings, and liability allocations.
+Preconditions
+Incident case is in Verified status.
+Postconditions
+Repair quotation and liability details are recorded in the damage case.
+Normal Flow
+Manager accesses the damage case management view.
+Manager inputs garage partner repair estimate: labor cost, replacement part prices, estimated repair duration (BR-50).
+Manager specifies liability allocation: Customer portion, Insurance portion, Company portion.
+Manager uploads the garage repair invoice or quote document.
+The system calculates the customer's financial responsibility.
+The system saves the case updates.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+Medium
+Frequency of Use
+Low
+Business Rules
+BR-50
+Other Information
+Managed in the damage case management service.
+Assumptions
+Partner garage provides itemized quotations.
+4.1.41 Approve Incident Settlement
+UC41 - Approve Incident Settlement
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Repair costs and customer liability are finalized for a damage case.
+Description
+Formal approval by the Manager of repair charges exceeding 2,000,000 VND to authorize deducting the damages from the customer's security deposit.
+Preconditions
+Damage repair costs are calculated. Case is ready for financial settlement.
+Postconditions
+Incident settlement is marked Approved, locking the deduction amount for contract closure.
+Normal Flow
+Manager reviews final repair costs and customer liability.
+If repair charges exceed 2,000,000 VND, Manager formal sign-off is systematically required (BR-51).
+Manager clicks &quot;Duyệt chi phí bồi thường&quot; (Approve Compensation).
+The system validates manager role authorization.
+The system sets incident damage claim records.Status = 'Approved' and binds the approved deduction amount to the contract settlement sheet.
+The system notifies staff that deposit settlement can proceed.
+Alternative Flows
+A1 — Manager Rejects Quote: Manager requests garage re-quote
+→ Status returns to Under Investigation.
+Exceptions
+E1 — Unauthorized Staff Attempting Approval: Non-manager user tries to approve
+→ System blocks: 403 Forbidden.
+Priority
+High
+Frequency of Use
+Low
+Business Rules
+BR-51
+Other Information
+Enforces audit controls over deposit deductions (BR-51).
+Assumptions
+Manager reviews all supporting repair invoices.
+4.1.42 Calculate Final Rental Settlement
+UC42 - Calculate Final Rental Settlement
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Staff, System
+Secondary Actors
+None
+Trigger
+The actor selects Calculate Settlement for a returned rental.
+Description
+Allows the system to calculate the final rental charges, previously paid amounts, deposit deductions, refundable deposit, and any outstanding balance.
+Preconditions
+1. The actor is logged in and authorized to access rental settlement.
+2. The vehicle return inspection has been completed.
+3. Applicable rental charges and payment records are available.
+4. Any incident charges requiring approval have been approved.
+Postconditions
+Success: An itemized settlement calculation is saved and displayed.
+Failure: No new final calculation is saved; the system identifies the information preventing calculation.
+Normal Flow
+1. The actor opens the rental settlement page.
+2. The actor selects Calculate Settlement.
+3. The system retrieves the rental period, applicable pricing, confirmed payments, held deposit, and approved additional charges.
+4. The system calculates the total rental charges, including applicable extension fees and additional charges.
+5. The system determines the unpaid amount after accounting for confirmed non-deposit payments.
+6. The system calculates the permitted deposit deduction, remaining refundable deposit, and any balance still payable.
+7. The system saves an itemized calculation with its calculation time.
+8. The system displays the settlement breakdown for review.
+Alternative Flows
+A1 — No additional amount payable: Confirmed payments cover all charges. The refundable deposit is the remaining held deposit.
+A2 — Charges exceed the available deposit: The system applies only the permitted deposit deduction and displays the remaining amount payable.
+A3 — Recalculate: Before financial processing, relevant charges or payment data change. The actor requests a new calculation using the latest records.
+Exceptions
+E1 — Pending incident decision: Required charges are awaiting approval. The system prevents finalization and identifies the pending proposal.
+E2 — Missing or inconsistent financial data: The system cannot determine reliable totals and requests correction.
+E3 — Settlement already financially processed: The system prevents replacement of the processed settlement through normal recalculation.
+Priority
+High
+Frequency of Use
+Very low
+Business Rules
+BR-52
+Other Information
+This UC calculates amounts only. UC44 performs deposit settlement.
+Assumptions
+The SRS describes this as automated processing; the initiating Staff/Manager role is proposed and must be confirmed. Pricing, deduction, and rounding rules will be defined separately.
+4.1.43 Process Deposit Settlement
+UC43 - Process Deposit Settlement
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Staff, Manager
+Secondary Actors
+Customer
+Trigger
+Staff reviews the final balance sheet in UC42 and clicks &quot;Thanh toán &amp; Quyết toán cọc&quot;.
+Description
+Authorizes and executes the deposit settlement directly upon return inspection completion: releasing the net refundable deposit balance back to the customer, while informing the customer of their ongoing liability for traffic surveillance camera fines (phạt nguội).
+Preconditions
+Final rental settlement is calculated. Staff/Manager has access to payment disbursement.
+Postconditions
+Deposit refund/collection transaction is recorded in Payments, accounting receipt is attached, and customer deposit status is updated to Settled.
+Normal Flow
+Staff executes the deposit settlement process upon vehicle return.
+If a refund is due:
+Staff executes bank transfer to customer's account or refunds via payment gateway.
+Staff uploads a photo of the bank transfer confirmation receipt for accounting reconciliation (BR-75).
+If extra payment is required from customer:
+Customer pays via QR code or card. Staff records the collection payment reference.
+The system creates a transaction record in Payments with status Refunded or Success.
+The system records customer acknowledgement that they remain legally responsible for any traffic camera cold fines incurred during the rental timeframe (BR-81).
+The deposit status is marked Settled (BR-53).
+Alternative Flows
+None
+Exceptions
+E1 — Missing Bank Transfer Receipt (BR-75): Staff attempts to confirm refund without attaching bank transfer proof
+→ System blocks submission: &quot;Bắt buộc phải đính kèm ảnh biên nhận chuyển khoản hoàn cọc (BR-75).&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-53, BR-75, BR-81
+Other Information
+Settled directly upon return inspection completion without requiring an arbitrary 30-day delay (BR-53).
+Assumptions
+Accounting receipt file is uploaded.
+4.1.44 Complete Rental Contract
+UC44 - Complete Rental Contract
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Staff, Manager
+Secondary Actors
+None
+Trigger
+Staff clicks &quot;Đóng hợp đồng&quot; (Complete Contract) after return inspection and deposit settlement are concluded.
+Description
+Finalizes and closes the rental contract, permanently setting contract status to Completed, recording the completion of all customer financial obligations, and releasing the vehicle to fleet management.
+Preconditions
+Vehicle return inspection is completed, damages resolved, and financial settlement concluded (BR-54).
+Postconditions
+RentalContracts.ContractStatus = 'Completed', Bookings.BookingStatus = 'Completed', and vehicle is returned to Available (or routed to cleaning/maintenance).
+Normal Flow
+Staff clicks &quot;Đóng hợp đồng&quot; on /staff/contract/complete.
+The system verifies that all preconditions are met (return inspection exists, deposit settled - BR-54).
+The system updates RentalContracts.ContractStatus = 'Completed' and timestamps ClosedAt = CURRENT_TIMESTAMP.
+The system updates Bookings.BookingStatus = 'Completed'.
+The system records completion of customer financial obligations (BR-76).
+The system unlocks the vehicle and sets vehicle operational status:
+If damages occurred: Sets status to Maintenance.
+If vehicle is clean and ready: Sets status to Available (BR-76).
+The system archives the contract snapshot for future audit queries (UC67).
+The system displays a success toast: &quot;Hợp đồng thuê xe đã hoàn tất và đóng thành công.&quot;
+Alternative Flows
+None
+Exceptions
+E1 — Incomplete Settlement (BR-54): Financial settlement or damage cases remain unverified
+→ System prevents closing: &quot;Không thể đóng hợp đồng khi chưa hoàn tất nghiệm thu và quyết toán tài chính (BR-54).&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-54, BR-76
+Other Information
+Handled by the contract settlement service. Contract closure marks the end of customer operational workflow.
+Assumptions
+Data consistency across contract and booking records.
+4.1.45 Request Rental Extension
+UC45 - Request Rental Extension
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Customer
+Secondary Actors
+None
+Trigger
+The customer clicks &quot;Yêu cầu gia hạn&quot; (Request Extension) on an active rental booking in /customer-bookings.
+Description
+Allows customers to request an extension of their return date and time while their rental is currently active, providing the requested new return timestamp.
+Preconditions
+The rental contract is active (ContractStatus = 'InProgress'). The extension request is submitted at least 3 hours prior to the scheduled return timestamp (BR-55).
+Postconditions
+An extension request is created with status Pending Approval, holding the vehicle schedule pending manager review.
+Normal Flow
+The customer accesses /customer-extension (the rental extension service).
+The system loads the rental extension screen displaying current rental terms and current return deadline.
+The customer selects the New Return Date &amp; Time.
+The system validates that the request is submitted at least 3 hours before the current return deadline (BR-55).
+The system performs an initial automated availability check on the vehicle calendar (UC46).
+The system displays an estimated additional rental fee based on current pricing policies.
+The customer confirms and submits the request.
+The system sets the extension request status to Pending Approval and notifies the Manager.
+Alternative Flows
+None
+Exceptions
+E1 — Extension Requested Too Late (BR-55): Submitted less than 3 hours before scheduled return
+→ System blocks submission: &quot;Yêu cầu gia hạn phải được gửi trước giờ trả xe ít nhất 3 tiếng (BR-55).&quot;
+E2 — Conflicting Future Booking (BR-56): The car is already booked by another customer during the extended window
+→ System alerts: &quot;Không thể gia hạn do xe đã có khách đặt lịch tiếp theo.&quot;
+Priority
+Medium
+Frequency of Use
+Medium
+Business Rules
+BR-55 (Rental Extension &amp; Auto-Confirmation Policy)
+BR-56 (Real-time Vehicle Schedule Conflict Prevention)
+Other Information
+Managed by the rental extension service.
+Assumptions
+Vehicle is in operational condition.
+4.1.46 Check Extension Availability
+UC46 - Check Extension Availability
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+System, Staff, Manager
+Secondary Actors
+None
+Trigger
+An extension request is submitted by the customer or evaluated by the manager.
+Description
+Automatically verifies that the vehicle model fleet has sufficient availability during the requested extended timeframe. The system evaluates whether the currently rented vehicle has conflicts; if a conflict exists (e.g. an upcoming reservation on subsequent days), the system checks if another vehicle of the exact same model at the station lot is unassigned and available to take over future reservations. Only when all vehicles of that model in the station fleet are fully booked or unavailable does the system flag a conflict and decline the extension request.
+Preconditions
+1. Extension request data (target vehicle and requested return timestamp) is received.
+2. Station fleet inventory and reservation schedules are up to date.
+Postconditions
+Confirms whether the vehicle schedule or station model fleet can accommodate the extension without conflicts.
+Normal Flow
+1. The system defines the requested extension interval (from current Scheduled Return Time to New Return Time).
+2. The system checks the schedule of the specific vehicle currently being rented by the customer.
+3. If the current vehicle has no conflicting bookings or maintenance during the extended period, availability is confirmed immediately.
+4. If an upcoming customer booking exists on subsequent days, the system queries the fleet inventory for available alternative vehicles of the exact same model at the station lot.
+5. If an equivalent vehicle of the same model is available without scheduling conflicts, the system flags the extension as feasible, allowing the Manager to approve and automatically reassign the subsequent reservation to the alternative vehicle.
+6. The system returns the availability check result: &quot;Available for Extension&quot; with reassignment suggestion if applicable.
+Alternative Flows
+A1 — Fleet Model Fully Booked: If all vehicles of the requested model at the station lot have confirmed bookings or maintenance during the overlapping period, the system notifies: &quot;Không thể gia hạn do tất cả các xe cùng dòng đã kín lịch đặt.&quot;
+Exceptions
+E1 — Invalid Extension Dates: If requested return time is earlier than current return time or exceeds maximum allowed extension limit → System rejects with notification.
+Priority
+High
+Frequency of Use
+Medium / On Demand
+Business Rules
+BR-05, BR-56
+Other Information
+High-flexibility dispatching logic. Protects customer retention while maximizing vehicle fleet utilization.
+Assumptions
+Fleet models at station lot are interchangeable for equivalent customer bookings.
+4.1.47 Approve Rental Extension
+UC47 - Approve Rental Extension
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager accesses /manager/extensions to review pending customer extension requests.
+Description
+Allows the manager to review fleet schedules, calculate extra rental fees, and approve or reject the extension request.
+Preconditions
+Extension request is in Pending Approval status and vehicle is confirmed available (UC46).
+Postconditions
+Request status is updated to Approved - Pending Payment, and the additional payment invoice is generated.
+Normal Flow
+Manager accesses the rental extension management screen (/manager/extensions).
+The system renders the rental extension management screen displaying pending extension requests.
+Manager selects a request and reviews customer trip history and calendar availability.
+The system calculates additional rental fees based on vehicle daily/hourly rate policies (BR-57).
+Manager clicks &quot;Duyệt gia hạn&quot; (Approve Extension).
+The system sets status to Approved - Pending Payment and temporarily holds the vehicle calendar for 30 minutes (BR-57).
+The system triggers an in-app alert to the customer with the payment link (UC48).
+Alternative Flows
+A1 — Manager Rejects Request: Manager clicks &quot;Từ chối&quot; and inputs reason (e.g., scheduled maintenance)
+→ Status changes to Rejected, customer is notified to return car on original schedule.
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-56, BR-57
+Other Information
+Managed in the rental extension service.
+Assumptions
+Manager is authorized.
+4.1.48 Process Extension Payment
+UC48 - Process Extension Payment
+Created By
+SWP391 Team
+Date Created
+23/07/2026
+Primary Actor
+Customer
+Secondary Actors
+Payment Gateway (VNPay, VietQR)
+Trigger
+Customer receives approval notification and proceeds to pay the additional rental fee.
+Description
+Allows customers to complete online payment for extension fees within 30 minutes of approval via VNPay or VietQR gateway.
+Preconditions
+Extension request status is Approved - Pending Payment.
+Postconditions
+Payment transaction is verified as Success, authorizing the update of contract return schedule.
+Normal Flow
+Customer opens the extension payment view.
+The system displays the approved extension hours, fee breakdown, and a 30-minute countdown timer (BR-58).
+Customer selects payment method (VNPay or VietQR) and clicks &quot;Thanh toán ngay&quot;.
+The system processes payment through gateway (UC19).
+Upon verified payment, the system records the transaction in Payments with PaymentType = 'Extension'.
+The system triggers contract period update (UC49).
+Alternative Flows
+None
+Exceptions
+E1 — Payment Window Expired (BR-58): Customer fails to pay within 30 minutes
+→ The temporary hold is cancelled, extension request expires, customer must return vehicle on original schedule.
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-58
+Other Information
+Enforces timely settlement before contract update.
+Assumptions
+Gateway handles payment securely.
+4.1.49 Update Rental Contract Period
+UC49 - Update Rental Contract Period
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+System, Staff
+Secondary Actors
+None
+Trigger
+Extension fee payment is verified successfully in UC48.
+Description
+Automatically updates the official contract return deadline, booking schedule, and calendar hold to the newly approved timestamp.
+Preconditions
+Extension approval and fee payment verification are completed (BR-59).
+Postconditions
+RentalContracts.ScheduledReturnDateTime and Bookings.ReturnDateTime are updated to the new timestamp.
+Normal Flow
+The system receives payment confirmation callback.
+The system updates RentalContracts.ScheduledReturnDateTime = NewReturnDateTime (BR-59).
+The system updates Bookings.ReturnDateTime and increments total rental fee.
+The system marks extension request as Completed.
+The system publishes an in-app confirmation notification to customer and station staff.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-59
+Other Information
+Handled by the rental extension service.
+Assumptions
+Database transactions ensure atomicity.
+4.1.50 View vehicle list
+UC50 - View Vehicle List
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager clicks &quot;Quản lý xe&quot; (Fleet Management) on the manager navigation sidebar.
+Description
+Allows the manager to view all fleet vehicles, license plates, models, operational statuses, and rental rates, with multi-status filtering.
+Preconditions
+Manager is authenticated (with Manager privileges).
+Postconditions
+The fleet management table (/manager/vehicles) is displayed.
+Normal Flow
+Manager accesses the vehicle fleet management screen (/manager/vehicles).
+The system queries Vehicles joined with VehicleModels and Brands.
+The system renders the fleet table displaying: Thumbnail, License Plate, Model Name, Brand, Seats, Transmission, Base Daily Rate, and Status Badge.
+Manager can filter by operational status: Available, Reserved, Rented, Maintenance, Inactive (BR-60).
+Manager can search by license plate or model name.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-60
+Other Information
+Implemented in the vehicle fleet service.
+Assumptions
+Vehicle records are up to date.
+4.1.51 Add Vehicle
+UC51 - Add Vehicle
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager clicks &quot;Thêm xe mới&quot; (Add Vehicle) on the fleet management screen.
+Description
+Allows the manager to register a new vehicle into the rental fleet, configuring license plate, model assignment, technical specs, rental rates, and uploading photos.
+Preconditions
+Manager is logged in. Selected vehicle model exists in database.
+Postconditions
+A new vehicle record is created in Vehicles with status Available.
+Normal Flow
+Manager clicks &quot;Thêm xe mới&quot; in /manager/vehicles.
+The system displays the vehicle creation modal/form.
+Manager inputs:
+Biển số xe (License Plate): Must be unique across all vehicles (BR-61).
+Dòng xe (Model): Selected from pre-configured models (BR-61).
+Màu sắc, Năm sản xuất, Số khung, Số máy.
+Current Odometer &amp; Fuel Level.
+Giá thuê ngày cơ bản: Must not be below 100,000 VND (BR-65).
+Tiền cọc bắt buộc: Configured according to vehicle value tier.
+Manager uploads vehicle photos (exterior and interior).
+Manager clicks &quot;Lưu xe&quot; (Save Vehicle).
+The system validates inputs: checks license plate uniqueness and minimum price threshold.
+The system inserts the vehicle into Vehicles with Status = 'Available' and saves photos into VehicleImages.
+The system refreshes the fleet table and displays success alert.
+Alternative Flows
+None
+Exceptions
+E1 — Duplicate License Plate (BR-61): Plate number already exists
+→ System displays error: &quot;Biển số xe này đã tồn tại trong hệ thống (BR-61).&quot;
+E2 — Daily Price Below Minimum Threshold (BR-65): Price entered &lt; 100,000 VND
+→ System blocks submission: &quot;Giá thuê ngày không được thấp hơn 100.000 VND (BR-65).&quot;
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-61, BR-65
+Other Information
+Managed in the vehicle fleet service.
+Assumptions
+Vehicle model is pre-configured.
+4.1.52 Update Vehicle Information
+UC52 - Update Vehicle Information
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager clicks &quot;Chỉnh sửa&quot; (Edit) on a vehicle row in the fleet table.
+Description
+Allows the manager to edit vehicle details, photos, features, and rental rates, enforcing lock restrictions for vehicles currently on rent.
+Preconditions
+Vehicle exists in database. Vehicle is NOT currently in Rented / InProgress status (BR-78).
+Postconditions
+Vehicle details and pricing are updated in the database.
+Normal Flow
+Manager clicks &quot;Chỉnh sửa&quot; on a vehicle.
+The system checks vehicle status: if Rented, system disables technical specification inputs (BR-78).
+The system loads current vehicle information into the edit form.
+Manager modifies editable fields (daily price, features, description, photos).
+Manager clicks &quot;Cập nhật&quot; (Update).
+The system validates that the license plate remains unique excluding the current vehicle (BR-62).
+The system persists changes in Vehicles and refreshes the table.
+Alternative Flows
+None
+Exceptions
+E1 — Attempting Edit on Rented Vehicle (BR-78): Vehicle is actively on rent
+→ System blocks updates: &quot;Không thể thay đổi thông số xe khi xe đang trong trạng thái cho thuê (BR-78).&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-62,BR-78
+Other Information
+Handled by the vehicle fleet service.
+Assumptions
+Changes do not break active contract terms.
+4.1.53 Delete Vehicle
+UC-53 - Delete Vehicle
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager selects a vehicle and clicks &quot;Xóa xe&quot; (Delete Vehicle).
+Description
+Allows the manager to soft-delete or deactivate a vehicle when retired or sold, ensuring the vehicle has no active, ongoing, or future reserved bookings.
+Preconditions
+Vehicle has no active contracts (InProgress) and no future bookings (Confirmed) (BR-63).
+Postconditions
+Vehicle status is set to Inactive or soft-deleted, removing it from public discovery.
+Normal Flow
+Manager clicks &quot;Xóa&quot; on a vehicle record.
+The system displays a confirmation warning: &quot;Bạn có chắc chắn muốn ngừng kinh doanh xe này?&quot;.
+Manager confirms deletion.
+The system queries Bookings and RentalContracts to check for active or future bookings.
+If zero dependencies exist, the system updates Vehicles.Status = 'Inactive' (soft delete - BR-63).
+The system removes the vehicle from active fleet listings and displays success confirmation.
+Alternative Flows
+A1 — Manager Cancels Deletion: Vehicle remains unchanged.
+Exceptions
+E1 — Active or Future Bookings Exist (BR-63): Vehicle has scheduled rentals
+→ System blocks deletion: &quot;Không thể xóa xe do xe đang có lịch thuê trong tương lai (BR-63).&quot;
+Priority
+Medium
+Frequency of Use
+Low
+Business Rules
+BR-63
+Other Information
+Soft deletion preserves historical rental contract audit integrity.
+Assumptions
+Referential integrity is preserved.
+4.1.54 Manage Vehicle Status
+UC54 - Manage Vehicle Status
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager, Staff
+Secondary Actors
+None
+Trigger
+Manager or Staff changes vehicle operational status via fleet view or after maintenance/cleaning.
+Description
+Updates vehicle operational states following valid lifecycle transitions (Available, Reserved, Rented, Maintenance, Inactive), preventing invalid overrides.
+Preconditions
+Authorized employee is logged in.
+Postconditions
+Vehicle operational status is transitioned to the new valid state.
+Normal Flow
+Manager selects a vehicle in the fleet management screen.
+User selects a new status: e.g., transitioning from Maintenance back to Available after servicing.
+The system validates the state transition:
+Cannot manually set status to Available if an active rental contract exists for the car (BR-64).
+Cannot manually override Rented status while a contract is InProgress (BR-64).
+The system updates Vehicles.Status and records status change timestamp.
+The system confirms the status transition.
+Alternative Flows
+None
+Exceptions
+E1 — Invalid State Override (BR-64): User attempts to force status to Available while car is on rent
+→ System rejects: &quot;Không thể thay đổi trạng thái khi hợp đồng thuê đang có hiệu lực (BR-64).&quot;
+Priority
+High
+Frequency of Use
+High
+Business Rules
+BR-64
+Other Information
+Managed in the vehicle fleet service and the vehicle maintenance service.
+Assumptions
+Status changes reflect physical vehicle availability.
+4.1.55 Manage Rental Price
+UC55 - Manage Rental Price
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager opens the Pricing Configuration view at /manager/pricing-policy.
+Description
+Allows the manager to configure base daily rates (24h), hourly rates, and weekend/holiday surcharges for vehicle models, enforcing minimum price thresholds.
+Preconditions
+Manager is authenticated (with Manager privileges).
+Postconditions
+Updated pricing rules are saved and applied to future booking calculations.
+Normal Flow
+Manager accesses /manager/pricing-policy (the company policy configuration).
+The system loads the pricing and policy configuration screen with current price tables by vehicle category.
+Manager selects a model and updates:
+Base Daily Rental Rate (Giá thuê ngày): Minimum 100,000 VND (BR-65).
+Hourly Rate (Giá thuê giờ): Used for calculating extensions and late fees.
+Weekend Surcharge Percentage: (e.g., +10% on Saturday/Sunday).
+Manager clicks &quot;Lưu bảng giá&quot; (Save Pricing).
+The system validates all rates are positive and ≥ 100,000 ≥100,000 VND.
+The system updates the pricing configuration in the database.
+The system displays a success toast notification.
+Alternative Flows
+A1 - Rental price information is missing or invalid: The current pricing configuration remains unchanged, the system display a message and manager can input new price again
+Exceptions
+E1 — Price Below 100,000 VND (BR-65): Manager enters rate &lt; 100,000 VND
+→ System rejects: &quot;Giá thuê cơ bản không được thấp hơn 100.000 VND (BR-65).&quot;
+Priority
+Medium
+Frequency of Use
+Medium
+Business Rules
+BR-65
+Other Information
+Does not retroactively alter confirmed existing bookings.
+Assumptions
+Changes take effect immediately for new search queries.
+4.1.56 Manage Rental Policy
+UC56 - Manage Rental Policy
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager opens Policy Management tab in /manager/pricing-policy.
+Description
+Allows the manager to configure required security deposit amounts, cancellation penalty tiers, late return fees, and damage compensation policies.
+Preconditions
+Manager is logged in
+Postconditions
+System rental policy parameters are updated.
+Normal Flow
+Manager accesses the Rental Policy section on the policy configuration screen.
+Manager configures parameters:
+Security Deposit: Fixed amounts per vehicle segment (e.g., Sedan: 15,000,000 VND, SUV: 20,000,000 VND - BR-66).
+Cancellation Penalty Tiers: &gt;48h (0% penalty), 24-48h (30% penalty), &lt;24h (100% forfeit).
+Late Return Fee Rate: Configurable hourly penalty rate.
+Manager clicks &quot;Cập nhật chính sách&quot; (Update Policy).
+The system validates and saves the policy configurations.
+The system confirms successful update.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Very low
+Business Rules
+BR-66
+Other Information
+Governs automated calculations across checkout, cancellation, and return inspection.
+Assumptions
+Policies comply with consumer protection regulations.
+4.1.57 Manage Staff Accounts
+UC57 - Manage Staff Accounts
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager accesses /manager/staff-management on the navigation menu.
+Description
+Allows the manager to create, update, activate, or deactivate accounts, and assign 3 daily operational work shifts (Shift 1 [06:00-14:00], Shift 2 [14:00-22:00], Shift 3 [22:00-06:00]) for both Staff (Role 3) and Manager (Role 2) accounts in a unified management view.
+Preconditions
+Manager is authenticated (with Manager privileges).
+Postconditions
+Employee accounts and shift assignments are persisted in the database.
+Normal Flow
+Manager accesses the staff account management screen (/manager/staff-management).
+The system queries Users and StaffShifts where user role IN (2, 3) (excluding Admin and Customer).
+The system renders the staff account management screen showing: Full Name, Email, Phone, Role (Staff/Manager), Assigned Shift (Ca 1 / Ca 2 / Ca 3), Working Hours, and Account Status (Active/Inactive).
+To Add an Account: Manager clicks &quot;Thêm tài khoản&quot;, fills in Full Name, Email, Phone, Role (Staff/Manager), Password, and selects their assigned shift (Ca 1, Ca 2, or Ca 3).
+To Update Shift: Manager selects an account, changes the shift assignment dropdown, and clicks save.
+To Toggle Status: Manager clicks &quot;Khóa/Kích hoạt&quot; to toggle employee access.
+The system validates inputs and saves to database (BR-67).
+The system refreshes the table with an update notification.
+Alternative Flows
+None
+Exceptions
+E1 — Duplicate Email (BR-08): Employee email already registered
+→ System displays error alert.
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-08, BR-67
+Other Information
+Unified single-table view displaying both Staff and Manager accounts without role mixing.
+Assumptions
+Manager is assigned administrative privileges over station personnel.
+4.1.58 View Revenue Reports
+UC58 - View Revenue Reports
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager, Admin
+Secondary Actors
+None
+Trigger
+Manager or Admin clicks &quot;Báo cáo doanh thu&quot; (Revenue Reports) on the navigation menu.
+Description
+Displays financial analytics, charts, and revenue ledgers aggregating completed rental fees, extra charges, and forfeited deposits while deducting processed customer refunds.
+Preconditions
+User is logged in as Manager or Admin.
+Postconditions
+Financial revenue charts and itemized figures are displayed.
+Normal Flow
+User accesses the revenue and financial reconciliation screen.
+The system loads the revenue and financial reconciliation screen with default monthly timeframe.
+The system aggregates completed financial transactions (BR-68):
+Gross Rental Revenue: Total rental fees from Completed bookings.
+Additional Fee Revenue: Late fees, fuel shortages, cleaning fees.
+Forfeited Deposit Revenue: Penalties retained from cancellations.
+Total Refunds Deducted: Cash outflows returned to customers.
+Net Revenue: Consolidated net profit.
+The system renders graphical trend charts and itemized transaction tables.
+User can filter by custom date ranges or export reports to CSV/Excel.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-68
+Other Information
+Financial records match Payments and RentalContracts ledger.
+Assumptions
+Financial records are reconciled.
+4.1.59 Monitor Manager Dashboard
+UC59 - Monitor Manager Dashboard
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Manager
+Secondary Actors
+None
+Trigger
+Manager logs in or navigates to /manager/dashboard.
+Description
+Provides the Manager with a centralized operational overview: real-time fleet utilization metrics (Total, Rented, Available), pending incident cases, pending deposit settlements, and vehicles in maintenance.
+Preconditions
+Manager is authenticated (with Manager privileges).
+Postconditions
+Real-time KPI widgets and action-item queues are loaded.
+Normal Flow
+Manager accesses the Manager Dashboard (/manager/dashboard).
+The system queries operational metrics across the station:
+Fleet Utilization KPI: Total vehicles, Available cars, Rented cars, Maintenance cars (BR-69).
+To-Do List (Action Items): Pending incident cases awaiting quote approval (UC41), pending deposit settlements (UC43), and pending extension requests (UC47).
+Today's Operations: Scheduled handovers and returns for the current day.
+The system renders the Manager Dashboard (/manager/dashboard).
+Manager clicks any action item to jump directly to its resolution screen.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-69, BR-73
+Other Information
+Serves as the primary operational workspace for the station manager.
+Assumptions
+Real-time database queries reflect current status.
+4.1.60 Manage User Accounts
+UC60 - Manage User Accounts
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin
+Secondary Actors
+None
+Trigger
+Admin navigates to &quot;Quản lý người dùng&quot; (User Management) at /admin/users.
+Description
+Allows the system administrator to view, create, activate, deactivate, or lock user accounts across the entire directory, preserving transactional history.
+Preconditions
+Admin is logged in with Admin role privileges (with Admin privileges).
+Postconditions
+Target account access status is updated in the database.
+Normal Flow
+Admin accesses the user account management screen (/admin/users).
+The system loads the user management screen (/admin/users) displaying all users: Full Name, Email, Phone Number, Role, Account Status (Active, Inactive, Suspended), and Creation Date.
+Admin can search by name/email or filter by role/status.
+To Lock/Unlock an Account: Admin clicks the status toggle button.
+The system verifies that the target account is not the logged-in administrator (BR-71).
+The system updates Users.AccountStatus (BR-70).
+The system logs the audit action in AuditLogs.
+The system displays a confirmation notification.
+Alternative Flows
+None
+Exceptions
+E1 — Self-Lock Prevention (BR-71): Admin attempts to lock or deactivate their own active admin account
+→ System blocks operation: &quot;Quản trị viên không thể tự khóa tài khoản của chính mình (BR-71).&quot;
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-70, BR-71
+Other Information
+Deactivating accounts revokes login access immediately without modifying underlying transactional history (BR-70).
+Assumptions
+Admin credentials are confirmed.
+4.1.61 Manage Roles and Permissions
+UC61 – Manage Roles and Permissions
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin
+Secondary Actors
+None
+Trigger
+Admin changes a user's assigned role in the user management interface (/admin/users).
+Description
+Allows the administrator to assign and update system roles (Admin = 1, Manager = 2, Staff = 3, Customer = 4) and manage role-based access control (RBAC).
+Preconditions
+Admin is authenticated.
+Postconditions
+The user's user role is updated in the database, adjusting their system permissions upon next request.
+Normal Flow
+Admin opens the User Management screen at /admin/users.
+Admin selects a user and clicks &quot;Đổi vai trò&quot; (Change Role).
+The system presents role choices: Admin, Manager, Staff, Customer.
+Admin selects the new role and submits.
+The system validates that Admin cannot revoke their own admin role (BR-71).
+The system updates Users.user role in the database.
+The system logs the role change in audit history.
+The system confirms the role assignment.
+Alternative Flows
+None
+Exceptions
+E1 — Self-Demotion Blocked (BR-71): Admin tries to demote themselves from Admin role
+→ System rejects: &quot;Không thể tự thay đổi vai trò của chính mình (BR-71).&quot;
+Priority
+High
+Frequency of Use
+Low
+Business Rules
+BR-71
+Other Information
+Roles are enforced by the security filter on every request.
+Assumptions
+Role IDs are standardized in Roles table.
+4.1.62 Manage Vehicle Categories
+UC62 - Manage Vehicle Categories
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin
+Secondary Actors
+None
+Trigger
+Admin accesses /admin/master-data on the admin navigation menu.
+Description
+Allows the administrator to manage master classification categories: car brands (Brands), vehicle body types (Vehicle Types), and seating capacities (Seats), enforcing dependency validation.
+Preconditions
+Admin is logged in.
+Postconditions
+Category records are created, updated, or removed in the database.
+Normal Flow
+Admin accesses the master data management screen (/admin/master-data).
+The system loads the master data management screen (/admin/master-data) with tabs: Hãng xe (Brands), Loại xe (Types), Số chỗ ngồi (Seats).
+To Add a Category: Admin inputs category name and description, then clicks &quot;Thêm mới&quot;.
+To Delete a Category: Admin selects an item and clicks &quot;Xóa&quot;.
+The system checks foreign key constraints: verifies that no existing vehicle model references this category (BR-72).
+If zero dependencies exist, system deletes the category record.
+The system confirms success.
+Alternative Flows
+None
+Exceptions
+E1 — Category In Use (BR-72): Admin attempts to delete a brand or type linked to existing cars
+→ System blocks deletion: &quot;Không thể xóa danh mục này do đang có xe liên kết trong hệ thống (BR-72).&quot;
+Priority
+Medium
+Frequency of Use
+Low
+Business Rules
+BR-72
+Other Information
+Handled by the master data service.
+Assumptions
+Referential integrity is configured in SQL Server.
+4.1.63 Monitor System Dashboard
+UC63 - Monitor System Dashboard
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin
+Secondary Actors
+None
+Trigger
+Admin accesses /admin/dashboard after login.
+Description
+Provides top-level system monitoring: total registered users, active rentals, total fleet count, real-time revenue aggregates, and recent system audit logs.
+Preconditions
+Admin is authenticated (with Admin privileges).
+Postconditions
+The administrative metrics dashboard is displayed.
+Normal Flow
+Admin accesses the Admin Dashboard (/admin/dashboard).
+The system queries high-level metrics across all tables:
+Users Overview: Total users, active accounts, staff count.
+Fleet Overview: Total cars, active rentals, cars in maintenance.
+Financial Summary: Total gross revenue, monthly earnings, pending refund volume.
+Audit Logs: Recent security events, login attempts, and contract completions.
+The system renders the Admin Dashboard (/admin/dashboard) with interactive metric cards and charts (BR-73).
+Admin reviews operational health.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-73
+Other Information
+Key command center for system health and security monitoring.
+Assumptions
+Real-time data aggregation.
+4.1.64 Monitor Staff Dashboard
+UC64 - Monitor Staff Dashboard
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Staff
+Secondary Actors
+None
+Trigger
+Station staff logs in or navigates to /staff/dashboard.
+Description
+Displays real-time daily operational schedules, helping staff on duty track shift workload: vehicles pending handover, vehicles pending return, and completed inspections for the current shift.
+Preconditions
+Staff is authenticated (with Staff privileges).
+Postconditions
+The staff operational dashboard is displayed.
+Normal Flow
+Staff accesses the Staff Dashboard (/staff/dashboard).
+The system queries operational tasks for the station:
+Xe chờ giao (Pending Handover): Confirmed bookings with pickup scheduled today.
+Xe chờ nhận trả (Pending Return): Active rentals with return scheduled today.
+Biên bản đã lập (Completed Inspections): Handover and return inspections submitted during the shift.
+The system renders the Staff Dashboard (/staff/dashboard).
+Staff clicks on any vehicle card to jump directly to its verification, handover, or return inspection workflow.
+Alternative Flows
+None
+Exceptions
+None
+Priority
+High
+Frequency of Use
+Frequent
+Business Rules
+BR-33
+Other Information
+Streamlines daily turnaround operations for station personnel.
+Assumptions
+Data is updated as bookings transition states.
+4.1.65 Inspect Idle Station Vehicles &amp; Report Maintenance
+UC65 - Inspect Idle Station Vehicles &amp; Report Maintenance
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Staff, Manager
+Secondary Actors
+None
+Trigger
+Staff or Manager accesses the idle vehicle report and maintenance screen to inspect vehicles parked idle for an extended duration (idle ≥ 7 days without active rental bookings).
+Description
+Allows station staff on duty to physically inspect, maintain, and record operational parameters of vehicles that have been idle in the station parking lot for 7 days or more. Staff executes a structured 4-point technical checklist: (1) 12V auxiliary battery testing &amp; engine warm-up (idling for 15-20 minutes to replenish battery charge) or charging status for electric vehicles; (2) 4-wheel tire pressure inspection to prevent flat-spotting deformation or tire deflation; (3) Current odometer (ODO) and fuel/battery percentage recording; and (4) Interior/exterior inspection including cleanliness, dust, humidity, or engine bay inspection. If staff detects a critical fault—specifically dead 12V battery requiring replacement or mechanical breakdown—the system automatically switches vehicle status to 'Maintenance' (Bảo dưỡng) and immediately blocks the vehicle from future customer bookings. The Manager reviews staff idle inspection reports on the Manager Portal and performs official maintenance sign-off/acceptance to restore vehicle status to 'Available' (Sẵn sàng) once repairs and maintenance are finalized.
+Preconditions
+1. Staff or Manager is authenticated into the system with valid portal permissions.
+2. Vehicles are parked at the station lot and have been idle without rental activity (duration ≥ 7 days).
+Postconditions
+The idle vehicle inspection and maintenance report is stored in the system with full checklist metrics and optional vehicle photos. If a dead battery or critical failure is recorded, the vehicle status transitions to 'Maintenance' and is blocked from customer bookings. After maintenance is complete, the Manager approves the sign-off, restoring the vehicle status to 'Available'.
+Normal Flow
+1. Staff navigates to the Idle Vehicle Management screen (/staff/lot-inspection).
+2. The system displays the list of station vehicles categorized by idle duration, highlighting vehicles idle for 7 days or longer with an amber alert tag (e.g., &quot;Đã lưu bãi 13 ngày - Cần bảo dưỡng&quot;).
+3. Staff selects a specific idle vehicle to initiate the maintenance inspection checklist.
+4. Staff performs Step 1 (12V Battery &amp; Engine Status): Starts engine and lets it idle for 15–20 minutes to recharge auxiliary battery, or connects charger for EV; selects corresponding checklist option: &quot;Đã nổ máy sạc bình đạt chuẩn&quot;, &quot;Bình yếu, đã kích bình nổ sạc lại&quot;, &quot;Xe điện: Đã cắm sạc pin bổ sung&quot;, or &quot;Ắc quy chết bình, cần thay thế&quot;.
+5. Staff performs Step 2 (Tire Pressure): Checks all 4 tires to ensure pressure standards and prevent flat-spotting; selects &quot;Cả 4 lốp đủ áp suất tiêu chuẩn&quot; or &quot;Lốp non hơi - Đã bơm bổ sung đủ&quot;.
+6. Staff records operational figures: Current ODO (km) and Post-warmup Fuel / Battery percentage (%).
+7. Staff records qualitative condition: Exterior &amp; Dust cleanliness, Interior &amp; Odor condition, and optional operational notes (engine bay, rodent check, etc.).
+8. Staff optionally attaches photos taken of the vehicle parked at the station lot.
+9. Staff submits the idle inspection report. If normal maintenance was performed without critical failure, the system updates the vehicle's last maintenance timestamp and maintains vehicle status as 'Available'.
+10. Manager accesses the Manager Portal (&quot;Báo cáo xe lưu bãi&quot;), reviews submitted staff reports, filters by date, and conducts maintenance acceptance/sign-off to confirm vehicle readiness.
+Alternative Flows
+A1 — Critical Battery Failure / Severe Defect Detected: Staff selects &quot;Ắc quy chết bình, cần thay thế&quot; or flags a mechanical breakdown during inspection. Upon submission, the system automatically transitions the vehicle status to 'Maintenance' (Bảo dưỡng), logs an urgent maintenance ticket, and locks the vehicle from customer bookings and search availability until repaired.
+A2 — Manager Maintenance Sign-off &amp; Status Restoration: Following physical repairs or battery replacement, Manager accesses the idle vehicle report in the Manager Portal, verifies maintenance completion, and confirms official acceptance sign-off. The system updates the maintenance log and switches the vehicle status back to 'Available' (Sẵn sàng) for customer booking.
+A3 — Filtering &amp; Viewing Historical Reports: Staff or Manager selects a specific calendar date to filter historical idle vehicle check logs and view previous inspection metrics.
+Exceptions
+E1 — Missing Required Operational Metrics: Staff leaves ODO or Fuel/Battery percentage empty or inputs invalid non-numeric data → System highlights mandatory fields with prompt: &quot;Vui lòng nhập số ODO và mức nhiên liệu/pin hợp lệ.&quot;
+E2 — Out-of-Range Fuel/Battery Value: Staff enters Fuel/Battery value &lt; 0% or &gt; 100% → System prompts: &quot;Mức xăng/pin phải nằm trong khoảng từ 0% đến 100%.&quot;
+Priority
+High
+Frequency of Use
+Daily / Weekly (Triggered whenever vehicles exceed idle threshold)
+Business Rules
+BR-01, BR-54, BR-79
+Other Information
+Ensures vehicle longevity, battery health, and tire integrity for vehicles waiting in station lots. Prevents customers from receiving vehicles with dead batteries or under-inflated tires.
+Assumptions
+Station staff have physical access to parked fleet vehicles, starter cables/chargers, and tire pressure inflators.
+4.1.66 View Vehicle Rental History
+UC66 - View Vehicle Rental History
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin, Manager
+Secondary Actors
+None
+Trigger
+Admin or Manager clicks &quot;Lịch sử xe&quot; (Rental History / Lifecycle) for a specific vehicle in the fleet management table.
+Description
+Allows Admin and Manager to track the entire operational lifecycle of an individual vehicle: all historical bookings, renter identities, handover/return inspections, trip mileage, maintenance logs, and damage cases.
+Preconditions
+Admin or Manager is authenticated. Target vehicle exists in the database.
+Postconditions
+A complete chronological timeline of the vehicle's historical operations is rendered.
+Normal Flow
+User accesses the vehicle lifecycle screen.
+The system loads the vehicle lifecycle and rental history screen with vehicle specifications and lifecycle metrics.
+The system queries all Bookings, vehicle inspection records, incident damage claim records, and VehicleMaintenance linked to the VehicleId.
+The system presents a structured chronological timeline:
+Rental Contracts: Booking code, renter name, contact number, pickup/return dates.
+Mileage Tracking: ODO before and after rental, total km driven per trip.
+Damage &amp; Incident Log: Historical accidents, repair costs, and garage invoices (BR-50).
+Maintenance History: Servicing dates, oil changes, tire rotations.
+Financial Contribution: Cumulative rental revenue generated by this vehicle.
+User can filter the history by date range or contract status.
+Alternative Flows
+A1 — Brand New Vehicle: Vehicle has no rentals yet
+→ System displays empty state: &quot;Chưa có lịch sử thuê cho xe này.&quot;
+Exceptions
+E1 — Vehicle Not Found: Invalid vehicle ID
+→ System redirects with error: &quot;Không tìm thấy thông tin xe yêu cầu.&quot;
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-50
+Other Information
+Key tool for fleet maintenance audits and depreciation assessment.
+Assumptions
+Vehicle records are maintained over time.
+4.1.67 View Archived Rental Contracts
+UC67 - Manage &amp; View Rental Contracts
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Admin, Manager
+Secondary Actors
+None
+Trigger
+Admin or Manager navigates to &quot;Quản lý hợp đồng&quot; on the portal navigation bar.
+Description
+Provides a comprehensive contract management and audit registry for active and completed rentals. Only contracts for vehicles that have been physically handed over ('InProgress' - Đang thuê) or returned and finalized ('Completed' - Hoàn tất) are included in this management view; reservations awaiting vehicle handover (Pending Payment, Confirmed) or cancelled bookings are excluded. The system displays contract details, legally binding photographic evidence of the signed physical contract document as the customer signature, itemized financial billing (rental fee, deposit, extras), and enables exporting official standardized A4 PDF contracts.
+Preconditions
+1. Admin or Manager is logged in with valid portal permissions.
+2. Rental contracts have reached InProgress or Completed status.
+Postconditions
+The actor successfully searches, filters, views contract details, inspects customer signed contract photo evidence, and exports official A4 PDF contracts.
+Normal Flow
+1. Actor (Admin or Manager) navigates to &quot;Quản lý Hợp đồng&quot; (/admin/contracts or /manager/contracts).
+2. The system queries and displays only contracts for bookings that have been handed over ('InProgress' - Đang thuê) or returned ('Completed' - Hoàn tất), filtering out pending or cancelled bookings.
+3. The contract table displays: Mã HĐ (Contract Code), Khách hàng (Customer Name &amp; Phone), Thông tin xe (Vehicle model &amp; Plate), Thời gian thuê (Pickup &amp; Return date/time), Chi phí (Total rental &amp; Deposit), Trạng thái (Đang thuê / Hoàn tất), Chữ ký (Đã ký nhận xe / Đã ký trả xe), and Thao tác (Xuất PDF, Xem chi tiết).
+4. Actor can search by Booking Code, Customer Name, Phone, Vehicle License Plate, Status, or Date Range.
+5. Actor clicks &quot;Xem chi tiết&quot; on a contract row.
+6. The system displays the comprehensive contract details view: Part A (Company Info / Bên cho thuê), Part B (Customer Legal Profile / Bên thuê xe), Part C (Vehicle Specifications &amp; Rental Schedule), Part D (Itemized Rental &amp; Extra Charges), and Part E (Contract Signature &amp; Evidence).
+7. In Part E, the system renders the uploaded photograph of the physical rental contract signed by the customer as the legally binding signature evidence.
+8. Actor clicks &quot;Xuất PDF&quot; to generate and download the standardized A4 PDF contract document with embedded digital stamps and signed contract photograph.
+Alternative Flows
+A1 — Quick Filter by Rental Status: Actor filters contracts by &quot;Đang thuê&quot; (InProgress) to monitor active rentals on the road, or &quot;Hoàn tất&quot; (Completed) for finalized contracts.
+A2 — Direct A4 PDF Contract Export: Actor clicks &quot;Xuất PDF&quot; directly from the contract table row to download the official PDF contract without opening the detail screen.
+Exceptions
+E1 — Contract Not Found: Invalid contract ID → System redirects to contract list with error notification.
+E2 — Unauthorized Access: User without Admin or Manager role attempts access → System redirects to access denied screen.
+Priority
+High
+Frequency of Use
+Daily / Medium
+Business Rules
+BR-54, BR-76
+Other Information
+Contract records are archived with audit compliance; photographic evidence of signed contracts serves as legal proof of handover agreement.
+Assumptions
+Contracts in InProgress or Completed status possess valid handover records.
+4.1.68 Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR
+UC68 - Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Staff, Customer
+Secondary Actors
+none
+Trigger
+1. At Vehicle Handover: Staff clicks &quot;Pay Security Deposit via VietQR&quot; on the Vehicle Handover screen (/staff/handover) for a Confirmed booking.
+2. At Vehicle Return: Staff records return inspection/extra charges/damage on the Vehicle Return screen (/return-inspection) where total extra charges + estimated damage compensation exceed the held deposit (netDeduction &gt; depositAmount), and clicks &quot;Pay Extra Deficit via VietQR&quot;.
+Description
+Enables 100% cashless Fintech collection of (1) the security deposit (Deposit_Pay) together with the customer's bank account details for automated deposit refund prior to vehicle handover, and (2) any extra compensation deficit (Extra_Pay) via dynamic VietQR MBBank (0383400997) prior to customer return signature.
+Preconditions
+1. Staff is authenticated and authorized for the station. 2. For Deposit Payment: Booking status is Confirmed (Rental_Pay completed) and Deposit_Pay has not yet been recorded. 3. For Extra Compensation Payment: Booking status is InProgress, and total return deductions (late fee, fuel deficit, cleaning/smoking/ETC fees, estimated repair cost) exceed the initial security deposit (extraToPay &gt; 0).
+Postconditions
+Success: 1. For Deposit Payment: A the transaction ledger record (TransactionType = 'Deposit_Pay', PaymentMethod = 'VietQR', TransactionStatus = 'Success') is saved, and customer refund bank information (RefundBankName, RefundAccountNumber, RefundAccountHolder, normalized BankCode) is stored in deposit settlement records.
+2. For Extra Compensation Payment: A the transaction ledger record (TransactionType = 'Extra_Pay', PaymentMethod = 'VietQR', TransactionStatus = 'Success') is saved, and the customer's return inspection form state is restored so Staff and Customer can confirm return metrics.
+Failure: No payment record is committed; handover or return confirmation remains blocked until payment succeeds.
+Normal Flow
+Flow A — Security Deposit Payment via VietQR at Handover (/staff/handover):
+1. Staff opens the Vehicle Handover screen for a Confirmed booking.
+2. Staff enters the customer's bank account information for future automated deposit refund (RefundBankName, RefundAccountNumber, RefundAccountHolder) and clicks &quot;Pay Deposit via VietQR&quot;.
+3. The system saves the draft handover form state in session and redirects to the Fintech VietQR payment screen (/payment-simulator?type=deposit) displaying a dynamic VietQR MBBank (0383400997) with the exact DepositAmount and transfer reference.
+4. Customer scans the VietQR code using their banking app and completes the Napas 24/7 transfer.
+5. Payment Gateway confirms the transaction; the system records the transaction ledger (Deposit_Pay, Success) and saves the customer's refund bank info into deposit settlement records.
+6. The system redirects back to the Vehicle Handover screen with the &quot;Paid via VietQR&quot; badge unlocked so Staff can complete the 10-photo inspection and upload the signed physical contract photo.
+Flow B — Extra Compensation Deficit Payment via VietQR at Return (/return-inspection):
+1. During vehicle return inspection, Staff enters ODO, fuel level, additional charges, and any new damage case (DamageType, EstimatedRepairCost, scene photos).
+2. The system calculates total deductions vs. InitialDeposit and detects a deficit (extraToPay = totalDeductions - initialDeposit &gt; 0).
+3. The system displays the inline VietQR payment prompt and locks final return submission. Staff clicks &quot;Pay Extra Deficit via VietQR&quot;.
+4. The system persists all entered return inspection fields and uploaded damage photos in session (RETURN_FORM_DRAFT) and redirects to the VietQR payment gateway (/payment-simulator?type=extra&amp;amount=...).
+5. Customer scans the VietQR MBBank code to pay the exact deficit amount.
+6. The system records the transaction ledger (Extra_Pay, Success) and redirects back to the Vehicle Return screen with all entered inspection data restored.
+7. Staff and Customer verify the return inspection metrics, and Staff submits the return confirmation.
+Alternative Flows
+A1 — Deposit or Extra Fee Already Paid: If the system detects an existing Success transaction for Deposit_Pay (at handover) or Extra_Pay covering the required deficit (at return), the VietQR payment step is skipped and the green &quot;Paid via VietQR&quot; confirmation badge is displayed.
+A2 — Return Deductions Covered by Deposit (extraToPay = 0): If total extra charges and damage costs are less than or equal to the held security deposit, Flow B is not triggered; deductions are subtracted directly from the deposit.
+Exceptions
+E1 — Missing Refund Bank Information at Handover: If Staff initiates deposit payment or handover without valid RefundBankName, RefundAccountNumber, or RefundAccountHolder, the system displays a validation error.
+E2 — Unpaid Deficit at Return: If Staff attempts to submit the return inspection while extraToPay &gt; 0 and Extra_Pay is not completed, the server blocks submission and prompts for VietQR payment.
+E3 — VietQR Transaction Cancelled or Timed Out: The system keeps the draft inspection state in session and allows retrying the VietQR payment without re-entering data. .
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-28, BR-31, BR-40, BR-52, BR-53
+Other Information
+Supports 100% cashless station operations and enables automated Napas 24/7 deposit refund payout upon contract completion .
+Assumptions
+Customer has a mobile banking application capable of scanning Napas 24/7 VietQR codes.
+4.1.69 Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement
+UC69 - Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement
+Created By
+SWP391 Team
+Date Created
+22/09/2026
+Primary Actor
+Customer, Manager, Admin
+Secondary Actors
+none
+Trigger
+Actor clicks &quot;Electronic Invoice / Hóa đơn điện tử&quot; from Booking Details (/booking-details), Payment History (/payment-history), Manager Revenue Reconciliation (/manager/revenue), or Admin Revenue / Contract Archive (/admin/revenue, /admin/contracts).
+Description
+Generates and displays an official Electronic Value-Added Tax (VAT) Invoice and Itemized Deposit Settlement Statement (/invoice or /booking-invoice via the electronic billing service) with full tax breakdown, rental &amp; extra fees, security deposit reconciliation, chronological payment ledger, digital verification stamp, and browser print / PDF export support.
+Preconditions
+1. Actor is logged into the system.
+2. The target booking exists (BookingId or BookingCode is valid).
+3. If the actor is a Customer (Customer), the booking must belong to that Customer.
+Postconditions
+Success: The system renders the Electronic VAT Invoice &amp; Deposit Settlement document (the electronic invoice document) and allows printing or exporting to PDF.
+Failure: Unauthorized access or invalid booking redirects the user with an error message.
+Normal Flow
+1. Actor clicks the &quot;View Electronic Invoice&quot; button on a booking or transaction record.
+2. The billing service validates user authentication and ownership/role permissions (Customer owns the booking, or Staff / Manager / Admin).
+3. The system retrieves comprehensive data from the database:
+• Booking &amp; Schedule details (Bookings, VehicleModels, Vehicles, actual pickup/return timestamps).
+• Customer legal profile (Users, customer Citizen ID / Passport details).
+• Pre-Handover &amp; Return Inspection ODO/Fuel logs (vehicle inspection records).
+• Itemized Extra Charges (itemized extra charges) and Damage Cases (incident damage claim records).
+• Deposit Settlement &amp; Refund Bank payout details (deposit settlement records).
+• All recorded transactions (all payment and refund transactions).
+4. The system calculates the itemized financial breakdown:
+• Section A — Service &amp; VAT Breakdown: Base Rental Fee (pre-tax), 10% VAT tax breakdown (netRental = rentalAmount / 1.1, vatAmount = rentalAmount - netRental), Delivery Fee, Extra Charges, and Damage Compensation.
+• Section B — Security Deposit &amp; Settlement Statement: Initial Deposit collected via VietQR, Total Deductions, Extra Deficit paid via VietQR (Extra_Pay), Net Refundable Deposit, and Recipient Bank Account + Napas 24/7 Refund Transaction Reference (RefundTransactionRef).
+• Section C — Payment Transaction Ledger: Chronological table of all payments and refunds with transaction references, methods (VNPay, VietQR, Banking), timestamps, and statuses.
+5. The system renders the formatted invoice with a digital verification seal (&quot;SIGNED &amp; VERIFIED — aCRS FINTECH&quot;).
+6. Actor clicks &quot;Print Invoice / Export PDF&quot; (window.print()) to print or save the A4 PDF invoice.
+Alternative Flows
+A1 — Ongoing or Pre-Settlement Booking: If the booking is Confirmed or InProgress (not yet settled), the invoice dynamically displays current paid amounts (Rental_Pay, Deposit_Pay) and marks the Deposit Settlement section as &quot;Holding / In Progress&quot;.
+A2 — Cancelled Booking: Displays the cancellation fee and any Cancellation_Refund transaction recorded in the ledger.
+Exceptions
+E1 — Unauthorized Customer Access: If a logged-in Customer requests an invoice belonging to another customer, The system blocks access and redirects to /my-trips?error=unauthorized.
+E2 — Booking Not Found: If id or code does not match any booking, the system redirects to /vehicles?error=booking_not_found.
+Priority
+High
+Frequency of Use
+Medium
+Business Rules
+BR-22, BR-30, BR-52, BR-53, BR-54
+Other Information
+Styled with print-specific CSS (@media print) to produce a clean A4 accounting and tax-compliant PDF document without navigation bars or action buttons.
+Assumptions
+Rental prices configured in the system are VAT-inclusive (10% VAT separated on the electronic invoice).
+4.1.70 Visual Vehicle Fleet Schedule &amp; Timeline Management
+UC70 - Visual Vehicle Fleet Schedule &amp; Timeline Management
+Created By
+SWP391 Team
+Date Created
+25/10/2026
+Primary Actor
+Manager, Admin
+Secondary Actors
+None
+Trigger
+Manager or Admin navigates to &quot;Lịch trình xe (Timeline)&quot; on the management portal navigation bar.
+Description
+Provides an interactive, visual Gantt-style schedule timeline of all vehicles across the fleet over a selected timeframe (day, week, month). Color-codes vehicle operational statuses: Available (Green), Rented / In Progress (Blue), and Maintenance (Amber/Red). Enables station managers and dispatchers to visualize vehicle utilization, spot scheduling gaps, coordinate booking extensions, and reassign vehicles without scheduling conflicts.
+Preconditions
+1. Manager or Admin is authenticated with valid portal permissions.
+2. Active vehicles and bookings exist in the station fleet.
+Postconditions
+The visual interactive timeline is fully rendered, showing real-time booking blocks, vehicle availability slots, and maintenance windows.
+Normal Flow
+1. Manager or Admin selects &quot;Lịch trình xe (Timeline)&quot; from the navigation menu.
+2. The system queries active fleet vehicles and their associated bookings, extensions, and scheduled maintenance for the chosen date range.
+3. The system renders an interactive horizontal timeline grid where rows represent individual vehicles (grouped by model and station) and columns represent chronological time slots.
+4. The system color-codes booking bars on the timeline: Green for Available intervals, Blue for Active/Confirmed rental trips, and Amber/Red for Maintenance periods.
+5. Actor can filter the timeline by Vehicle Model, Station Lot, Operational Status, or custom Date Range.
+6. Hovering or clicking on a booking bar displays a tooltip / modal with Booking Code, Customer Name, Trip Schedule (Pickup to Return), and assigned vehicle plate.
+7. The timeline updates dynamically when new bookings, extensions, or vehicle maintenance tickets are saved.
+Alternative Flows
+A1 — Date Range Navigation: Actor clicks &quot;Hôm nay&quot; (Today), &quot;Tuần này&quot; (This Week), or &quot;Tháng này&quot; (This Month) to quickly jump to the desired schedule view.
+A2 — Conflict Detection for Extension: When reviewing a rental extension request (UC46), Manager cross-references the timeline to visually confirm whether an alternative vehicle of the same model has an open slot to take over future reservations.
+Exceptions
+E1 — No Vehicles Found: If no vehicles match the selected filter, the system displays an empty state banner: &quot;Không có xe nào phù hợp với bộ lọc lịch trình.&quot;
+Priority
+High
+Frequency of Use
+Frequent / Daily
+Business Rules
+BR-01, BR-18, BR-54
+Other Information
+High-efficiency dispatching tool for managers. Integrates with fleet reassignments and multi-vehicle model extension workflows.
+Assumptions
+Fleet vehicles and booking schedules are updated in real-time.

@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<header class="topbar">
+    <div class="page-title" style="margin:0; font-size:18px; font-weight:700;">
+        <i class="fa-solid fa-file-invoice-dollar" style="color:#2563eb; margin-right:8px;"></i> Đối soát &amp; Doanh thu
+    </div>
+    <div class="user-info">
+        <span><c:out value="${not empty sessionScope.fullName ? sessionScope.fullName : (not empty sessionScope.user ? sessionScope.user.fullName : 'Manager')}"/></span>
+        <div class="avatar">
+            <c:choose>
+                <c:when test="${not empty sessionScope.fullName}"><c:out value="${fn:substring(sessionScope.fullName, 0, 1)}"/></c:when>
+                <c:when test="${not empty sessionScope.user && not empty sessionScope.user.fullName}"><c:out value="${fn:substring(sessionScope.user.fullName, 0, 1)}"/></c:when>
+                <c:otherwise>M</c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</header>

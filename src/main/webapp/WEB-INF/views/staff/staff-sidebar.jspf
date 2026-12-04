@@ -1,0 +1,123 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- Sidebar dùng chung cho mọi màn Staff đồng bộ màu Dark Navy #0f172a với Admin & Manager.
+     Trang include đặt staffPage = dashboard | handover | verification | inspection | lot-inspections | return | shift-report. --%>
+<c:set var="staffNavKey" value="${staffPage == 'verification' or staffPage == 'inspection' ? 'handover' : (staffPage == 'bookings' ? 'dashboard' : staffPage)}"/>
+<aside class="staff-sidebar w-64 bg-[#0f172a] flex flex-col justify-between shrink-0 text-white" aria-label="Điều hướng Staff" style="width: 256px; min-width: 256px; height: 100vh; position: sticky; top: 0; background-color: #0f172a !important; border-right: 1px solid #1e293b !important; color: #ffffff !important; z-index: 50;">
+    <div>
+        <div class="staff-brand h-16 flex items-center px-6 border-b border-[#1e293b]" style="height: 64px; padding: 0 24px; border-bottom: 1px solid #1e293b; background: #0f172a; display: flex; align-items: center;">
+            <a href="${pageContext.request.contextPath}/staff/dashboard" style="color: #ffffff; text-decoration: none; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 12px; letter-spacing: -0.025em;">
+                <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; color: #ffffff; flex-shrink: 0;">
+                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4.66l.12-.34h13.77l.11.34V17z"/>
+                    <circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/>
+                </svg>
+                <span class="tracking-tight text-white font-bold">Staff Portal</span>
+            </a>
+        </div>
+        <nav class="staff-nav p-4 space-y-1.5" style="padding: 16px; display: flex; flex-direction: column; gap: 6px;">
+            <a href="${pageContext.request.contextPath}/staff/dashboard" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'dashboard' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'dashboard' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                Tra cứu Booking
+            </a>
+            <a href="${pageContext.request.contextPath}/staff/handover" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'handover' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'handover' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Giao xe
+            </a>
+            <a href="${pageContext.request.contextPath}/staff/return-inspection" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'return' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'return' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Trả xe
+            </a>
+            <a href="${pageContext.request.contextPath}/staff/shift-report" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'shift-report' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'shift-report' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Báo cáo ca
+            </a>
+            <a href="${pageContext.request.contextPath}/staff/lot-inspections" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'lot-inspections' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'lot-inspections' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                Kiểm tra & Sự cố xe bãi
+            </a>
+            <a href="${pageContext.request.contextPath}/staff/maintenance" class="staff-nav-link flex items-center px-4 py-2.5 text-sm rounded-lg transition ${staffNavKey == 'maintenance' ? 'font-semibold bg-[#334155] text-white active' : 'font-medium text-gray-400 hover:bg-[#1e293b] hover:text-white'}" ${staffNavKey == 'maintenance' ? 'aria-current="page"' : ''} style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; font-size: 14px; text-decoration: none; transition: all 0.2s;">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Bảo dưỡng và đăng kiểm xe
+            </a>
+        </nav>
+    </div>
+    <div class="staff-sidebar-footer p-4 border-t border-[#1e293b]" style="padding: 16px 20px; border-top: 1px solid #1e293b; background: #0f172a;">
+        <a href="${pageContext.request.contextPath}/logout" class="staff-logout flex items-center px-4 py-2.5 text-sm font-medium text-gray-400 hover:text-red-400 hover:bg-[#1e293b] rounded-lg transition" style="display: flex; align-items: center; padding: 10px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; margin-right: 12px; flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Đăng xuất
+        </a>
+    </div>
+</aside>
+<style>
+/* Đảm bảo Staff Sidebar luôn có màu Dark Navy #0f172a đồng nhất với Admin */
+.staff-sidebar {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    border-right: 1px solid #1e293b !important;
+    color: #ffffff !important;
+}
+.staff-brand {
+    background: #0f172a !important;
+    border-bottom: 1px solid #1e293b !important;
+    color: #ffffff !important;
+}
+.staff-brand svg {
+    color: #ffffff !important;
+}
+.staff-brand span {
+    color: #ffffff !important;
+}
+.staff-nav {
+    background: #0f172a !important;
+}
+.staff-nav-link {
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: all 0.2s ease !important;
+}
+.staff-nav-link svg {
+    color: #94a3b8 !important;
+}
+.staff-nav-link:hover {
+    background: #1e293b !important;
+    color: #ffffff !important;
+}
+.staff-nav-link:hover svg {
+    color: #ffffff !important;
+}
+.staff-nav-link.active {
+    background: #334155 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+.staff-nav-link.active svg {
+    color: #ffffff !important;
+}
+.staff-sidebar-footer {
+    border-top: 1px solid #1e293b !important;
+    background: #0f172a !important;
+    padding: 16px 20px !important;
+}
+.staff-logout {
+    color: #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease !important;
+}
+.staff-logout svg {
+    color: #94a3b8 !important;
+}
+.staff-logout:hover {
+    background: #1e293b !important;
+    color: #f87171 !important;
+}
+.staff-logout:hover svg {
+    color: #f87171 !important;
+}
+</style>

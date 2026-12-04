@@ -1,0 +1,2418 @@
+[
+  {
+    "style": "",
+    "text": "1. Context Diagram5"
+  },
+  {
+    "style": "",
+    "text": "2. Main Business Flow7"
+  },
+  {
+    "style": "",
+    "text": "2.1 Book a Car and Confirm Booking7"
+  },
+  {
+    "style": "",
+    "text": "2.2.Vehicle Inspection and Handover9"
+  },
+  {
+    "style": "",
+    "text": "2.3 Customer Returns the Vehicle10"
+  },
+  {
+    "style": "",
+    "text": "2.4 Resolving issues during the car rental period11"
+  },
+  {
+    "style": "",
+    "text": "2.5. Rental Contract Extension12"
+  },
+  {
+    "style": "",
+    "text": "3. User Requirements13"
+  },
+  {
+    "style": "",
+    "text": "3.1 Actors13"
+  },
+  {
+    "style": "",
+    "text": "3.2 Use Cases (UC)13"
+  },
+  {
+    "style": "",
+    "text": "3.3 Use Case Diagrams19"
+  },
+  {
+    "style": "",
+    "text": "4. Use Case Specification25"
+  },
+  {
+    "style": "",
+    "text": "4.1.67 Manage &amp; View Rental Contracts92"
+  },
+  {
+    "style": "",
+    "text": "5. System Functionalities94"
+  },
+  {
+    "style": "",
+    "text": "5.1 Screen Inventory94"
+  },
+  {
+    "style": "",
+    "text": "5.2 External API Inventory99"
+  },
+  {
+    "style": "",
+    "text": "5.3 Background Job Inventory99"
+  },
+  {
+    "style": "",
+    "text": "5.4 Permission Matrix99"
+  },
+  {
+    "style": "",
+    "text": "6.Entity Relationship Diagram101"
+  },
+  {
+    "style": "",
+    "text": "1. Fleet, HR, Policies and Contract Management102"
+  },
+  {
+    "style": "",
+    "text": "1.1 Fleet Management102"
+  },
+  {
+    "style": "",
+    "text": "1.2 Incident Management106"
+  },
+  {
+    "style": "",
+    "text": "1.3 Contract Management109"
+  },
+  {
+    "style": "",
+    "text": "1.4 Fleet maintenance management110"
+  },
+  {
+    "style": "",
+    "text": "1.5 Price and policy management112"
+  },
+  {
+    "style": "",
+    "text": "1.6 Staff management117"
+  },
+  {
+    "style": "",
+    "text": "1.7 Vehicle Rental Extension Management120"
+  },
+  {
+    "style": "",
+    "text": "2. User Authentication122"
+  },
+  {
+    "style": "",
+    "text": "2.1 User Register122"
+  },
+  {
+    "style": "",
+    "text": "2.2 User Login123"
+  },
+  {
+    "style": "",
+    "text": "3. System Administration124"
+  },
+  {
+    "style": "",
+    "text": "3.1 Admin Dashboard124"
+  },
+  {
+    "style": "",
+    "text": "3.2 User Management129"
+  },
+  {
+    "style": "",
+    "text": "4. Customer Dashboard130"
+  },
+  {
+    "style": "",
+    "text": "4.1 Dashboard130"
+  },
+  {
+    "style": "",
+    "text": "4.2 Vehicle category131"
+  },
+  {
+    "style": "",
+    "text": "4.3 Vehicle Rental Process132"
+  },
+  {
+    "style": "",
+    "text": "4.4 Customer Profile133"
+  },
+  {
+    "style": "",
+    "text": "4.5 Car Rental Confirmation134"
+  },
+  {
+    "style": "",
+    "text": "5. Staff Dashboard135"
+  },
+  {
+    "style": "",
+    "text": "5.1 Customer Booking Search Screen135"
+  },
+  {
+    "style": "",
+    "text": "5.2 Vehicle Handover Screen137"
+  },
+  {
+    "style": "",
+    "text": "6. Background Job Inventory140"
+  },
+  {
+    "style": "",
+    "text": "6.1 Unlock Expired Locked Accounts (JOB-01)140"
+  },
+  {
+    "style": "",
+    "text": "6.2 Clean Up Old Audit Log Entries (JOB-02)140"
+  },
+  {
+    "style": "",
+    "text": "7. External API Inventory141"
+  },
+  {
+    "style": "",
+    "text": "7.1 HTTP Method: URL pattern (API-ID)141"
+  },
+  {
+    "style": "",
+    "text": "7.2 VnPay Webhook (API-02)141"
+  },
+  {
+    "style": "",
+    "text": "7.3 SePay Webhook (API-03)141"
+  },
+  {
+    "style": "",
+    "text": "8. Revenue management142"
+  },
+  {
+    "style": "",
+    "text": "8.1 Revenue Overview142"
+  },
+  {
+    "style": "",
+    "text": "8.2 Revenue Detail143"
+  },
+  {
+    "style": "",
+    "text": "1. Business Rules144"
+  },
+  {
+    "style": "",
+    "text": "2. System Messages148"
+  },
+  {
+    "style": "",
+    "text": "3. Other Requirements149"
+  },
+  {
+    "style": "Heading1",
+    "text": "Change Log"
+  },
+  {
+    "style": "",
+    "text": "14-09-2026"
+  },
+  {
+    "style": "",
+    "text": "15-09-2026"
+  },
+  {
+    "style": "",
+    "text": "16-09-2026"
+  },
+  {
+    "style": "Heading1",
+    "text": "Definition and Acronyms"
+  },
+  {
+    "style": "Heading1",
+    "text": "I. Overall Requirements"
+  },
+  {
+    "style": "Heading2",
+    "text": "1. Context Diagram"
+  },
+  {
+    "style": "Heading2",
+    "text": "2. Main Business Flow"
+  },
+  {
+    "style": "Heading2",
+    "text": "2.1 Book a Car and Confirm Booking"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.2.Vehicle Inspection and Handover"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.3 Customer Returns the Vehicle"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.4 Resolving issues during the car rental period"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.5. Rental Contract Extension"
+  },
+  {
+    "style": "Heading2",
+    "text": "3. User Requirements"
+  },
+  {
+    "style": "Heading3",
+    "text": "3.1 Actors"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "",
+    "text": "3"
+  },
+  {
+    "style": "",
+    "text": "4"
+  },
+  {
+    "style": "",
+    "text": "5"
+  },
+  {
+    "style": "",
+    "text": "6"
+  },
+  {
+    "style": "",
+    "text": "7"
+  },
+  {
+    "style": "",
+    "text": "8"
+  },
+  {
+    "style": "Heading3",
+    "text": "3.2 Use Cases (UC)"
+  },
+  {
+    "style": "",
+    "text": "Use Case"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "",
+    "text": "3"
+  },
+  {
+    "style": "",
+    "text": "4"
+  },
+  {
+    "style": "",
+    "text": "5"
+  },
+  {
+    "style": "",
+    "text": "6"
+  },
+  {
+    "style": "",
+    "text": "7"
+  },
+  {
+    "style": "",
+    "text": "8"
+  },
+  {
+    "style": "",
+    "text": "9"
+  },
+  {
+    "style": "",
+    "text": "10"
+  },
+  {
+    "style": "",
+    "text": "11"
+  },
+  {
+    "style": "",
+    "text": "12"
+  },
+  {
+    "style": "",
+    "text": "13"
+  },
+  {
+    "style": "",
+    "text": "14"
+  },
+  {
+    "style": "",
+    "text": "15"
+  },
+  {
+    "style": "",
+    "text": "16"
+  },
+  {
+    "style": "",
+    "text": "17"
+  },
+  {
+    "style": "",
+    "text": "18"
+  },
+  {
+    "style": "",
+    "text": "19"
+  },
+  {
+    "style": "",
+    "text": "20"
+  },
+  {
+    "style": "",
+    "text": "21"
+  },
+  {
+    "style": "",
+    "text": "22"
+  },
+  {
+    "style": "",
+    "text": "23"
+  },
+  {
+    "style": "",
+    "text": "24"
+  },
+  {
+    "style": "",
+    "text": "25"
+  },
+  {
+    "style": "",
+    "text": "26"
+  },
+  {
+    "style": "",
+    "text": "27"
+  },
+  {
+    "style": "",
+    "text": "28"
+  },
+  {
+    "style": "",
+    "text": "29"
+  },
+  {
+    "style": "",
+    "text": "30"
+  },
+  {
+    "style": "",
+    "text": "31"
+  },
+  {
+    "style": "",
+    "text": "32"
+  },
+  {
+    "style": "",
+    "text": "33"
+  },
+  {
+    "style": "",
+    "text": "34"
+  },
+  {
+    "style": "",
+    "text": "35"
+  },
+  {
+    "style": "",
+    "text": "36"
+  },
+  {
+    "style": "",
+    "text": "37"
+  },
+  {
+    "style": "",
+    "text": "38"
+  },
+  {
+    "style": "",
+    "text": "39"
+  },
+  {
+    "style": "",
+    "text": "40"
+  },
+  {
+    "style": "",
+    "text": "41"
+  },
+  {
+    "style": "",
+    "text": "42"
+  },
+  {
+    "style": "",
+    "text": "43"
+  },
+  {
+    "style": "",
+    "text": "44"
+  },
+  {
+    "style": "",
+    "text": "45"
+  },
+  {
+    "style": "",
+    "text": "46"
+  },
+  {
+    "style": "",
+    "text": "47"
+  },
+  {
+    "style": "",
+    "text": "48"
+  },
+  {
+    "style": "",
+    "text": "49"
+  },
+  {
+    "style": "",
+    "text": "50"
+  },
+  {
+    "style": "",
+    "text": "51"
+  },
+  {
+    "style": "",
+    "text": "52"
+  },
+  {
+    "style": "",
+    "text": "53"
+  },
+  {
+    "style": "",
+    "text": "54"
+  },
+  {
+    "style": "",
+    "text": "55"
+  },
+  {
+    "style": "",
+    "text": "56"
+  },
+  {
+    "style": "",
+    "text": "57"
+  },
+  {
+    "style": "",
+    "text": "58"
+  },
+  {
+    "style": "",
+    "text": "59"
+  },
+  {
+    "style": "",
+    "text": "60"
+  },
+  {
+    "style": "",
+    "text": "61"
+  },
+  {
+    "style": "",
+    "text": "62"
+  },
+  {
+    "style": "",
+    "text": "63"
+  },
+  {
+    "style": "",
+    "text": "64"
+  },
+  {
+    "style": "",
+    "text": "65"
+  },
+  {
+    "style": "",
+    "text": "66"
+  },
+  {
+    "style": "",
+    "text": "67"
+  },
+  {
+    "style": "",
+    "text": "68"
+  },
+  {
+    "style": "",
+    "text": "69"
+  },
+  {
+    "style": "Heading4",
+    "text": "Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement"
+  },
+  {
+    "style": "",
+    "text": "70"
+  },
+  {
+    "style": "Heading3",
+    "text": "3.3 Use Case Diagrams"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.1 UCs for Guest"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.2 UCs for Admin"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.3 UCs for Staff"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.4 UCs for User"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.5 Actor Generalization Diagram"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.6 UCs for Customer"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.3.5 UCs for Manager"
+  },
+  {
+    "style": "Heading2",
+    "text": "4. Use Case Specification"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.1 View Home Page"
+  },
+  {
+    "style": "",
+    "text": "UC01 - View Home Page"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.2 Search Vehicles"
+  },
+  {
+    "style": "",
+    "text": "UC02 - Search Vehicles"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.3 Filter Vehicle Results"
+  },
+  {
+    "style": "",
+    "text": "UC03 - Filter Vehicle Results"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.4 View Vehicle Details"
+  },
+  {
+    "style": "",
+    "text": "UC04 - View Vehicle Details"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.5 Register Account"
+  },
+  {
+    "style": "",
+    "text": "UC05 - Register Account"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.6 Log in"
+  },
+  {
+    "style": "",
+    "text": "UC06 - Log in"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.7 Google Authentication"
+  },
+  {
+    "style": "",
+    "text": "UC07 - Google Authentication"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.8 Log out"
+  },
+  {
+    "style": "",
+    "text": "UC08 - Log out"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.9 Reset Password"
+  },
+  {
+    "style": "",
+    "text": "UC09 - Reset Password"
+  },
+  {
+    "style": "",
+    "text": "15/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.10 Manage Customer Profile"
+  },
+  {
+    "style": "",
+    "text": "UC10 - Manage Customer Profile"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.11 Change Password"
+  },
+  {
+    "style": "",
+    "text": "UC11 - Change Password"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.12  Check Vehicle Availability"
+  },
+  {
+    "style": "",
+    "text": "UC12 - Check Vehicle Availability"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.13 Select Rental Vehicle"
+  },
+  {
+    "style": "",
+    "text": "UC13 - Select Rental Vehicle"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.14 Create Booking"
+  },
+  {
+    "style": "",
+    "text": "UC14 - Create Booking"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.15 View Booking Details"
+  },
+  {
+    "style": "",
+    "text": "UC15 - View Booking Details"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.16 View Booking History"
+  },
+  {
+    "style": "",
+    "text": "UC16 - View Booking History"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.17 Cancel Booking"
+  },
+  {
+    "style": "",
+    "text": "UC17 - Cancel Booking"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.18  View Cancellation Policy"
+  },
+  {
+    "style": "",
+    "text": "UC18 - View Cancellation Policy"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.19  Process Booking Payment"
+  },
+  {
+    "style": "",
+    "text": "UC19 -  Process Booking Payment"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.20 View Payment History"
+  },
+  {
+    "style": "",
+    "text": "UC20 - View Payment History"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.21 Process Refund"
+  },
+  {
+    "style": "",
+    "text": "UC21 - Process Refund"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.22 Manage In-App Booking Notifications"
+  },
+  {
+    "style": "",
+    "text": "UC22 - Manage In-App Booking Notifications"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.23 Search Customer Booking"
+  },
+  {
+    "style": "",
+    "text": "UC24 - Search Customer Booking"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.24 View Booking Information"
+  },
+  {
+    "style": "",
+    "text": "UC25 - View Booking Information"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.25 Verify Customer Information"
+  },
+  {
+    "style": "",
+    "text": "UC25 - Verify Customer Information"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.26 Check Rental Eligibility"
+  },
+  {
+    "style": "",
+    "text": "UC26 - Check Rental Eligibility"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.27 Create Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "UC27 - Create Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.28 Record Pre-Handover Vehicle Condition"
+  },
+  {
+    "style": "",
+    "text": "UC28 - Record Pre-Handover Vehicle Condition"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.29  Complete Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "UC29 - Complete Pre-Handover Inspection"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.30 Handover Vehicle"
+  },
+  {
+    "style": "",
+    "text": "UC30 - Handover Vehicle"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "",
+    "text": "6-clause Terms &amp; Conditions legal agreement (responsibilities, fines, return policies)."
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.31 Activate Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "UC31 - Activate Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.32 Record Vehicle Handover Evidence"
+  },
+  {
+    "style": "",
+    "text": "UC32 - Record Vehicle Handover Evidence"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.33 Search Active Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "UC33 - Search Active Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.34 Receive Returned Vehicle"
+  },
+  {
+    "style": "",
+    "text": "UC34 - Receive Returned Vehicle"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.35 Complete Return Vehicle Inspection"
+  },
+  {
+    "style": "",
+    "text": "UC35 - Complete Return Vehicle Inspection"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.36 Process Late Return"
+  },
+  {
+    "style": "",
+    "text": "UC36 - Process Late Return"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.37 Record Additional Charges"
+  },
+  {
+    "style": "",
+    "text": "UC37 - Record Additional Charges"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.38  Report Rental Incident"
+  },
+  {
+    "style": "",
+    "text": "UC38 - Report Rental Incident"
+  },
+  {
+    "style": "",
+    "text": "16/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.39 Verify Rental Incident"
+  },
+  {
+    "style": "",
+    "text": "UC39 - Verify Rental Incident"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.40 Manage Vehicle Damage Case"
+  },
+  {
+    "style": "",
+    "text": "UC40 - Manage Vehicle Damage Case"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.41 Approve Incident Settlement"
+  },
+  {
+    "style": "",
+    "text": "UC41 - Approve Incident Settlement"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.42 Calculate Final Rental Settlement"
+  },
+  {
+    "style": "",
+    "text": "UC42 - Calculate Final Rental Settlement"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "",
+    "text": "1. The actor is logged in and authorized to access rental settlement."
+  },
+  {
+    "style": "",
+    "text": "2. The vehicle return inspection has been completed."
+  },
+  {
+    "style": "",
+    "text": "3. Applicable rental charges and payment records are available."
+  },
+  {
+    "style": "",
+    "text": "4. Any incident charges requiring approval have been approved."
+  },
+  {
+    "style": "",
+    "text": "1. The actor opens the rental settlement page."
+  },
+  {
+    "style": "",
+    "text": "2. The actor selects Calculate Settlement."
+  },
+  {
+    "style": "",
+    "text": "3. The system retrieves the rental period, applicable pricing, confirmed payments, held deposit, and approved additional charges."
+  },
+  {
+    "style": "",
+    "text": "4. The system calculates the total rental charges, including applicable extension fees and additional charges."
+  },
+  {
+    "style": "",
+    "text": "5. The system determines the unpaid amount after accounting for confirmed non-deposit payments."
+  },
+  {
+    "style": "",
+    "text": "6. The system calculates the permitted deposit deduction, remaining refundable deposit, and any balance still payable."
+  },
+  {
+    "style": "",
+    "text": "7. The system saves an itemized calculation with its calculation time."
+  },
+  {
+    "style": "",
+    "text": "8. The system displays the settlement breakdown for review."
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.43 Process Deposit Settlement"
+  },
+  {
+    "style": "",
+    "text": "UC43 - Process Deposit Settlement"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.44 Complete Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "UC44 - Complete Rental Contract"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.45 Request Rental Extension"
+  },
+  {
+    "style": "",
+    "text": "UC45 - Request Rental Extension"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.46 Check Extension Availability"
+  },
+  {
+    "style": "",
+    "text": "UC46 - Check Extension Availability"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "",
+    "text": "1. Extension request data (target vehicle and requested return timestamp) is received."
+  },
+  {
+    "style": "",
+    "text": "2. Station fleet inventory and reservation schedules are up to date."
+  },
+  {
+    "style": "",
+    "text": "1. The system defines the requested extension interval (from current Scheduled Return Time to New Return Time)."
+  },
+  {
+    "style": "",
+    "text": "2. The system checks the schedule of the specific vehicle currently being rented by the customer."
+  },
+  {
+    "style": "",
+    "text": "3. If the current vehicle has no conflicting bookings or maintenance during the extended period, availability is confirmed immediately."
+  },
+  {
+    "style": "",
+    "text": "4. If an upcoming customer booking exists on subsequent days, the system queries the fleet inventory for available alternative vehicles of the exact same model at the station lot."
+  },
+  {
+    "style": "",
+    "text": "5. If an equivalent vehicle of the same model is available without scheduling conflicts, the system flags the extension as feasible, allowing the Manager to approve and automatically reassign the subsequent reservation to the alternative vehicle."
+  },
+  {
+    "style": "",
+    "text": "6. The system returns the availability check result: &quot;Available for Extension&quot; with reassignment suggestion if applicable."
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.47 Approve Rental Extension"
+  },
+  {
+    "style": "",
+    "text": "UC47 - Approve Rental Extension"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.48 Process Extension Payment"
+  },
+  {
+    "style": "",
+    "text": "UC48 - Process Extension Payment"
+  },
+  {
+    "style": "",
+    "text": "23/07/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.49 Update Rental Contract Period"
+  },
+  {
+    "style": "",
+    "text": "UC49 - Update Rental Contract Period"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.50 View vehicle list"
+  },
+  {
+    "style": "",
+    "text": "UC50 - View Vehicle List"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.51 Add Vehicle"
+  },
+  {
+    "style": "",
+    "text": "UC51 - Add Vehicle"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.52 Update Vehicle Information"
+  },
+  {
+    "style": "",
+    "text": "UC52 - Update Vehicle Information"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.53 Delete Vehicle"
+  },
+  {
+    "style": "",
+    "text": "UC-53 - Delete Vehicle"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.54 Manage Vehicle Status"
+  },
+  {
+    "style": "",
+    "text": "UC54 - Manage Vehicle Status"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.55 Manage Rental Price"
+  },
+  {
+    "style": "",
+    "text": "UC55 - Manage Rental Price"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.56 Manage Rental Policy"
+  },
+  {
+    "style": "",
+    "text": "UC56 - Manage Rental Policy"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.57 Manage Staff Accounts"
+  },
+  {
+    "style": "",
+    "text": "UC57 - Manage Staff Accounts"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.58 View Revenue Reports"
+  },
+  {
+    "style": "",
+    "text": "UC58 - View Revenue Reports"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.59 Monitor Manager Dashboard"
+  },
+  {
+    "style": "",
+    "text": "UC59 - Monitor Manager Dashboard"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.60 Manage User Accounts"
+  },
+  {
+    "style": "",
+    "text": "UC60 - Manage User Accounts"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.61 Manage Roles and Permissions"
+  },
+  {
+    "style": "",
+    "text": "UC61 – Manage Roles and Permissions"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.62 Manage Vehicle Categories"
+  },
+  {
+    "style": "",
+    "text": "UC62 - Manage Vehicle Categories"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.63 Monitor System Dashboard"
+  },
+  {
+    "style": "",
+    "text": "UC63 - Monitor System Dashboard"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.64 Monitor Staff Dashboard"
+  },
+  {
+    "style": "",
+    "text": "UC64 - Monitor Staff Dashboard"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.65 Inspect Idle Station Vehicles &amp; Report Maintenance"
+  },
+  {
+    "style": "",
+    "text": "UC65 - Inspect Idle Station Vehicles &amp; Report Maintenance"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "",
+    "text": "1. Staff or Manager is authenticated into the system with valid portal permissions."
+  },
+  {
+    "style": "",
+    "text": "2. Vehicles are parked at the station lot and have been idle without rental activity (duration ≥ 7 days)."
+  },
+  {
+    "style": "",
+    "text": "1. Staff navigates to the Idle Vehicle Management screen (/staff/lot-inspection)."
+  },
+  {
+    "style": "",
+    "text": "2. The system displays the list of station vehicles categorized by idle duration, highlighting vehicles idle for 7 days or longer with an amber alert tag (e.g., &quot;Đã lưu bãi 13 ngày - Cần bảo dưỡng&quot;)."
+  },
+  {
+    "style": "",
+    "text": "3. Staff selects a specific idle vehicle to initiate the maintenance inspection checklist."
+  },
+  {
+    "style": "",
+    "text": "4. Staff performs Step 1 (12V Battery &amp; Engine Status): Starts engine and lets it idle for 15–20 minutes to recharge auxiliary battery, or connects charger for EV; selects corresponding checklist option: &quot;Đã nổ máy sạc bình đạt chuẩn&quot;, &quot;Bình yếu, đã kích bình nổ sạc lại&quot;, &quot;Xe điện: Đã cắm sạc pin bổ sung&quot;, or &quot;Ắc quy chết bình, cần thay thế&quot;."
+  },
+  {
+    "style": "",
+    "text": "5. Staff performs Step 2 (Tire Pressure): Checks all 4 tires to ensure pressure standards and prevent flat-spotting; selects &quot;Cả 4 lốp đủ áp suất tiêu chuẩn&quot; or &quot;Lốp non hơi - Đã bơm bổ sung đủ&quot;."
+  },
+  {
+    "style": "",
+    "text": "6. Staff records operational figures: Current ODO (km) and Post-warmup Fuel / Battery percentage (%)."
+  },
+  {
+    "style": "",
+    "text": "7. Staff records qualitative condition: Exterior &amp; Dust cleanliness, Interior &amp; Odor condition, and optional operational notes (engine bay, rodent check, etc.)."
+  },
+  {
+    "style": "",
+    "text": "8. Staff optionally attaches photos taken of the vehicle parked at the station lot."
+  },
+  {
+    "style": "",
+    "text": "9. Staff submits the idle inspection report. If normal maintenance was performed without critical failure, the system updates the vehicle's last maintenance timestamp and maintains vehicle status as 'Available'."
+  },
+  {
+    "style": "",
+    "text": "10. Manager accesses the Manager Portal (&quot;Báo cáo xe lưu bãi&quot;), reviews submitted staff reports, filters by date, and conducts maintenance acceptance/sign-off to confirm vehicle readiness."
+  },
+  {
+    "style": "Heading4",
+    "text": "4.1.66 View Vehicle Rental History"
+  },
+  {
+    "style": "",
+    "text": "UC66 - View Vehicle Rental History"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "Heading2",
+    "text": "4.1.67 View Archived Rental Contracts"
+  },
+  {
+    "style": "",
+    "text": "UC67 - Manage &amp; View Rental Contracts"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "",
+    "text": "1. Admin or Manager is logged in with valid portal permissions."
+  },
+  {
+    "style": "",
+    "text": "2. Rental contracts have reached InProgress or Completed status."
+  },
+  {
+    "style": "",
+    "text": "1. Actor (Admin or Manager) navigates to &quot;Quản lý Hợp đồng&quot; (/admin/contracts or /manager/contracts)."
+  },
+  {
+    "style": "",
+    "text": "2. The system queries and displays only contracts for bookings that have been handed over ('InProgress' - Đang thuê) or returned ('Completed' - Hoàn tất), filtering out pending or cancelled bookings."
+  },
+  {
+    "style": "",
+    "text": "3. The contract table displays: Mã HĐ (Contract Code), Khách hàng (Customer Name &amp; Phone), Thông tin xe (Vehicle model &amp; Plate), Thời gian thuê (Pickup &amp; Return date/time), Chi phí (Total rental &amp; Deposit), Trạng thái (Đang thuê / Hoàn tất), Chữ ký (Đã ký nhận xe / Đã ký trả xe), and Thao tác (Xuất PDF, Xem chi tiết)."
+  },
+  {
+    "style": "",
+    "text": "4. Actor can search by Booking Code, Customer Name, Phone, Vehicle License Plate, Status, or Date Range."
+  },
+  {
+    "style": "",
+    "text": "5. Actor clicks &quot;Xem chi tiết&quot; on a contract row."
+  },
+  {
+    "style": "",
+    "text": "6. The system displays the comprehensive contract details view: Part A (Company Info / Bên cho thuê), Part B (Customer Legal Profile / Bên thuê xe), Part C (Vehicle Specifications &amp; Rental Schedule), Part D (Itemized Rental &amp; Extra Charges), and Part E (Contract Signature &amp; Evidence)."
+  },
+  {
+    "style": "",
+    "text": "7. In Part E, the system renders the uploaded photograph of the physical rental contract signed by the customer as the legally binding signature evidence."
+  },
+  {
+    "style": "",
+    "text": "8. Actor clicks &quot;Xuất PDF&quot; to generate and download the standardized A4 PDF contract document with embedded digital stamps and signed contract photograph."
+  },
+  {
+    "style": "Heading2",
+    "text": "4.1.68 Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR"
+  },
+  {
+    "style": "",
+    "text": "UC68 - Process Security Deposit &amp; Extra Compensation Payment via Fintech VietQR"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "",
+    "text": "1. At Vehicle Handover: Staff clicks &quot;Pay Security Deposit via VietQR&quot; on the Vehicle Handover screen (/staff/handover) for a Confirmed booking."
+  },
+  {
+    "style": "",
+    "text": "2. At Vehicle Return: Staff records return inspection/extra charges/damage on the Vehicle Return screen (/return-inspection) where total extra charges + estimated damage compensation exceed the held deposit (netDeduction &gt; depositAmount), and clicks &quot;Pay Extra Deficit via VietQR&quot;."
+  },
+  {
+    "style": "",
+    "text": "1. Staff is authenticated and authorized for the station. 2. For Deposit Payment: Booking status is Confirmed (Rental_Pay completed) and Deposit_Pay has not yet been recorded. 3. For Extra Compensation Payment: Booking status is InProgress, and total return deductions (late fee, fuel deficit, cleaning/smoking/ETC fees, estimated repair cost) exceed the initial security deposit (extraToPay &gt; 0)."
+  },
+  {
+    "style": "",
+    "text": "2. For Extra Compensation Payment: A the transaction ledger record (TransactionType = 'Extra_Pay', PaymentMethod = 'VietQR', TransactionStatus = 'Success') is saved, and the customer's return inspection form state is restored so Staff and Customer can confirm return metrics."
+  },
+  {
+    "style": "",
+    "text": "1. Staff opens the Vehicle Handover screen for a Confirmed booking."
+  },
+  {
+    "style": "",
+    "text": "2. Staff enters the customer's bank account information for future automated deposit refund (RefundBankName, RefundAccountNumber, RefundAccountHolder) and clicks &quot;Pay Deposit via VietQR&quot;."
+  },
+  {
+    "style": "",
+    "text": "3. The system saves the draft handover form state in session and redirects to the Fintech VietQR payment screen (/payment-simulator?type=deposit) displaying a dynamic VietQR MBBank (0383400997) with the exact DepositAmount and transfer reference."
+  },
+  {
+    "style": "",
+    "text": "4. Customer scans the VietQR code using their banking app and completes the Napas 24/7 transfer."
+  },
+  {
+    "style": "",
+    "text": "5. Payment Gateway confirms the transaction; the system records the transaction ledger (Deposit_Pay, Success) and saves the customer's refund bank info into deposit settlement records."
+  },
+  {
+    "style": "",
+    "text": "6. The system redirects back to the Vehicle Handover screen with the &quot;Paid via VietQR&quot; badge unlocked so Staff can complete the 10-photo inspection and upload the signed physical contract photo."
+  },
+  {
+    "style": "",
+    "text": "1. During vehicle return inspection, Staff enters ODO, fuel level, additional charges, and any new damage case (DamageType, EstimatedRepairCost, scene photos)."
+  },
+  {
+    "style": "",
+    "text": "2. The system calculates total deductions vs. InitialDeposit and detects a deficit (extraToPay = totalDeductions - initialDeposit &gt; 0)."
+  },
+  {
+    "style": "",
+    "text": "3. The system displays the inline VietQR payment prompt and locks final return submission. Staff clicks &quot;Pay Extra Deficit via VietQR&quot;."
+  },
+  {
+    "style": "",
+    "text": "4. The system persists all entered return inspection fields and uploaded damage photos in session (RETURN_FORM_DRAFT) and redirects to the VietQR payment gateway (/payment-simulator?type=extra&amp;amount=...)."
+  },
+  {
+    "style": "",
+    "text": "5. Customer scans the VietQR MBBank code to pay the exact deficit amount."
+  },
+  {
+    "style": "",
+    "text": "6. The system records the transaction ledger (Extra_Pay, Success) and redirects back to the Vehicle Return screen with all entered inspection data restored."
+  },
+  {
+    "style": "",
+    "text": "7. Staff and Customer verify the return inspection metrics, and Staff submits the return confirmation."
+  },
+  {
+    "style": "Heading2",
+    "text": "4.1.69 Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement"
+  },
+  {
+    "style": "",
+    "text": "UC69 - Generate &amp; View Electronic VAT Invoice and Deposit Settlement Statement"
+  },
+  {
+    "style": "",
+    "text": "22/09/2026"
+  },
+  {
+    "style": "",
+    "text": "1. Actor is logged into the system."
+  },
+  {
+    "style": "",
+    "text": "2. The target booking exists (BookingId or BookingCode is valid)."
+  },
+  {
+    "style": "",
+    "text": "3. If the actor is a Customer (Customer), the booking must belong to that Customer."
+  },
+  {
+    "style": "",
+    "text": "1. Actor clicks the &quot;View Electronic Invoice&quot; button on a booking or transaction record."
+  },
+  {
+    "style": "",
+    "text": "2. The billing service validates user authentication and ownership/role permissions (Customer owns the booking, or Staff / Manager / Admin)."
+  },
+  {
+    "style": "",
+    "text": "3. The system retrieves comprehensive data from the database:"
+  },
+  {
+    "style": "",
+    "text": "4. The system calculates the itemized financial breakdown:"
+  },
+  {
+    "style": "",
+    "text": "5. The system renders the formatted invoice with a digital verification seal (&quot;SIGNED &amp; VERIFIED — aCRS FINTECH&quot;)."
+  },
+  {
+    "style": "",
+    "text": "6. Actor clicks &quot;Print Invoice / Export PDF&quot; (window.print()) to print or save the A4 PDF invoice."
+  },
+  {
+    "style": "Heading2",
+    "text": "4.1.70 Visual Vehicle Fleet Schedule &amp; Timeline Management"
+  },
+  {
+    "style": "",
+    "text": "UC70 - Visual Vehicle Fleet Schedule &amp; Timeline Management"
+  },
+  {
+    "style": "",
+    "text": "25/10/2026"
+  },
+  {
+    "style": "",
+    "text": "1. Manager or Admin is authenticated with valid portal permissions."
+  },
+  {
+    "style": "",
+    "text": "2. Active vehicles and bookings exist in the station fleet."
+  },
+  {
+    "style": "",
+    "text": "1. Manager or Admin selects &quot;Lịch trình xe (Timeline)&quot; from the navigation menu."
+  },
+  {
+    "style": "",
+    "text": "2. The system queries active fleet vehicles and their associated bookings, extensions, and scheduled maintenance for the chosen date range."
+  },
+  {
+    "style": "",
+    "text": "3. The system renders an interactive horizontal timeline grid where rows represent individual vehicles (grouped by model and station) and columns represent chronological time slots."
+  },
+  {
+    "style": "",
+    "text": "4. The system color-codes booking bars on the timeline: Green for Available intervals, Blue for Active/Confirmed rental trips, and Amber/Red for Maintenance periods."
+  },
+  {
+    "style": "",
+    "text": "5. Actor can filter the timeline by Vehicle Model, Station Lot, Operational Status, or custom Date Range."
+  },
+  {
+    "style": "",
+    "text": "6. Hovering or clicking on a booking bar displays a tooltip / modal with Booking Code, Customer Name, Trip Schedule (Pickup to Return), and assigned vehicle plate."
+  },
+  {
+    "style": "",
+    "text": "7. The timeline updates dynamically when new bookings, extensions, or vehicle maintenance tickets are saved."
+  },
+  {
+    "style": "Heading2",
+    "text": "5. System Functionalities"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.1 Screen Inventory"
+  },
+  {
+    "style": "Heading4",
+    "text": "a. Screen Flow"
+  },
+  {
+    "style": "Heading4",
+    "text": "b. Screen List"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "",
+    "text": "3"
+  },
+  {
+    "style": "",
+    "text": "4"
+  },
+  {
+    "style": "",
+    "text": "5"
+  },
+  {
+    "style": "",
+    "text": "6"
+  },
+  {
+    "style": "",
+    "text": "7"
+  },
+  {
+    "style": "",
+    "text": "8"
+  },
+  {
+    "style": "",
+    "text": "9"
+  },
+  {
+    "style": "",
+    "text": "10"
+  },
+  {
+    "style": "",
+    "text": "11"
+  },
+  {
+    "style": "",
+    "text": "12"
+  },
+  {
+    "style": "",
+    "text": "13"
+  },
+  {
+    "style": "",
+    "text": "14"
+  },
+  {
+    "style": "",
+    "text": "15"
+  },
+  {
+    "style": "",
+    "text": "16"
+  },
+  {
+    "style": "",
+    "text": "17"
+  },
+  {
+    "style": "",
+    "text": "18"
+  },
+  {
+    "style": "",
+    "text": "19"
+  },
+  {
+    "style": "",
+    "text": "20"
+  },
+  {
+    "style": "",
+    "text": "21"
+  },
+  {
+    "style": "",
+    "text": "22"
+  },
+  {
+    "style": "",
+    "text": "23"
+  },
+  {
+    "style": "",
+    "text": "24"
+  },
+  {
+    "style": "",
+    "text": "25"
+  },
+  {
+    "style": "",
+    "text": "26"
+  },
+  {
+    "style": "",
+    "text": "27"
+  },
+  {
+    "style": "",
+    "text": "28"
+  },
+  {
+    "style": "",
+    "text": "29"
+  },
+  {
+    "style": "",
+    "text": "30"
+  },
+  {
+    "style": "",
+    "text": "31"
+  },
+  {
+    "style": "",
+    "text": "32"
+  },
+  {
+    "style": "",
+    "text": "33"
+  },
+  {
+    "style": "",
+    "text": "34"
+  },
+  {
+    "style": "",
+    "text": "35"
+  },
+  {
+    "style": "",
+    "text": "36"
+  },
+  {
+    "style": "",
+    "text": "37"
+  },
+  {
+    "style": "",
+    "text": "38"
+  },
+  {
+    "style": "",
+    "text": "39"
+  },
+  {
+    "style": "",
+    "text": "40"
+  },
+  {
+    "style": "",
+    "text": "41"
+  },
+  {
+    "style": "",
+    "text": "42"
+  },
+  {
+    "style": "",
+    "text": "43"
+  },
+  {
+    "style": "",
+    "text": "44"
+  },
+  {
+    "style": "",
+    "text": "45"
+  },
+  {
+    "style": "",
+    "text": "46"
+  },
+  {
+    "style": "",
+    "text": "47"
+  },
+  {
+    "style": "",
+    "text": "48"
+  },
+  {
+    "style": "",
+    "text": "49"
+  },
+  {
+    "style": "",
+    "text": "50"
+  },
+  {
+    "style": "",
+    "text": "51"
+  },
+  {
+    "style": "",
+    "text": "52"
+  },
+  {
+    "style": "",
+    "text": "53"
+  },
+  {
+    "style": "",
+    "text": "54"
+  },
+  {
+    "style": "",
+    "text": "55"
+  },
+  {
+    "style": "",
+    "text": "56"
+  },
+  {
+    "style": "",
+    "text": "57"
+  },
+  {
+    "style": "",
+    "text": "58"
+  },
+  {
+    "style": "",
+    "text": "59"
+  },
+  {
+    "style": "",
+    "text": "60"
+  },
+  {
+    "style": "",
+    "text": "61"
+  },
+  {
+    "style": "",
+    "text": "62"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.2 External API Inventory"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.3 Background Job Inventory"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.4 Permission Matrix"
+  },
+  {
+    "style": "Heading2",
+    "text": "6.Entity Relationship Diagram"
+  },
+  {
+    "style": "Heading1",
+    "text": "II. Functional Requirements"
+  },
+  {
+    "style": "Heading2",
+    "text": "1. Fleet, HR, Policies and Contract Management"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.1 Fleet Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.1.1 Dashboard"
+  },
+  {
+    "style": "",
+    "text": "1.1.2 Fleet Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.1.2 Add Vehicle"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.1.3 Update Vehicle"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.2 Incident Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.1.1 Incident Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.1.2 Incident details"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.3 Contract Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.3.1 Contract Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.3.2 Contract Completion"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.4 Fleet maintenance management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.4.1 Maintenance Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.4.2 Create maintenance schedule"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.4.3 Maintenance acceptance"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.5 Price and policy management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.5.1 Rental pricing configuration management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.5.2 Update rental prices"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.5.3 Rental policy management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.5.4 Add rental policy"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.5.5 Update rental policy"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.6 Staff management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.6.1 Staff Account Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.6.2 Add Staff Account"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.6.3 Change workplace"
+  },
+  {
+    "style": "Heading3",
+    "text": "1.7 Vehicle Rental Extension Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.7.1 Manage Car Rental Extension Requests"
+  },
+  {
+    "style": "Heading4",
+    "text": "1.7.2 Extension Requests Detail"
+  },
+  {
+    "style": "Heading2",
+    "text": "2. User Authentication"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.1 User Register"
+  },
+  {
+    "style": "Heading3",
+    "text": "2.2 User Login"
+  },
+  {
+    "style": "Heading2",
+    "text": "3. System Administration"
+  },
+  {
+    "style": "Heading3",
+    "text": "3.1 Admin Dashboard"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.1.1 Admin Dashboard Screen"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.1.2 Admin user Screen"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.1.3 Admin Master Data Management Screen"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.1.4 Admin Payment Reconciliation Screen"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.1.5 Admin System Settings Screen"
+  },
+  {
+    "style": "Heading3",
+    "text": "3.2 User Management"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.2.1 User List"
+  },
+  {
+    "style": "Heading4",
+    "text": "3.2.2 User Details"
+  },
+  {
+    "style": "Heading2",
+    "text": "4. Customer Dashboard"
+  },
+  {
+    "style": "Heading3",
+    "text": "4.1 Dashboard"
+  },
+  {
+    "style": "Heading3",
+    "text": "4.2 Vehicle category"
+  },
+  {
+    "style": "Heading3",
+    "text": "4.3 Vehicle Rental Process"
+  },
+  {
+    "style": "Heading3",
+    "text": "4.4 Customer Profile"
+  },
+  {
+    "style": "Heading3",
+    "text": "4.5 Car Rental Confirmation"
+  },
+  {
+    "style": "Heading2",
+    "text": "5. Staff Dashboard"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.1 Customer Booking Search Screen"
+  },
+  {
+    "style": "Heading3",
+    "text": "5.2 Vehicle Handover Screen"
+  },
+  {
+    "style": "",
+    "text": "1. Renter Citizen ID Verification and Photo"
+  },
+  {
+    "style": "",
+    "text": "2. Driving License Verification and Photo"
+  },
+  {
+    "style": "",
+    "text": "3. Vehicle Photos"
+  },
+  {
+    "style": "",
+    "text": "4. Exterior Condition"
+  },
+  {
+    "style": "",
+    "text": "5. Interior Condition"
+  },
+  {
+    "style": "",
+    "text": "6. Lights, Horn and Wipers"
+  },
+  {
+    "style": "",
+    "text": "7. Tyres and Tools"
+  },
+  {
+    "style": "",
+    "text": "8. Keys and Vehicle Documents Handover"
+  },
+  {
+    "style": "Heading2",
+    "text": "6. Background Job Inventory"
+  },
+  {
+    "style": "Heading3",
+    "text": "6.1 Unlock Expired Locked Accounts (JOB-01)"
+  },
+  {
+    "style": "Heading3",
+    "text": "6.2 Clean Up Old Audit Log Entries (JOB-02)"
+  },
+  {
+    "style": "Heading2",
+    "text": "7. External API Inventory"
+  },
+  {
+    "style": "Heading3",
+    "text": "7.1 HTTP Method: URL pattern (API-ID)"
+  },
+  {
+    "style": "Heading3",
+    "text": "7.2 VnPay Webhook (API-02)"
+  },
+  {
+    "style": "Heading3",
+    "text": "7.3 SePay Webhook (API-03)"
+  },
+  {
+    "style": "Heading2",
+    "text": "8. Revenue management"
+  },
+  {
+    "style": "Heading3",
+    "text": "8.1 Revenue Overview"
+  },
+  {
+    "style": "Heading3",
+    "text": "8.2 Revenue Detail"
+  },
+  {
+    "style": "Heading1",
+    "text": "III. Requirement Appendix"
+  },
+  {
+    "style": "Heading2",
+    "text": "1. Business Rules"
+  },
+  {
+    "style": "Heading2",
+    "text": "2. System Messages"
+  },
+  {
+    "style": "",
+    "text": "1"
+  },
+  {
+    "style": "",
+    "text": "2"
+  },
+  {
+    "style": "",
+    "text": "3"
+  },
+  {
+    "style": "",
+    "text": "4"
+  },
+  {
+    "style": "",
+    "text": "5"
+  },
+  {
+    "style": "",
+    "text": "6"
+  },
+  {
+    "style": "",
+    "text": "7"
+  },
+  {
+    "style": "",
+    "text": "8"
+  },
+  {
+    "style": "Heading2",
+    "text": "3. Other Requirements"
+  }
+]

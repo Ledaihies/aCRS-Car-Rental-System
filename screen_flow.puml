@@ -1,0 +1,171 @@
+@startuml
+title SCREEN FLOW HỆ THỐNG THUÊ XE TỰ LÁI THUENHANH (SWP391)
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 11
+skinparam roundCorner 8
+skinparam shadowing false
+skinparam packageTitleFontStyle bold
+skinparam linetype ortho
+
+' ==============================================================
+' 1. AUTHENTICATION & PUBLIC
+' ==============================================================
+package "1. Xác thực & Công khai (Auth & Public)" #F1F5F9 {
+    rectangle "Đăng ký tài khoản\n<b>/register</b>" as Register_Page #FFFFFF
+    rectangle "Đăng nhập\n<b>/login</b>" as Login_Page #FEF08A
+    rectangle "Quên mật khẩu & OTP\n<b>/forgot-password</b>" as Forgot_Password_Page #FFFFFF
+    rectangle "Đặt lại mật khẩu mới\n<b>/forgot-password?step=2</b>" as Reset_Password_Page #FFFFFF
+    rectangle "Chính sách & FAQ\n<b>/policies</b>" as Policy_FAQ_Page #FFFFFF
+    rectangle "Về chúng tôi\n<b>/about.jsp</b>" as About_Us_Page #FFFFFF
+}
+
+' ==============================================================
+' 2. CUSTOMER PORTAL
+' ==============================================================
+package "2. Phân hệ Khách thuê (Customer Portal)" #E0F2FE {
+    rectangle "Trang chủ & Tìm xe Hero\n<b>/home</b>" as Home_Page #BAE6FD
+    rectangle "Hồ sơ cá nhân & CCCD/GPLX\n<b>/customer-profile</b>" as User_Profile_Page #FFFFFF
+    rectangle "Lịch sử giao dịch ví/cọc\n<b>/payment-history</b>" as Customer_Payment_History #FFFFFF
+    
+    rectangle "Danh mục & Lọc xe\n<b>/vehicles</b>" as Vehicle_List_Page #FFFFFF
+    rectangle "Chi tiết xe & Bảng giá\n<b>/vehicles/detail</b>" as Vehicle_Detail_Page #FFFFFF
+    rectangle "Xác nhận đặt xe (Giữ 15p)\n<b>/checkout.jsp</b>" as Booking_Confirmation_Page #FFFFFF
+    rectangle "Cổng thanh toán cọc\n<b>VNPay / VietQR</b>" as Payment_Gateway_Page #FEF08A
+    rectangle "Đặt xe thành công\n<b>/payment-success</b>" as Payment_Success_Page #FFFFFF
+    rectangle "Hóa đơn điện tử VAT\n<b>/invoice</b>" as Invoice_Page #FFFFFF
+    
+    rectangle "Chuyến đi của tôi\n<b>/my-bookings</b>" as Customer_Bookings_Page #BAE6FD
+    rectangle "Chi tiết đơn thuê\n<b>/booking-details</b>" as Booking_Detail_Page #FFFFFF
+    rectangle "Yêu cầu gia hạn hợp đồng\n<b>/customer/rental-extension</b>" as Rental_Extension_Req_Page #FFFFFF
+    rectangle "Báo cáo sự cố khi thuê\n<b>/customer/incident-report</b>" as Customer_Incident_Report #FFFFFF
+    rectangle "Lịch sử sự cố của khách\n<b>/customer/incident-history</b>" as Customer_Incident_History #FFFFFF
+    rectangle "Tự khắc phục & Upload bill\n<b>/customer/incident-resolve</b>" as Customer_Incident_Resolve #FFFFFF
+}
+
+' ==============================================================
+' 3. STAFF PORTAL (KHÉP KÍN NỘI BỘ STAFF)
+' ==============================================================
+package "3. Phân hệ Nhân viên vận hành (Staff Portal)" #ECFDF5 {
+    rectangle "Staff Dashboard\n<b>/staff/dashboard</b>" as Staff_Dashboard #A7F3D0
+    
+    ' Quy trình giao xe
+    rectangle "1. Tra cứu đơn đặt xe\n<b>/staff/handover/search</b>" as Staff_Booking_Search #FFFFFF
+    rectangle "2. Đối soát CCCD & GPLX\n<b>/staff/customer-verification</b>" as Staff_Customer_Verification #FFFFFF
+    rectangle "3. Kiểm tra xe trước giao\n<b>/staff/pre-handover</b>" as Staff_PreHandover_Inspection #FFFFFF
+    rectangle "4. Giao xe / Đổi xe\n<b>/staff/handover</b>" as Staff_Vehicle_Handover #FFFFFF
+    rectangle "5. Chụp 7 ảnh + Cọc QR + Ký số\n<b>/staff/handover-evidence</b>" as Staff_Handover_Evidence #FFFFFF
+    rectangle "6. In biên bản giao nhận\n<b>/staff/handover-print</b>" as Staff_Handover_Print #FFFFFF
+    
+    ' Các nghiệp vụ khác của Staff
+    rectangle "Nghiệm thu trả xe\n<b>/staff/return-inspection</b>" as Staff_Return_Inspection #FFFFFF
+    rectangle "Bảo dưỡng 10k km & Đăng kiểm\n<b>/staff/maintenance</b>" as Staff_Maintenance #FFFFFF
+    rectangle "Báo cáo ca trực (3 ca) & In\n<b>/staff/shift-report</b>" as Staff_Shift_Report #FFFFFF
+}
+
+' ==============================================================
+' 4. MANAGER PORTAL (KHÉP KÍN NỘI BỘ MANAGER)
+' ==============================================================
+package "4. Phân hệ Quản lý chi nhánh (Manager Portal)" #FEF3C7 {
+    rectangle "Manager Dashboard\n<b>/manager/dashboard</b>" as Manager_Dashboard #FDE68A
+    rectangle "Quản lý Đội xe\n<b>/manager/vehicles</b>" as Manager_Fleet #FFFFFF
+    rectangle "Thêm / Chỉnh sửa xe\n<b>/manager/vehicles/form</b>" as Manager_Add_Edit_Vehicle #FFFFFF
+    rectangle "Lịch trình xe (Timeline Gantt)\n<b>/manager/vehicle-timeline</b>" as Manager_Vehicle_Timeline #FFFFFF
+    rectangle "Giám sát Bảo dưỡng & Gara\n<b>/manager/maintenance</b>" as Manager_Maintenance #FFFFFF
+    rectangle "Giám sát Đăng kiểm (Hạn 30d)\n<b>/manager/inspections</b>" as Manager_Inspections #FFFFFF
+    rectangle "Tài khoản Staff & Phân ca\n<b>/manager/staff</b>" as Manager_Staff #FFFFFF
+    rectangle "Duyệt sự cố tinh gọn (BR-74)\n<b>/manager/incidents</b>" as Manager_Incidents #FFFFFF
+    rectangle "Quản lý xe gia hạn (>24h)\n<b>/manager/extensions</b>" as Manager_Extensions #FFFFFF
+    rectangle "Quyết toán & Đóng hợp đồng\n<b>/complete-contract</b>" as Manager_Settlements #FDE68A
+    rectangle "Kiểm duyệt Báo cáo ca Staff\n<b>/manager/shift-reports</b>" as Manager_Shift_Reports #FFFFFF
+    rectangle "Đối soát & Doanh thu chi nhánh\n<b>/manager/revenue</b>" as Manager_Revenue #FFFFFF
+}
+
+' ==============================================================
+' 5. ADMIN PORTAL (KHÉP KÍN NỘI BỘ ADMIN)
+' ==============================================================
+package "5. Phân hệ Quản trị hệ thống (Admin Portal)" #EEF2FF {
+    rectangle "Admin Dashboard\n<b>/admin</b>" as Admin_Dashboard #C7D2FE
+    rectangle "Hồ sơ Vòng đời xe (4 KPI, 3 Tabs)\n<b>/admin/vehicles/detail</b>" as Admin_Vehicles #FFFFFF
+    rectangle "Timeline xe toàn hệ thống\n<b>/admin/vehicle-timeline</b>" as Admin_Vehicle_Timeline #FFFFFF
+    rectangle "Quản lý Hợp đồng lưu trữ\n<b>/admin/contracts</b>" as Admin_Contracts #FFFFFF
+    rectangle "Bản chụp lưu trữ pháp lý (BR-83)\n<b>/admin/contracts/detail</b>" as Admin_Contract_Detail #FFFFFF
+    rectangle "Tài khoản Nội bộ (Manager/Staff)\n<b>/admin/users</b>" as Admin_Users #FFFFFF
+    rectangle "Tài khoản Khách (Lock/Unlock)\n<b>/admin/customers</b>" as Admin_Customers #FFFFFF
+    rectangle "Quản lý Master Data (Hãng/Dòng)\n<b>/admin/master-data</b>" as Admin_Master_Data #FFFFFF
+    rectangle "Đối soát & Doanh thu công ty\n<b>/admin/revenue</b>" as Admin_Revenue #FFFFFF
+}
+
+' ==============================================================
+' SCREEN FLOW (ĐIỀU HƯỚNG CHUẨN XÁC GIỮA CÁC MÀN HÌNH)
+' ==============================================================
+
+' --- 1. Luồng Xác thực ---
+Register_Page --> Login_Page : Đăng ký thành công
+Login_Page --> Forgot_Password_Page : Quên mật khẩu
+Forgot_Password_Page --> Reset_Password_Page : Nhập OTP xác thực
+Reset_Password_Page --> Login_Page : Đổi mật khẩu xong quay về Login
+
+' --- 2. Điều hướng sau đăng nhập theo Role ---
+Login_Page --> Home_Page : [Role Khách hàng]
+Login_Page --> Staff_Dashboard : [Role Nhân viên trạm]
+Login_Page --> Manager_Dashboard : [Role Quản lý trạm]
+Login_Page --> Admin_Dashboard : [Role Quản trị viên]
+
+' --- 3. Luồng Khách thuê & Header ---
+Home_Page --> User_Profile_Page : Menu Hồ sơ cá nhân
+Home_Page --> Customer_Bookings_Page : Menu Chuyến đi của tôi
+Home_Page --> Policy_FAQ_Page : Menu Chính sách & FAQ
+Home_Page --> About_Us_Page : Menu Về chúng tôi
+User_Profile_Page --> Customer_Payment_History : Xem lịch sử thanh toán
+
+Home_Page --> Vehicle_List_Page : Tìm kiếm & Xem danh mục xe
+Vehicle_List_Page --> Vehicle_Detail_Page : Xem chi tiết mẫu xe
+Vehicle_Detail_Page --> Booking_Confirmation_Page : Đặt xe (Khóa giữ chỗ 15p)
+Booking_Confirmation_Page --> Payment_Gateway_Page : Thanh toán cọc trực tuyến
+Payment_Gateway_Page --> Payment_Success_Page : Giao dịch thành công
+Payment_Success_Page --> Customer_Bookings_Page : Chuyển về Chuyến đi của tôi
+Payment_Success_Page --> Invoice_Page : Xem hóa đơn điện tử
+
+Customer_Bookings_Page --> Booking_Detail_Page : Xem chi tiết đơn thuê
+Booking_Detail_Page --> Invoice_Page : Xem / Tải hóa đơn
+Booking_Detail_Page --> Rental_Extension_Req_Page : Gửi yêu cầu gia hạn
+Booking_Detail_Page --> Customer_Incident_Report : Báo cáo sự cố phát sinh
+Customer_Incident_Report --> Customer_Incident_History : Lịch sử xử lý sự cố
+Customer_Incident_History --> Customer_Incident_Resolve : Tự khắc phục & Upload bill
+
+' --- 4. Luồng Nhân viên trạm (Staff Portal - Khép kín 100%) ---
+Staff_Dashboard --> Staff_Booking_Search : 1. Tra cứu đơn nhận xe
+Staff_Booking_Search --> Staff_Customer_Verification : 2. Xác minh CCCD & GPLX
+Staff_Customer_Verification --> Staff_PreHandover_Inspection : 3. Kiểm tra ngoại quan xe
+Staff_PreHandover_Inspection --> Staff_Vehicle_Handover : 4. Bàn giao chìa khóa (hoặc Đổi xe)
+Staff_Vehicle_Handover --> Staff_Handover_Evidence : 5. Chụp 7 ảnh + Cọc QR + Ký số
+Staff_Handover_Evidence --> Staff_Handover_Print : 6. In biên bản bàn giao xe
+
+Staff_Dashboard --> Staff_Return_Inspection : Tiếp nhận & Kiểm tra trả xe
+Staff_Dashboard --> Staff_Maintenance : Bảo dưỡng 10k km & Đăng kiểm
+Staff_Dashboard --> Staff_Shift_Report : Báo cáo kết thúc ca & Bàn giao quỹ
+
+' --- 5. Luồng Quản lý (Manager Portal - Khép kín 100%) ---
+Manager_Dashboard --> Manager_Fleet : Quản lý Đội xe
+Manager_Fleet --> Manager_Add_Edit_Vehicle : Thêm / Sửa thông tin xe
+Manager_Dashboard --> Manager_Vehicle_Timeline : Timeline xe (7/14/30 ngày)
+Manager_Dashboard --> Manager_Maintenance : Giám sát ODO 10k km & Gara
+Manager_Dashboard --> Manager_Inspections : Giám sát Đăng kiểm (Hạn 30 ngày)
+Manager_Dashboard --> Manager_Staff : Phân ca & Tài khoản Staff
+Manager_Dashboard --> Manager_Incidents : Thẩm định sự cố (BR-74)
+Manager_Dashboard --> Manager_Extensions : Phê duyệt gia hạn hợp đồng
+Manager_Dashboard --> Manager_Settlements : Quyết toán & Đóng hợp đồng
+Manager_Dashboard --> Manager_Shift_Reports : Kiểm duyệt Báo cáo ca Staff
+Manager_Dashboard --> Manager_Revenue : Đối soát & Doanh thu trạm
+
+' --- 6. Luồng Quản trị viên (Admin Portal - Khép kín 100%) ---
+Admin_Dashboard --> Admin_Vehicles : Vòng đời xe (4 KPI Cards + 3 Tabs)
+Admin_Dashboard --> Admin_Vehicle_Timeline : Timeline xe toàn hệ thống
+Admin_Dashboard --> Admin_Contracts : Quản lý Hợp đồng lưu trữ
+Admin_Contracts --> Admin_Contract_Detail : Xem Bản chụp lưu trữ pháp lý (BR-83)
+Admin_Dashboard --> Admin_Users : Quản lý Quản lý & Nhân viên
+Admin_Dashboard --> Admin_Customers : Quản lý Khách hàng (Inline Lock/Unlock)
+Admin_Dashboard --> Admin_Master_Data : Danh mục Hãng & Dòng xe
+Admin_Dashboard --> Admin_Revenue : Đối soát & Doanh thu toàn công ty
+
+@enduml

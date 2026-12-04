@@ -1,0 +1,58 @@
+/* UC65 - Staff Station Dashboard. Khung sidebar/topbar lấy từ staff-layout.css; class tiền tố sd- riêng cho màn này. */
+.sd-body { margin: 0; background: #f9fafb; color: #111827; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+.sd-app { display: flex; min-height: 100vh; }
+.sd-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sd-content { padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+
+.sd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.sd-date { margin: 0; font-size: 16px; font-weight: 600; text-transform: capitalize; }
+.sd-scope { margin: 4px 0 0; font-size: 13px; color: #6b7280; }
+
+.sd-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 14px; }
+.sd-banner-error { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.sd-banner a { color: inherit; font-weight: 600; white-space: nowrap; }
+
+.sd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sd-stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; color: inherit; text-decoration: none; transition: border-color .15s; }
+.sd-stat:hover { border-color: #9ca3af; }
+.sd-stat-label { font-size: 13px; color: #6b7280; font-weight: 500; }
+.sd-stat-value { font-size: 30px; line-height: 36px; font-weight: 700; }
+.sd-stat-note { font-size: 12px; font-weight: 600; }
+.sd-warn { color: #b91c1c; }
+
+.sd-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; }
+.sd-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid #f3f4f6; }
+.sd-card-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.sd-hint { font-size: 12px; color: #6b7280; }
+.sd-empty { margin: 0; padding: 28px 20px; text-align: center; font-size: 14px; color: #6b7280; }
+
+.sd-table-wrap { overflow-x: auto; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sd-table th { padding: 10px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .03em; background: #f9fafb; white-space: nowrap; }
+.sd-table td { padding: 12px 16px; border-top: 1px solid #f3f4f6; vertical-align: top; }
+.sd-table tbody tr:hover { background: #fafafa; }
+.sd-sub { display: block; margin-top: 2px; font-size: 12px; color: #6b7280; }
+.sd-strong { font-weight: 600; }
+.sd-nowrap { white-space: nowrap; }
+.sd-muted { color: #9ca3af; }
+.sd-action { text-align: right; white-space: nowrap; }
+.sd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.sd-badge { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sd-badge-red { background: #fee2e2; color: #b91c1c; }
+.sd-badge-green { background: #dcfce7; color: #15803d; }
+.sd-badge-gray { background: #f3f4f6; color: #4b5563; }
+.sd-badge-yellow { background: #fef3c7; color: #b45309; }
+.sd-badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+.sd-btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 6px; border: 1px solid #111827; background: #111827; color: #fff; font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color .15s; }
+.sd-btn:hover { background: #1f2937; }
+.sd-btn-outline { background: #fff; color: #374151; border-color: #d1d5db; }
+.sd-btn-outline:hover { background: #f9fafb; }
+
+@media (max-width: 767px) {
+    .sd-content { padding: 16px; }
+    .sd-stats { grid-template-columns: 1fr; gap: 10px; }
+    .sd-stat { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+    .sd-stat-value { font-size: 22px; order: -1; }
+}
